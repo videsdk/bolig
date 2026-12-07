@@ -189,6 +189,7 @@ def sale_from_registration(r, addr, rec):
         "date": r["date"], "amount": r["amount"], "m2": m2,
         "lat": coords.get("lat", rec.get("lat")), "lon": coords.get("lon", rec.get("lon")),
         "address": rec.get("address") or bs.address_text(addr),
+        "zip": addr.get("zipCode") or rec.get("zip"),
         "addressID": addr.get("addressID") or rec.get("addressID"),
     }
 

@@ -336,7 +336,7 @@ function renderBoligtal() {
 const AREAS = [
   {
     key: 'frederiksberg', types: [{ key: 'condo', label: 'Ejerlejligheder', color: '--series-1' }],
-    fd: ['frederiksberg:ejerlejlighed', 'Finans Danmark, kvartal'], center: [55.680, 12.530], zoom: 14,
+    fd: ['frederiksberg:ejerlejlighed', 'Finans Danmark, kvartal'], center: [55.680, 12.530], zoom: 14, mapZips: true,
   },
   {
     key: 'hvidovre', types: [{ key: 'villa', label: 'Villa', color: '--series-1' }, { key: 'terraced house', label: 'Rækkehus', color: '--series-2' }],
@@ -375,6 +375,8 @@ function buildArea(A) {
   const mapCtl = el('div', { class: 'controls' });
   mapCtl.append(seg([['udbud', 'Til salg'], ['salg', 'Solgt']], st.mapSrc, v => { st.mapSrc = v; drawMap(); }, 'Datakilde'));
   const viewSeg = seg([['hex', 'Områder'], ['dots', 'Enkelte boliger']], st.view, v => { st.view = v; drawMap(); }, 'Kortvisning');
+  st.zip = 'alle';
+  if (A.mapZips) mapCtl.append(seg([['alle', 'Samlet'], ['2000', '2000 Frederiksberg'], ['C', 'Frederiksberg C']], st.zip, v => { st.zip = v; drawMap(); }, 'Postnummer'));
   if (A.mapTypes) mapCtl.append(seg([['villa', 'Villa'], ['terraced house', 'Rækkehus'], ['begge', 'Begge']], st.mapType, v => { st.mapType = v; drawMap(); }, 'Boligtype'));
   mapCtl.append(viewSeg);
   const fPrice = rangeFilter('Pris', 'mio. kr', () => drawMap(), 1e6);
@@ -432,6 +434,7 @@ function buildArea(A) {
         .map(c => listingItem(c, since, st.changeDays));
     if (st.mapType && st.mapType !== 'begge') items = items.filter(s => s.type === st.mapType);
     items = items.filter(s => fPrice.test(s.amount) && fM2.test(s.m2));
+    if (st.zip !== 'alle') items = items.filter(s => (st.zip === '2000') === (zipOf(s) === 2000));
     const marks = Object.values(D.cases).filter(c => c.status === 'aktiv' && c.lat && (c.tags || []).length &&
       (c.area === A.key || (c.area === 'fulgt' && map.getBounds().pad(0.5).contains([c.lat, c.lon]))));
     const demo = A.key === 'hvidovre' ? topDemolition().slice(0, 10).filter(c => c.status === 'aktiv' && c.lat) : [];
@@ -670,6 +673,8 @@ function saleLines(items, max = 8) {
 }
 
 /* a listing as a map item; flags new listings and price cuts inside the change window */
+const zipOf = s => s.zip || +((s.address || '').match(/, (\d{4}) /) || [])[1] || null;
+
 function listingItem(c, since, days) {
   const cutoff = iso(new Date(TODAY - days * DAY));
   const isNew = c.first_seen > since && c.first_seen >= cutoff;
@@ -680,7 +685,7 @@ function listingItem(c, since, days) {
     if (h[i][1] < h[i - 1][1]) { cut = { date: h[i][0], from: h[i - 1][1], to: h[i][1] }; break; }
   }
   return {
-    listing: true, lat: c.lat, lon: c.lon, kr_m2: c.price / c.m2, amount: c.price, m2: c.m2, lot: c.lot, basement: c.basement, type: c.type,
+    listing: true, zip: c.zip, lat: c.lat, lon: c.lon, kr_m2: c.price / c.m2, amount: c.price, m2: c.m2, lot: c.lot, basement: c.basement, type: c.type,
     address: c.address, url: c.url, date: c.first_seen, d: parseDate(c.first_seen), isNew, cut, c,
   };
 }
