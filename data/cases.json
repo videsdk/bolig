@@ -150,11 +150,13 @@
   "address": "Engstrupgårdsvej 38, 2650 Hvidovre",
   "addressID": "0a3f50a5-5596-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "03965932-c927-492a-80c4-3c329e9513d5",
   "daysOnMarket": 168,
   "demo": {
    "byggeret": 200,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 6899,
    "reasons": [
     "Energimærke E",
@@ -310,11 +312,13 @@
   "address": "Torstensvej 14, 2650 Hvidovre",
   "addressID": "0a3f50a5-5ed0-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "058f6511-8c82-42be-9a85-cb95248843a2",
   "daysOnMarket": 168,
   "demo": {
    "byggeret": 188,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 19737,
    "reasons": [
     "tagpap",
@@ -356,6 +360,7 @@
   "addressID": "0a3f50a5-9e6c-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 32,
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "064dd0c5-c21f-4ac4-a813-1b1f0ae64a18",
   "daysOnMarket": 11,
@@ -430,11 +435,13 @@
   "address": "Nymarksvej 1, 2650 Hvidovre",
   "addressID": "0a3f50a5-81d9-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "06c4ffeb-4dc1-45a9-aa03-fb3b35c21d9f",
   "daysOnMarket": 129,
   "demo": {
    "byggeret": 204,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8069,
    "reasons": [
     "Energimærke D",
@@ -665,11 +672,13 @@
   "addressID": "0a3f50a5-5dfe-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 69,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "09e407d4-2a2a-4545-9d41-c2d44791a9cb",
   "daysOnMarket": 66,
   "demo": {
    "byggeret": 315,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 8575,
    "reasons": [
     "118 m² hus",
@@ -751,11 +760,13 @@
   "addressID": "6243a482-0243-573d-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 77,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "0abffe2c-8f23-40b1-ab27-de457720abc5",
   "daysOnMarket": 56,
   "demo": {
    "byggeret": 187,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 14461,
    "reasons": [
     "Energimærke D",
@@ -836,20 +847,21 @@
   "address": "Mågevej 7B, 2650 Hvidovre",
   "addressID": "0a3f50a5-7f79-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "0b377570-4450-427c-8445-fe43bb9087e0",
   "daysOnMarket": 243,
   "demo": {
-   "byggeret": 210,
+   "byggeret": 175,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 5707,
    "reasons": [
     "117 m² hus",
-    "byggeret 210 m² (+93 m²)",
     "5.707 kr/grund-m²",
     "eget fyr",
     "lang liggetid/prisfald"
    ],
-   "score": 7
+   "score": 5
   },
   "energy": "c",
   "first_seen": "2026-12-07",
@@ -923,11 +935,13 @@
   "addressID": "0a3f50a5-55bb-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 82,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "0d9d5e58-2d87-4eb5-8e22-c07c9803fee9",
   "daysOnMarket": 197,
   "demo": {
    "byggeret": 240,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 5994,
    "reasons": [
     "Energimærke E",
@@ -974,11 +988,13 @@
   "address": "Frydenstrands Alle 28, 2650 Hvidovre",
   "addressID": "0a3f50a5-579c-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "0e35e853-f71b-4d8f-9a49-50add74c7d32",
   "daysOnMarket": 165,
   "demo": {
-   "byggeret": 200,
+   "byggeret": 167,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 7489,
    "reasons": [
     "Energimærke E",
@@ -1387,11 +1403,13 @@
   "address": "Rønnebærvej 12, 2650 Hvidovre",
   "addressID": "0a3f50a5-8d9e-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "134f2bb3-5001-4943-a5c1-2b1d4bdb82b2",
   "daysOnMarket": 85,
   "demo": {
    "byggeret": 211,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8101,
    "reasons": [
     "Energimærke D",
@@ -1512,10 +1530,12 @@
   "addressID": "723b0de3-262d-495c-a731-fe239d290623",
   "area": "hvidovre",
   "basement": 166,
+  "bebygpct": null,
   "caseID": "179036db-42f3-466e-8c29-39f462268d34",
   "daysOnMarket": 14,
   "demo": {
    "byggeret": 228,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9862,
    "reasons": [
     "Energimærke G",
@@ -1628,11 +1648,13 @@
   "address": "Fjeldstedvej 34, 2650 Hvidovre",
   "addressID": "0a3f50a5-566b-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "186b755a-2942-4924-a5a4-14c3db12d68e",
   "daysOnMarket": 113,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 12049,
    "reasons": [
     "eget fyr",
@@ -1713,11 +1735,13 @@
   "address": "Voldgårdsvej 10, 2650 Hvidovre",
   "addressID": "0a3f50a5-a223-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "1931060d-39ab-42c3-aa6c-418354e2905c",
   "daysOnMarket": 54,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9232,
    "reasons": [
     "byggeret 236 m² (+79 m²)",
@@ -1874,11 +1898,13 @@
   "address": "Brøndbyskel 20, 2650 Hvidovre",
   "addressID": "0a3f50a5-4951-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "1c8459ee-38d2-4a63-87fb-42bbfc9f3253",
   "daysOnMarket": 285,
   "demo": {
-   "byggeret": 180,
+   "byggeret": 150,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 11972,
    "reasons": [
     "Energimærke D",
@@ -2030,11 +2056,13 @@
   "address": "Strandby Alle 48, 2650 Hvidovre",
   "addressID": "0a3f50a5-95f6-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "1eb3cf38-b149-45f1-8fe8-154f9aa83c48",
   "daysOnMarket": 63,
   "demo": {
    "byggeret": 194,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 12395,
    "reasons": [
     "Energimærke D",
@@ -2079,11 +2107,13 @@
   "addressID": "0a3f50a5-a231-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 87,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "1f28af70-bc22-4e5c-b8ff-3609e8b9bf41",
   "daysOnMarket": 75,
   "demo": {
    "byggeret": 240,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9994,
    "reasons": [
     "Energimærke D",
@@ -2164,11 +2194,13 @@
   "addressID": "0a3f50a5-7d63-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 78,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "1fab07e5-7179-491d-b7ad-d19cd0e757a9",
   "daysOnMarket": 31,
   "demo": {
    "byggeret": 258,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 12218,
    "reasons": [
     "Energimærke E",
@@ -2212,11 +2244,13 @@
   "addressID": "0a3f50a5-9b86-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 65,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2021f406-7575-46a2-8d69-3dd46c0c93d8",
   "daysOnMarket": 85,
   "demo": {
    "byggeret": 150,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10990,
    "reasons": [
     "Energimærke D",
@@ -2336,11 +2370,13 @@
   "addressID": "0a3f50a5-523e-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 72,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2120b35f-8df9-489b-8e3a-ceeec336a652",
   "daysOnMarket": 89,
   "demo": {
    "byggeret": 265,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9054,
    "reasons": [
     "122 m² hus",
@@ -2386,6 +2422,7 @@
   "addressID": "0a3f50a5-a314-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 74,
+  "bebygpct": null,
   "building_name": "Dobbelthus",
   "caseID": "21261ca5-b1cc-4f69-995f-5e5ac36b4f4d",
   "daysOnMarket": 6,
@@ -2534,11 +2571,13 @@
   "address": "Engvænget 11, 2650 Hvidovre",
   "addressID": "0a3f50a5-55d1-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "25eac67b-93b2-4c6c-b93d-b57a9a66f726",
   "daysOnMarket": 22,
   "demo": {
    "byggeret": 242,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8657,
    "reasons": [
     "Energimærke D",
@@ -2728,11 +2767,13 @@
   "address": "Hectors Alle 11, 2650 Hvidovre",
   "addressID": "0a3f50a5-61bc-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2c332744-c31f-43d8-a01f-36554e13e6c0",
   "daysOnMarket": 158,
   "demo": {
    "byggeret": 224,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 12326,
    "reasons": [
     "bygget 1931, renoveret 1967",
@@ -2812,11 +2853,13 @@
   "address": "Rebæk Alle 54, 2650 Hvidovre",
   "addressID": "0a3f50a5-86e5-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2cfca57f-ffa5-4a61-8727-1c62355c60b0",
   "daysOnMarket": 13,
   "demo": {
-   "byggeret": 199,
+   "byggeret": 166,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 13567,
    "reasons": [],
    "score": 0
@@ -2967,15 +3010,17 @@
   "address": "Engholm Alle 43, 2650 Hvidovre",
   "addressID": "0a3f50a5-550e-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2e06d1c5-9837-4006-b138-dac0d16db093",
   "daysOnMarket": 3,
   "demo": {
-   "byggeret": 256,
+   "byggeret": 214,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 6140,
    "reasons": [
     "Energimærke D",
-    "byggeret 256 m² (+118 m²)",
+    "byggeret 214 m² (+76 m²)",
     "bygget 1953, renoveret 1977",
     "asbesttag",
     "6.140 kr/grund-m²",
@@ -3018,11 +3063,13 @@
   "address": "Grænsevej 24, 2650 Hvidovre",
   "addressID": "0a3f50a5-5e60-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2e3e8d97-30d0-4bb1-a122-57a086df58b6",
   "daysOnMarket": 269,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7989,
    "reasons": [
     "Energimærke D",
@@ -3068,6 +3115,7 @@
   "address": "Elkærvej 16, 2650 Hvidovre",
   "addressID": "0a3f50a5-54ac-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "2fa5cd4c-3c01-40c2-99c6-faab7020d6de",
   "daysOnMarket": 179,
@@ -3247,11 +3295,13 @@
   "addressID": "0a3f50a5-6e8b-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 91,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "31b56d6c-d401-4ff9-85d1-b3996f1215d9",
   "daysOnMarket": 56,
   "demo": {
    "byggeret": 180,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9674,
    "reasons": [
     "Energimærke F",
@@ -3404,11 +3454,13 @@
   "addressID": "0a3f50a5-484a-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 85,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "34a53b81-1714-44b3-9206-4dd49d984dfa",
   "daysOnMarket": 95,
   "demo": {
    "byggeret": 207,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 13732,
    "reasons": [
     "Energimærke D",
@@ -3633,11 +3685,13 @@
   "addressID": "0a3f50a5-4428-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 55,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "36455900-3515-436f-8154-210cca727bdc",
   "daysOnMarket": 208,
   "demo": {
    "byggeret": 218,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10324,
    "reasons": [
     "bygget 1941, renoveret 1981",
@@ -3776,10 +3830,11 @@
     6698000
    ]
   ],
+  "removed_at": "2026-12-07",
   "road": "lykkesholms-alle",
   "roof": "Fibercement herunder asbest",
   "rooms": 2,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/lykkesholms-alle-7a-1-tv-1902-frederiksberg-c",
@@ -3790,11 +3845,13 @@
   "address": "Engstrupgårdsvej 22, 2650 Hvidovre",
   "addressID": "0a3f50a5-5587-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "38bc53d3-db2f-45bb-b4cb-653edb04a56e",
   "daysOnMarket": 195,
   "demo": {
    "byggeret": 200,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7200,
    "reasons": [
     "Energimærke E",
@@ -3913,6 +3970,7 @@
   "address": "Nørbyholm 35, 2650 Hvidovre",
   "addressID": "0a3f50a5-8328-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "39c51f94-64aa-4aab-af80-dc8002c57814",
   "daysOnMarket": 40,
@@ -4133,11 +4191,13 @@
   "address": "Sjølundvej 39, 2650 Hvidovre",
   "addressID": "0a3f50a5-901d-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "3f93cbcf-8317-4097-88d3-b96bca0679a9",
   "daysOnMarket": 179,
   "demo": {
    "byggeret": 221,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 11646,
    "reasons": [
     "asbesttag",
@@ -4588,6 +4648,7 @@
   "address": "Snedkerhaven 20, 2650 Hvidovre",
   "addressID": "34ac6ed9-9e4c-4234-afd2-b354ed96ce99",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "45fb8a60-7117-4a93-8c37-49adda3934d2",
   "daysOnMarket": 11,
@@ -4625,11 +4686,13 @@
   "address": "Bavnevej 43, 2650 Hvidovre",
   "addressID": "0a3f50a5-4421-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "46089906-7de3-4053-b0ff-f146154182b5",
   "daysOnMarket": 54,
   "demo": {
    "byggeret": 249,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 12635,
    "reasons": [
     "grund 831 m²"
@@ -4671,11 +4734,13 @@
   "addressID": "0a3f50a5-99bc-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 43,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "46fde0f3-01e6-45e3-b546-39f5366ccecd",
   "daysOnMarket": 118,
   "demo": {
    "byggeret": 270,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10272,
    "reasons": [
     "byggeret 270 m² (+114 m²)",
@@ -4976,11 +5041,13 @@
   "address": "Frihedslyst Alle 34, 2650 Hvidovre",
   "addressID": "0a3f50a5-56d5-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "4be5529b-4b20-4473-8f74-7a972982b591",
   "daysOnMarket": 10,
   "demo": {
-   "byggeret": 225,
+   "byggeret": 187,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 8672,
    "reasons": [
     "asbesttag",
@@ -5061,6 +5128,7 @@
   "address": "Risbjerggårds Alle 4B, 2650 Hvidovre",
   "addressID": "0a3f50a5-8aaf-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "4cab82da-f25f-4ffb-a268-4c5c9e039069",
   "daysOnMarket": 106,
@@ -5099,11 +5167,13 @@
   "addressID": "0a3f50a5-567b-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 136,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "4cfaf907-4bdc-40e4-883b-0c734ba0b1c8",
   "daysOnMarket": 26,
   "demo": {
    "byggeret": 240,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9369,
    "reasons": [
     "Energimærke E",
@@ -5222,6 +5292,7 @@
   "addressID": "0a3f50a5-6979-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 57,
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "4f8effc1-a253-4793-b374-bcad60606dcf",
   "daysOnMarket": 59,
@@ -5367,11 +5438,13 @@
   "address": "Ege Alle 27, 2650 Hvidovre",
   "addressID": "0a3f50a5-5231-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "50d77d99-0201-41d8-90a7-1cd771ccf8c8",
   "daysOnMarket": 0,
   "demo": {
    "byggeret": 239,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10421,
    "reasons": [
     "byggeret 239 m² (+96 m²)",
@@ -5524,6 +5597,7 @@
   "address": "Dansborg Alle 1A, 2650 Hvidovre",
   "addressID": "0a3f50a5-50e8-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "527c3bcc-5bad-4dbd-8a31-af405a567ec5",
   "daysOnMarket": 61,
@@ -5562,11 +5636,13 @@
   "address": "Strandby Alle 12, 2650 Hvidovre",
   "addressID": "0a3f50a5-95d7-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "540a2868-6ede-470f-bee5-2e63133c0efa",
   "daysOnMarket": 18,
   "demo": {
    "byggeret": 246,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 6693,
    "reasons": [
     "Energimærke D",
@@ -5685,11 +5761,13 @@
   "address": "Avedørestræde 5, 2650 Hvidovre",
   "addressID": "0a3f50a5-437b-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "54d38992-0ab4-4c5f-8693-e2248bd2b073",
   "daysOnMarket": 6,
   "demo": {
    "byggeret": 253,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7037,
    "reasons": [
     "byggeret 253 m² (+113 m²)",
@@ -5844,11 +5922,13 @@
   "address": "Fjeldstedvej 37, 2650 Hvidovre",
   "addressID": "0a3f50a5-566e-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "5769c604-834f-44e9-8983-ddb9d6d794cf",
   "daysOnMarket": 38,
   "demo": {
    "byggeret": 262,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9137,
    "reasons": [
     "byggeret 262 m² (+129 m²)",
@@ -6040,11 +6120,13 @@
   "address": "Engstrupgårdsvej 63, 2650 Hvidovre",
   "addressID": "0a3f50a5-55ab-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "59f226a7-cc39-4a01-867f-1e990c931691",
   "daysOnMarket": 54,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 6466,
    "reasons": [
     "Energimærke E",
@@ -6128,16 +6210,18 @@
   "addressID": "0a3f50a5-8487-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 101,
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "5b080405-6603-4880-a1ec-ce2b67781600",
   "daysOnMarket": 101,
   "demo": {
-   "byggeret": 323,
+   "byggeret": 269,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 7430,
    "reasons": [
     "Energimærke F",
     "105 m² hus",
-    "byggeret 323 m² (+218 m²)",
+    "byggeret 269 m² (+164 m²)",
     "bygget 1940, ikke renoveret",
     "tagpap",
     "7.430 kr/grund-m²",
@@ -6179,11 +6263,13 @@
   "address": "Strandbovej 93, 2650 Hvidovre",
   "addressID": "0a3f50a5-95c0-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "5ba581aa-99c1-49b3-ab88-4cba6b3a231f",
   "daysOnMarket": 172,
   "demo": {
    "byggeret": 285,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10524,
    "reasons": [
     "Energimærke D",
@@ -6527,11 +6613,13 @@
   "address": "Storegade 8A, 2650 Hvidovre",
   "addressID": "0a3f50a5-9543-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "5f2c3737-4300-4f01-b515-bb0ff2df2660",
   "daysOnMarket": 109,
   "demo": {
    "byggeret": 331,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 6698,
    "reasons": [
     "103 m² hus",
@@ -6617,6 +6705,7 @@
   "addressID": "0a3f50a5-7c00-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 50,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "601f8477-7739-428f-a26e-21e2a78cf4db",
   "daysOnMarket": 70,
@@ -6693,11 +6782,13 @@
   "address": "H C Bojsensvej 1, 2650 Hvidovre",
   "addressID": "0a3f50a5-6155-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "609df763-975d-4f8a-a0b7-4489b2faf8e5",
   "daysOnMarket": 98,
   "demo": {
    "byggeret": 251,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 13136,
    "reasons": [
     "grund 837 m²",
@@ -6960,11 +7051,13 @@
   "address": "Torndalsvej 7, 2650 Hvidovre",
   "addressID": "0a3f50a5-9d80-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "63deabcc-9764-42bc-bfc5-3a55c771cd0a",
   "daysOnMarket": 75,
   "demo": {
    "byggeret": 216,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7205,
    "reasons": [
     "Energimærke E",
@@ -7193,11 +7286,13 @@
   "address": "Sydkærsvej 93, 2650 Hvidovre",
   "addressID": "0a3f50a5-9ada-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "66df2823-5783-4bed-a54d-b44dd1306ae5",
   "daysOnMarket": 103,
   "demo": {
    "byggeret": 204,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 14699,
    "reasons": [
     "tagpap",
@@ -7385,11 +7480,13 @@
   "address": "Brostykkevej 156, 2650 Hvidovre",
   "addressID": "0a3f50a5-48f9-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "686cf072-63be-46b6-9bac-aa14396c32c4",
   "daysOnMarket": 14,
   "demo": {
    "byggeret": 209,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7453,
    "reasons": [
     "Energimærke D",
@@ -7619,11 +7716,13 @@
   "address": "Ærtebjergvej 34, 2650 Hvidovre",
   "addressID": "0a3f50a5-a28e-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "6a28ba8e-d5cd-471c-a824-547d77929257",
   "daysOnMarket": 38,
   "demo": {
    "byggeret": 215,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 14589,
    "reasons": [
     "grund 718 m²"
@@ -7664,11 +7763,13 @@
   "addressID": "0a3f50a5-8af9-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 90,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "6a3ba0c0-2940-4057-8c30-421745d55b61",
   "daysOnMarket": 189,
   "demo": {
    "byggeret": 279,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 12884,
    "reasons": [
     "tagpap",
@@ -7786,11 +7887,13 @@
   "addressID": "0a3f50a5-7a2c-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 60,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "6d94f9bb-010f-4118-a2c0-09be1017fca2",
   "daysOnMarket": 27,
   "demo": {
    "byggeret": 228,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9453,
    "reasons": [
     "128 m² hus",
@@ -7980,11 +8083,13 @@
   "addressID": "0a3f50a5-979d-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 94,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "6f1c3e2a-2197-419f-a30d-78037eff9c9f",
   "daysOnMarket": 28,
   "demo": {
    "byggeret": 208,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 12276,
    "reasons": [
     "bygget 1956, renoveret 1981",
@@ -8211,11 +8316,13 @@
   "address": "Kærmark 43, 2650 Hvidovre",
   "addressID": "0a3f50a5-7b1c-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "73e77094-371b-4a04-aa93-10aadf2c568d",
   "daysOnMarket": 10,
   "demo": {
    "byggeret": 183,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 17205,
    "reasons": [
     "tagpap"
@@ -8806,6 +8913,7 @@
   "address": "Allingvej 100, 2650 Hvidovre",
   "addressID": "0a3f50a5-3fc5-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "7b0b043f-4ebd-443e-ba2b-3ba2476199e6",
   "daysOnMarket": 63,
@@ -8845,6 +8953,7 @@
   "address": "Allesøvej 12, 2650 Hvidovre",
   "addressID": "0a3f50a5-3f99-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "7b2258d8-ac21-4318-bb05-74299bad1bdd",
   "daysOnMarket": 21,
@@ -9029,11 +9138,13 @@
   "address": "Nordlundsvej 3, 2650 Hvidovre",
   "addressID": "0a3f50a5-8184-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "7ce5e989-320e-4e6b-9fcb-037c1770a404",
   "daysOnMarket": 137,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 12430,
    "reasons": [
     "eget fyr",
@@ -9075,6 +9186,7 @@
   "address": "Vedbyholm 3, 2650 Hvidovre",
   "addressID": "0a3f50a5-9f10-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "7e0ea6f8-5f1c-48e3-8e83-83a32d752308",
   "daysOnMarket": 94,
@@ -9188,11 +9300,13 @@
   "addressID": "9f5eb8d5-bfbd-49cd-8579-c5b201df19dd",
   "area": "hvidovre",
   "basement": 163,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "809caa14-2205-46d4-be74-8fa38b23ad83",
   "daysOnMarket": 62,
   "demo": {
    "byggeret": 244,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 11050,
    "reasons": [
     "grund 814 m²"
@@ -9232,16 +9346,18 @@
   "address": "Engholm Alle 30, 2650 Hvidovre",
   "addressID": "0a3f50a5-5501-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "8112b7e1-34d1-47c7-982d-3988b1dc91a6",
   "daysOnMarket": 0,
   "demo": {
-   "byggeret": 191,
+   "byggeret": 160,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 8299,
    "reasons": [
     "Energimærke G",
     "102 m² hus",
-    "byggeret 191 m² (+89 m²)",
+    "byggeret 160 m² (+58 m²)",
     "tagpap",
     "8.299 kr/grund-m²",
     "eget fyr"
@@ -9281,6 +9397,7 @@
   "address": "Vestre Strandvej 62, 2650 Hvidovre",
   "addressID": "0a3f50a5-a05b-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "81206773-3d3c-430f-972a-fafd5956f1a8",
   "daysOnMarket": 63,
@@ -9611,11 +9728,13 @@
   "addressID": "0a3f50a5-5ce7-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 71,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "84402a1a-eead-419c-8e25-193a74cbb50d",
   "daysOnMarket": 75,
   "demo": {
    "byggeret": 212,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 11340,
    "reasons": [
     "90 m² hus",
@@ -9737,17 +9856,18 @@
   "addressID": "0a3f50a5-a205-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 81,
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "870a627f-6299-4931-941f-2cf115bac3ca",
   "daysOnMarket": 66,
   "demo": {
-   "byggeret": 210,
+   "byggeret": 175,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 9993,
    "reasons": [
-    "byggeret 210 m² (+74 m²)",
     "eget fyr"
    ],
-   "score": 3
+   "score": 1
   },
   "energy": "c",
   "first_seen": "2026-12-07",
@@ -10083,11 +10203,13 @@
   "addressID": "0a3f50a5-9b64-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 73,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "8cc29c68-2713-4abc-b9dc-972cb87fd6e9",
   "daysOnMarket": 18,
   "demo": {
    "byggeret": 188,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 15525,
    "reasons": [
     "bygget 1934, ikke renoveret"
@@ -10455,11 +10577,13 @@
   "address": "Rosmosevej 19, 2650 Hvidovre",
   "addressID": "0a3f50a5-8d02-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "922afe66-eee0-4f80-afb9-d6f1a5aa32e2",
   "daysOnMarket": 48,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 6973,
    "reasons": [
     "Energimærke D",
@@ -10617,11 +10741,13 @@
   "addressID": "0a3f50a5-97de-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 76,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "950bc47f-4059-4d79-8233-013406553f37",
   "daysOnMarket": 96,
   "demo": {
    "byggeret": 237,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10767,
    "reasons": [
     "129 m² hus",
@@ -10740,11 +10866,13 @@
   "addressID": "0a3f50a5-978d-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 82,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "9643ea1c-3c18-4f64-a319-682121bbd07b",
   "daysOnMarket": 11,
   "demo": {
    "byggeret": 238,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7918,
    "reasons": [
     "Energimærke D",
@@ -10937,11 +11065,13 @@
   "address": "Krogstens Alle 70, 2650 Hvidovre",
   "addressID": "0a3f50a5-7aab-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "97ee6d46-99e2-4168-a529-cf6b4f6337f7",
   "daysOnMarket": 118,
   "demo": {
    "byggeret": 199,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 20974,
    "reasons": [
     "tagpap",
@@ -11055,11 +11185,13 @@
   "addressID": "0a3f50a5-8567-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 131,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "991bb800-6e90-4729-bbf1-0088552f8e84",
   "daysOnMarket": 5,
   "demo": {
    "byggeret": 197,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 14169,
    "reasons": [
     "byggeret 197 m² (+66 m²)",
@@ -11212,11 +11344,13 @@
   "address": "Catherine Boothsvej 51, 2650 Hvidovre",
   "addressID": "0a3f50a5-4fd3-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "9b17faa9-3cd4-4e4c-94db-be7d8f2532d3",
   "daysOnMarket": 53,
   "demo": {
    "byggeret": 241,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 13261,
    "reasons": [
     "grund 802 m²",
@@ -11294,11 +11428,13 @@
   "address": "Brostykkevej 164, 2650 Hvidovre",
   "addressID": "0a3f50a5-4901-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "9bdc3a05-c261-45fc-9857-81c05a291725",
   "daysOnMarket": 77,
   "demo": {
    "byggeret": 199,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8439,
    "reasons": [
     "Energimærke D",
@@ -11417,11 +11553,13 @@
   "address": "Kirkebroen 33, 2650 Hvidovre",
   "addressID": "0a3f50a5-7868-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "9ddb6160-3026-43f7-b192-c0c7d3287af9",
   "daysOnMarket": 105,
   "demo": {
    "byggeret": 320,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 9854,
    "reasons": [
     "byggeret 320 m² (+146 m²)",
@@ -11464,11 +11602,13 @@
   "addressID": "0a3f50a5-75df-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 66,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "9e16836f-fe73-45e5-867d-d20cb4ba31f9",
   "daysOnMarket": 46,
   "demo": {
    "byggeret": 193,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10085,
    "reasons": [
     "Energimærke E",
@@ -11584,11 +11724,13 @@
   "address": "Hvidovre Strandvej 141, 2650 Hvidovre",
   "addressID": "0a3f50a5-65fc-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "a044d3f3-516c-488c-a7f3-f312b0109a3c",
   "daysOnMarket": 71,
   "demo": {
    "byggeret": 254,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7071,
    "reasons": [
     "Energimærke D",
@@ -12299,6 +12441,7 @@
   "address": "Dryadevej 17A, 2650 Hvidovre",
   "addressID": "81574647-e33a-4e45-bfd9-a2e66893b4a7",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Dobbelthus",
   "caseID": "b2e56429-4d6c-4015-9b21-54faa20613cc",
   "daysOnMarket": 24,
@@ -12338,11 +12481,13 @@
   "address": "Lindelundsvej 3, 2650 Hvidovre",
   "addressID": "0a3f50a5-7de9-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "b3991e9e-1fd7-4fa6-b85a-3c0852276efe",
   "daysOnMarket": 26,
   "demo": {
    "byggeret": 227,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7930,
    "reasons": [
     "113 m² hus",
@@ -12422,6 +12567,7 @@
   "address": "Brostykkevej 198D, 2650 Hvidovre",
   "addressID": "0a3f50a5-491e-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "b5562391-1e76-40e9-96a5-1f25b204b050",
   "daysOnMarket": 41,
@@ -12483,10 +12629,11 @@
     7795000
    ]
   ],
+  "removed_at": "2026-12-07",
   "road": "platanvej",
   "roof": "Tagpap med lille hældning",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/platanvej-18-3-20-1810-frederiksberg-c",
@@ -12866,11 +13013,13 @@
   "address": "Søstrand Alle 10, 2650 Hvidovre",
   "addressID": "0a3f50a5-9bc7-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "b9721356-2cda-4383-8fcc-a7249579bdff",
   "daysOnMarket": 42,
   "demo": {
    "byggeret": 192,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 14055,
    "reasons": [],
    "score": 0
@@ -12946,6 +13095,7 @@
   "address": "Nørbyholm 4, 2650 Hvidovre",
   "addressID": "0a3f50a5-830b-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "b9f2acf6-e009-4a2b-bff0-3bff05229edc",
   "daysOnMarket": 10,
@@ -13242,11 +13392,13 @@
   "address": "Stenstykkevej 45A, 2650 Hvidovre",
   "addressID": "0a3f50a5-9490-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "bdd18819-2772-40e3-a601-ba9b89dc24a0",
   "daysOnMarket": 0,
   "demo": {
    "byggeret": 183,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 13107,
    "reasons": [
     "129 m² hus",
@@ -13289,11 +13441,13 @@
   "addressID": "0a3f50a5-a277-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 35,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "bdeffb4c-b985-4e9a-9848-2ba0bc422969",
   "daysOnMarket": 77,
   "demo": {
    "byggeret": 217,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8983,
    "reasons": [
     "Energimærke D",
@@ -13373,11 +13527,13 @@
   "address": "Parallelvej 75, 2650 Hvidovre",
   "addressID": "0a3f50a5-83ef-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "bf20f50b-cadd-4e5d-885f-d5b08ddd504f",
   "daysOnMarket": 112,
   "demo": {
    "byggeret": 230,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7311,
    "reasons": [
     "Energimærke D",
@@ -13459,11 +13615,13 @@
   "address": "Nørremarksvej 21, 2650 Hvidovre",
   "addressID": "0a3f50a5-8339-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "c06a1a76-a936-4000-ba7a-3f0ade566c70",
   "daysOnMarket": 111,
   "demo": {
    "byggeret": 226,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 9000,
    "reasons": [
     "110 m² hus",
@@ -13726,11 +13884,13 @@
   "addressID": "0a3f50a5-4764-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 90,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "c2f17a46-edb4-432f-987b-70d4d5f5a1c9",
   "daysOnMarket": 56,
   "demo": {
    "byggeret": 212,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8969,
    "reasons": [
     "Energimærke E",
@@ -13992,6 +14152,7 @@
   "addressID": "0a3f50a5-9a91-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 62,
+  "bebygpct": null,
   "building_name": "Dobbelthus",
   "caseID": "c615e257-0ca3-4a25-a557-f8d0a57c12de",
   "daysOnMarket": 98,
@@ -14029,11 +14190,13 @@
   "address": "Strandvangsvej 47, 2650 Hvidovre",
   "addressID": "0a3f50a5-99cc-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "c66d90f5-c557-4244-91a4-39c2236e75ff",
   "daysOnMarket": 189,
   "demo": {
    "byggeret": 284,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 14153,
    "reasons": [
     "Energimærke D",
@@ -14077,6 +14240,7 @@
   "address": "Filmbyen 8C, 2650 Hvidovre",
   "addressID": "143fd290-5f2a-4ed2-98a7-7bf34303b8dc",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "c6750abf-2fa4-44dd-94d4-f4972e52d6c2",
   "daysOnMarket": 129,
@@ -14193,11 +14357,13 @@
   "address": "Tavlekærsvej 59, 2650 Hvidovre",
   "addressID": "0a3f50a5-9c63-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "c7b3ca59-0f97-42d6-afde-c249ec1ecd36",
   "daysOnMarket": 132,
   "demo": {
    "byggeret": 180,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 20833,
    "reasons": [
     "lang liggetid/prisfald"
@@ -14310,11 +14476,13 @@
   "address": "Dryadevej 14, 2650 Hvidovre",
   "addressID": "0a3f50a5-519f-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "c9e4af11-59d1-47bf-9d0f-d497317ab8dd",
   "daysOnMarket": 60,
   "demo": {
    "byggeret": 199,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 16559,
    "reasons": [],
    "score": 0
@@ -14464,14 +14632,16 @@
   "addressID": "0a3f50a5-70fa-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 68,
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "cbdc0a80-60c2-4b1a-b149-eeb4945692a1",
   "daysOnMarket": 39,
   "demo": {
-   "byggeret": 290,
+   "byggeret": 242,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 8794,
    "reasons": [
-    "byggeret 290 m² (+156 m²)",
+    "byggeret 242 m² (+108 m²)",
     "bygget 1950, ikke renoveret",
     "8.794 kr/grund-m²",
     "eget fyr",
@@ -14585,11 +14755,13 @@
   "address": "Ærtebjergvej 39, 2650 Hvidovre",
   "addressID": "0a3f50a5-a293-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "ccf0f74b-f977-497e-97a1-4af1b4742d65",
   "daysOnMarket": 109,
   "demo": {
    "byggeret": 215,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7664,
    "reasons": [
     "Energimærke D",
@@ -14971,11 +15143,13 @@
   "address": "Barløsevej 5, 2650 Hvidovre",
   "addressID": "0a3f50a5-437f-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "d0d80584-a432-44c5-af62-90ef12431f69",
   "daysOnMarket": 14,
   "demo": {
    "byggeret": 159,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9991,
    "reasons": [
     "Energimærke E",
@@ -15091,6 +15265,7 @@
   "address": "Avedøre Tværvej 72, 2650 Hvidovre",
   "addressID": "d9be455d-252a-4b68-9665-9b56e1ebfbcf",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "d2417cf2-e582-4257-ab6e-9943ca3a8962",
   "daysOnMarket": 90,
@@ -15166,11 +15341,13 @@
   "addressID": "0a3f50a5-7128-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 65,
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "d287366f-3626-4245-9a71-3da920766434",
   "daysOnMarket": 31,
   "demo": {
-   "byggeret": 233,
+   "byggeret": 194,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 10561,
    "reasons": [
     "Energimærke D",
@@ -15255,11 +15432,13 @@
   "addressID": "0a3f50a5-7a5c-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 116,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "d2e53a7a-411d-4139-bc2b-e82956ea7fab",
   "daysOnMarket": 82,
   "demo": {
    "byggeret": 258,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 10331,
    "reasons": [
     "116 m² hus",
@@ -15378,6 +15557,7 @@
   "address": "Brobyvej 39, 2650 Hvidovre",
   "addressID": "0a3f50a5-480b-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "d3a31da5-91b6-4526-a578-359cf9066de4",
   "daysOnMarket": 186,
@@ -15562,11 +15742,13 @@
   "addressID": "0a3f50a5-9997-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 108,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "d68dbc0c-ee50-4842-a84f-4bec419e63d9",
   "daysOnMarket": 239,
   "demo": {
    "byggeret": 313,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9304,
    "reasons": [
     "Energimærke D",
@@ -15612,6 +15794,7 @@
   "address": "Enghøjen 19, 2650 Hvidovre",
   "addressID": "0a3f50a5-5521-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "d695eae4-941b-4646-8b20-bc63c8f1fa86",
   "daysOnMarket": 273,
@@ -15835,11 +16018,13 @@
   "addressID": "0a3f50a5-6358-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 107,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "db5b4eb6-04e3-443f-a1e6-1213ca0c2639",
   "daysOnMarket": 97,
   "demo": {
    "byggeret": 168,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9830,
    "reasons": [
     "Energimærke D",
@@ -15995,6 +16180,7 @@
   "addressID": "0a3f50a5-6232-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 90,
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "dc852562-e61e-490c-82dd-2d73877ee9ef",
   "daysOnMarket": 28,
@@ -16070,6 +16256,7 @@
   "address": "Stendam 5, 2650 Hvidovre",
   "addressID": "0a3f50a5-944e-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "de0bcce0-a5c0-4154-9c2d-ca19db19b7a8",
   "daysOnMarket": 35,
@@ -16146,19 +16333,20 @@
   "addressID": "0a3f50a5-493e-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 63,
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e0cd4770-6891-4588-ba3e-1048f3809578",
   "daysOnMarket": 5,
   "demo": {
-   "byggeret": 181,
+   "byggeret": 151,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 11434,
    "reasons": [
     "Energimærke D",
     "118 m² hus",
-    "byggeret 181 m² (+63 m²)",
     "bygget 1954, renoveret 1967"
    ],
-   "score": 6
+   "score": 4
   },
   "energy": "d",
   "first_seen": "2026-12-07",
@@ -16304,11 +16492,13 @@
   "addressID": "0a3f50a5-45f0-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 71,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e238b592-d2ca-4e8d-b99c-ca5ebde99797",
   "daysOnMarket": 181,
   "demo": {
    "byggeret": 207,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 17355,
    "reasons": [
     "lang liggetid/prisfald"
@@ -16419,6 +16609,7 @@
   "address": "Hvidovrevej 271B, 2650 Hvidovre",
   "addressID": "0a3f50a5-6cc6-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "e34e7149-4fba-4f9f-a8de-bfc0dbd8b1d1",
   "daysOnMarket": 87,
@@ -16455,11 +16646,13 @@
   "address": "Planteheldvej 26, 2650 Hvidovre",
   "addressID": "0a3f50a5-8477-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e4abbca2-055b-432c-b621-9679f8b79146",
   "daysOnMarket": 48,
   "demo": {
    "byggeret": 311,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 7228,
    "reasons": [
     "Energimærke E",
@@ -16504,10 +16697,12 @@
   "addressID": "5e29a225-3fd0-445c-a85d-e8644d404da9",
   "area": "hvidovre",
   "basement": 101,
+  "bebygpct": 25,
   "caseID": "e62bf807-9e1d-475f-b35d-90c7f52e3d20",
   "daysOnMarket": 270,
   "demo": {
-   "byggeret": 182,
+   "byggeret": 151,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 11882,
    "reasons": [
     "Energimærke D",
@@ -16587,11 +16782,13 @@
   "address": "Søstjernevej 26, 2650 Hvidovre",
   "addressID": "0a3f50a5-9ba1-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e728e580-5108-412f-a42a-10dcb661be17",
   "daysOnMarket": 42,
   "demo": {
    "byggeret": 202,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8141,
    "reasons": [
     "Energimærke D",
@@ -16636,11 +16833,13 @@
   "address": "Vesterkærsvej 18, 2650 Hvidovre",
   "addressID": "0a3f50a5-9f87-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e8b230f3-f720-42ba-9988-665d561184b2",
   "daysOnMarket": 45,
   "demo": {
    "byggeret": 255,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8818,
    "reasons": [
     "asbesttag",
@@ -16684,11 +16883,13 @@
   "addressID": "0a3f50a5-a043-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 61,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e9523827-dfee-4384-abbe-099e25044b50",
   "daysOnMarket": 192,
   "demo": {
    "byggeret": 268,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 5470,
    "reasons": [
     "Energimærke E",
@@ -16738,11 +16939,13 @@
   "address": "Risholmen 10, 2650 Hvidovre",
   "addressID": "0a3f50a5-8b3c-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e953e228-d6c8-4fb6-b630-9b0467da2a3f",
   "daysOnMarket": 25,
   "demo": {
    "byggeret": 228,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 7227,
    "reasons": [
     "Energimærke D",
@@ -16788,11 +16991,13 @@
   "address": "Elme Alle 21, 2650 Hvidovre",
   "addressID": "0a3f50a5-54ca-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "e9d5c3de-b55d-4194-9a51-415ea0b102d8",
   "daysOnMarket": 55,
   "demo": {
    "byggeret": 239,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 13168,
    "reasons": [
     "asbesttag",
@@ -16945,6 +17150,7 @@
   "addressID": "0a3f50a5-5709-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 70,
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "ea57c9c8-f651-47d3-8aa8-2e38c15f6372",
   "daysOnMarket": 61,
@@ -16983,11 +17189,13 @@
   "addressID": "0a3f50a5-3f35-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 181,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "eb6830c4-97a5-48c8-aaae-d4f9fc8bc8d8",
   "daysOnMarket": 20,
   "demo": {
    "byggeret": 217,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 13488,
    "reasons": [
     "Energimærke D",
@@ -17067,15 +17275,17 @@
   "address": "Avedøre Enghavevej 20, 2650 Hvidovre",
   "addressID": "0a3f50a5-42e4-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "ecd0b123-c310-4322-aaaf-5a796ff72e3c",
   "daysOnMarket": 54,
   "demo": {
-   "byggeret": 240,
+   "byggeret": 200,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 7253,
    "reasons": [
     "126 m² hus",
-    "byggeret 240 m² (+114 m²)",
+    "byggeret 200 m² (+74 m²)",
     "bygget 1958, renoveret 1970",
     "7.253 kr/grund-m²",
     "grund 799 m²"
@@ -17154,11 +17364,13 @@
   "addressID": "0a3f50a5-9b58-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 41,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "eda934ea-2fbf-48e9-9837-f52fc4a6da91",
   "daysOnMarket": 3,
   "demo": {
    "byggeret": 175,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 18033,
    "reasons": [],
    "score": 0
@@ -17235,11 +17447,13 @@
   "addressID": "0a3f50a5-8ad1-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 71,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "ef3d0661-bc79-4adc-9d70-118b4409c422",
   "daysOnMarket": 42,
   "demo": {
    "byggeret": 240,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 10293,
    "reasons": [
     "byggeret 240 m² (+98 m²)",
@@ -17503,6 +17717,7 @@
   "address": "Avedøre Tværvej 74, 2650 Hvidovre",
   "addressID": "2a47b086-6dba-4835-b4da-8025b09f297c",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "f381f9fa-e73d-4919-955e-0b85281c2f95",
   "daysOnMarket": 209,
@@ -17540,11 +17755,13 @@
   "address": "Strandby Alle 46, 2650 Hvidovre",
   "addressID": "0a3f50a5-95f5-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "f39e6c86-7001-40fe-9cd4-56cb6a400324",
   "daysOnMarket": 21,
   "demo": {
    "byggeret": 180,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 14658,
    "reasons": [],
    "score": 0
@@ -17691,11 +17908,13 @@
   "address": "Rudbølvej 5, 2650 Hvidovre",
   "addressID": "0a3f50a5-8d45-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "f52bb35d-486c-40dc-b326-8b52509ce922",
   "daysOnMarket": 98,
   "demo": {
    "byggeret": 228,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 8809,
    "reasons": [
     "Energimærke E",
@@ -17816,11 +18035,13 @@
   "addressID": "0a3f50a5-50e0-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 88,
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "f7253d12-4126-46a5-95d5-0c152561e253",
   "daysOnMarket": 19,
   "demo": {
    "byggeret": 176,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 9377,
    "reasons": [
     "Energimærke D",
@@ -17977,11 +18198,13 @@
   "addressID": "0a3f50a5-81d1-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 85,
+  "bebygpct": 25,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "fa075770-089b-403d-8dac-4545e86274fb",
   "daysOnMarket": 96,
   "demo": {
-   "byggeret": 203,
+   "byggeret": 169,
+   "byggeret_kilde": "lokalplan 25%",
    "kr_grund_m2": 16241,
    "reasons": [
     "bygget 1937, ikke renoveret",
@@ -18024,11 +18247,13 @@
   "addressID": "0a3f50a5-9e39-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 66,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "fa423f89-7447-4b13-ab95-45aeae336d02",
   "daysOnMarket": 173,
   "demo": {
    "byggeret": 219,
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 11610,
    "reasons": [
     "bygget 1932, renoveret 1975",
@@ -18221,6 +18446,7 @@
   "address": "Hvidovre Strandvej 179, 2650 Hvidovre",
   "addressID": "0a3f50a5-6614-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Række- og kædehus",
   "caseID": "fec8149b-00e5-4f0d-a6a1-bce8b6a21e45",
   "daysOnMarket": 7,
@@ -18257,11 +18483,13 @@
   "address": "Nordlundsvej 52, 2650 Hvidovre",
   "addressID": "0a3f50a5-81b3-32b8-e044-0003ba298018",
   "area": "hvidovre",
+  "bebygpct": null,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "ff7985b6-cbf8-4817-ad77-ed522ffff670",
   "daysOnMarket": 77,
   "demo": {
    "byggeret": 236,
+   "byggeret_kilde": "30% af grunden",
    "kr_grund_m2": 11415,
    "reasons": [
     "eget fyr",
