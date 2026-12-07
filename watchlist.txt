@@ -1,0 +1,2 @@
+# Boliger du vil følge – én boligsiden-link pr. linje.
+# Linjer der starter med # ignoreres.

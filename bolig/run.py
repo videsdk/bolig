@@ -1,0 +1,416 @@
+"""Daily run: fetch listings, detect changes and sales, write data/*.json, notify.
+
+Usage: python -m bolig.run [--force] [--no-notify] [--data DIR]
+"""
+import argparse
+import json
+import os
+import sys
+import traceback
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import boligsiden as bs
+from . import finansdanmark, news, notify
+from .http import FetchError
+
+TZ = ZoneInfo("Europe/Copenhagen")
+ROOT = Path(__file__).resolve().parent.parent
+PAGE_URL = os.environ.get("PAGE_URL", "https://videsdk.github.io/bolig/")
+
+SCOPES = {
+    "frederiksberg": {
+        "params": {"municipalities": "frederiksberg", "addressTypes": "condo"},
+        # 2000 Frederiksberg + 1800–1999 Frederiksberg C
+        "zip_ok": lambda z: z == 2000 or (z is not None and 1800 <= z <= 1999),
+        "types": {"condo"},
+    },
+    "hvidovre": {
+        "params": {"municipalities": "hvidovre", "addressTypes": "villa,terraced house"},
+        "zip_ok": lambda z: True,
+        "types": {"villa", "terraced house"},
+    },
+}
+WATCH_AREA = "fulgt"
+WITHDRAWN_AFTER_DAYS = 120
+SALE_CHECK_EVERY_DAYS = 7
+SALES_YEARS_BACK = 6
+EVENT_KEEP_DAYS = 120
+
+
+# ---------------------------------------------------------------- utilities
+
+def kr(x):
+    return f"{round(x):,}".replace(",", ".") + " kr"
+
+
+def pct(new, old):
+    return (new - old) / old * 100 if old else 0.0
+
+
+def load(path, default):
+    try:
+        return json.loads(path.read_text())
+    except FileNotFoundError:
+        return default
+
+
+def save(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=True))
+    tmp.replace(path)
+
+
+def days_between(a, b):
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+# ---------------------------------------------------------------- state
+
+class State:
+    def __init__(self, data_dir):
+        self.dir = data_dir
+        self.cases = load(data_dir / "cases.json", {})
+        self.sales = load(data_dir / "sales.json", {})
+        self.events = load(data_dir / "events.json", [])
+        self.meta = load(data_dir / "meta.json", {})
+        self.watch = load(data_dir / "watch.json", {})
+        self.news = load(data_dir / "news.json", {"items": []})
+        self.fd = load(data_dir / "fd.json", {})
+
+    def write(self):
+        for name in ("cases", "sales", "events", "meta", "watch", "news", "fd"):
+            save(self.dir / f"{name}.json", getattr(self, name))
+
+
+# ---------------------------------------------------------------- core logic
+
+def tags_for(rec, watched):
+    tags = []
+    if rec["area"] == "frederiksberg" and rec.get("road") == "nyelandsvej":
+        tags.append("nyelandsvej")
+    if rec.get("addressID") in watched:
+        tags.append("fulgt")
+    return tags
+
+
+def make_event(ctx, kind, rec, text, **extra):
+    ev = {
+        "run": ctx["run"], "date": ctx["today"], "kind": kind, "text": text,
+        "caseID": rec.get("caseID"), "addressID": rec.get("addressID"),
+        "address": rec.get("address"), "url": rec.get("url"), "tags": rec.get("tags", []),
+    }
+    ev.update(extra)
+    return ev
+
+
+def diff_scope(cases, current, area, ctx, watched, silent=False):
+    """Compare open cases of one area with what the API returns now.
+    Mutates `cases`, returns a list of events (only for followed/Nyelandsvej homes)."""
+    today = ctx["today"]
+    events = []
+
+    def emit(kind, rec, text, **kw):
+        if rec.get("tags") and not silent:
+            events.append(make_event(ctx, kind, rec, text, **kw))
+
+    gone_by_address = {}
+    for c in cases.values():
+        if c["status"] in ("fjernet", "trukket") and c.get("addressID"):
+            gone_by_address.setdefault(c["addressID"], []).append(c)
+
+    for cid, new in current.items():
+        old = cases.get(cid)
+        if old is None:
+            rec = dict(new)
+            rec.update(
+                status="aktiv", first_seen=today, last_seen=today,
+                listed_since=(date.fromisoformat(today) - timedelta(days=new.get("daysOnMarket") or 0)).isoformat(),
+                price_history=[[today, new["price"]]] if new.get("price") else [],
+            )
+            rec["tags"] = tags_for(rec, watched)
+            cases[cid] = rec
+            previous = [p for p in gone_by_address.get(rec.get("addressID"), []) if p["caseID"] != cid]
+            if previous:
+                for p in previous:
+                    p["status"] = "genudbudt"
+                    p["relisted_as"] = cid
+                emit("genudbudt", rec, f"Genudbudt: {rec['address']} til {kr(rec['price'])}", price=rec["price"])
+            else:
+                prefix = "Følger nu" if area == WATCH_AREA else "Ny bolig"
+                emit("ny", rec, f"{prefix}: {rec['address']}, {kr(rec['price'])}"
+                     + (f", {rec['m2']} m²" if rec.get("m2") else ""), price=rec["price"])
+            continue
+
+        # existing case: refresh descriptive fields
+        for k in ("lat", "lon", "m2", "rooms", "image", "url", "daysOnMarket"):
+            if new.get(k) is not None:
+                old[k] = new[k]
+        old["last_seen"] = today
+        old["tags"] = tags_for(old, watched)
+        if old["status"] != "aktiv":
+            old["status"] = "aktiv"
+            old.pop("removed_at", None)
+            emit("genudbudt", old, f"Genudbudt: {old['address']} til {kr(new['price'])}", price=new["price"])
+        last_price = old["price_history"][-1][1] if old["price_history"] else None
+        if new.get("price") and last_price and new["price"] != last_price:
+            first_price = old["price_history"][0][1]
+            old["price_history"].append([today, new["price"]])
+            d = new["price"] - last_price
+            word = "Prisfald" if d < 0 else "Prisstigning"
+            emit("pris", old,
+                 f"{word}: {old['address']} {kr(last_price)} → {kr(new['price'])} "
+                 f"({pct(new['price'], last_price):+.1f}%, {pct(new['price'], first_price):+.1f}% siden start)",
+                 old_price=last_price, price=new["price"], first_price=first_price)
+        elif new.get("price") and not last_price:
+            old["price_history"].append([today, new["price"]])
+        old["price"] = new.get("price") or old.get("price")
+
+    for cid, rec in cases.items():
+        if rec["area"] == area and rec["status"] == "aktiv" and cid not in current:
+            rec["status"] = "fjernet"
+            rec["removed_at"] = today
+            days = rec.get("daysOnMarket")
+            emit("fjernet", rec, f"Fjernet fra markedet: {rec['address']}, sidste pris {kr(rec['price'])}"
+                 + (f", {days} dage til salg" if days else ""), price=rec["price"])
+    return events
+
+
+def sale_from_registration(r, addr, rec):
+    m2 = r.get("livingArea") or addr.get("livingArea") or rec.get("m2") or r.get("area")
+    coords = addr.get("coordinates") or {}
+    return {
+        "id": str(r.get("registrationID") or f"{addr.get('addressID')}:{r['date']}"),
+        "area": rec["area"], "type": rec.get("type") or addr.get("addressType"),
+        "date": r["date"], "amount": r["amount"], "m2": m2,
+        "lat": coords.get("lat", rec.get("lat")), "lon": coords.get("lon", rec.get("lon")),
+        "address": rec.get("address") or bs.address_text(addr),
+        "addressID": addr.get("addressID") or rec.get("addressID"),
+    }
+
+
+def plausible(sale):
+    m2 = sale.get("m2") or 0
+    return m2 >= 15 and 5_000 <= sale["amount"] / m2 <= 400_000
+
+
+def add_sales(sales, addr, rec, today):
+    """Store ordinary sales registered on this address (last N years). Returns new ones."""
+    if rec["area"] not in SCOPES:
+        return []
+    cutoff = (date.fromisoformat(today) - timedelta(days=365 * SALES_YEARS_BACK)).isoformat()
+    added = []
+    for r in bs.registrations(addr):
+        if r["date"] < cutoff:
+            continue
+        s = sale_from_registration(r, addr, rec)
+        if s["id"] in sales or not plausible(s):
+            continue
+        s["first_seen"] = today
+        sales[s["id"]] = s
+        added.append(s)
+    return added
+
+
+def apply_sale_check(rec, addr, ctx):
+    """For a removed case: did a sale get registered? Returns event or None."""
+    today = ctx["today"]
+    rec["last_sale_check"] = today
+    since = rec.get("listed_since") or rec.get("first_seen")
+    regs = [r for r in bs.registrations(addr) if r["date"] >= since]
+    if regs:
+        r = max(regs, key=lambda r: r["date"])
+        first = rec["price_history"][0][1] if rec.get("price_history") else None
+        last = rec["price_history"][-1][1] if rec.get("price_history") else None
+        rec["status"] = "solgt"
+        rec["sale"] = {"date": r["date"], "amount": r["amount"]}
+        txt = f"Solgt: {rec['address']} for {kr(r['amount'])} den {r['date']}"
+        if last:
+            txt += f" ({pct(r['amount'], last):+.1f}% ift. sidste udbudspris"
+            txt += f", {pct(r['amount'], first):+.1f}% ift. første)" if first and first != last else ")"
+        return make_event(ctx, "solgt", rec, txt, price=r["amount"], last_price=last, first_price=first)
+    if rec.get("removed_at") and days_between(rec["removed_at"], today) > WITHDRAWN_AFTER_DAYS:
+        rec["status"] = "trukket"
+        return make_event(ctx, "trukket", rec, f"Trukket tilbage (intet salg registreret efter {WITHDRAWN_AFTER_DAYS} dage): {rec['address']}")
+    return None
+
+
+# ---------------------------------------------------------------- run
+
+def run(state, ctx, log):
+    events = []
+    cases = state.cases
+    watched_lines = read_watchlist()
+    resolve_watchlist(state, watched_lines, ctx, log)
+    watched = {state.watch[l]["addressID"] for l in watched_lines if state.watch.get(l, {}).get("addressID")}
+    init = state.meta.setdefault("initialized", {})
+    sold_count = {}
+
+    # 1. the two market scopes
+    for area, cfg in SCOPES.items():
+        try:
+            raw = bs.search_cases(cfg["params"])
+        except FetchError as e:
+            log(f"FEJL {area}: {e}")
+            ctx["errors"].append(f"Kunne ikke hente boliger til salg i {area.capitalize()}")
+            continue
+        current = {}
+        for c in raw:
+            a = c.get("address") or {}
+            if not cfg["zip_ok"](a.get("zipCode")) or c.get("addressType") not in cfg["types"]:
+                continue
+            rec = bs.case_record(c, area)
+            current[rec["caseID"]] = rec
+            add_sales(state.sales, a, rec, ctx["today"])
+        events += diff_scope(cases, current, area, ctx, watched, silent=not init.get(area))
+        init[area] = True
+        log(f"{area}: {len(current)} aktive")
+
+    # 2. followed homes outside the two scopes (or no longer listed)
+    covered = {c["addressID"] for c in cases.values() if c["area"] in SCOPES and c["status"] == "aktiv"}
+    fetched = {}
+    for aid in sorted(watched - covered):
+        try:
+            fetched[aid] = bs.get_address(aid)
+        except FetchError as e:
+            log(f"FEJL adresse {aid}: {e}")
+    current = {}
+    for addr in fetched.values():
+        for c in addr.get("cases") or []:
+            if c.get("status") != "open":
+                continue
+            known = cases.get(c["caseID"])
+            if known is None or known["area"] == WATCH_AREA:
+                current[c["caseID"]] = bs.case_record(c, WATCH_AREA, address=addr)
+    # only judge watched cases whose address was actually fetched this run
+    sub = {k: v for k, v in cases.items() if v["area"] == WATCH_AREA and v.get("addressID") in fetched}
+    events += diff_scope(sub, current, WATCH_AREA, ctx, watched)
+    cases.update(sub)
+
+    # 3. removed listings: look for a registered sale
+    for cid, rec in cases.items():
+        if rec["status"] != "fjernet":
+            continue
+        important = bool(rec.get("tags"))
+        last = rec.get("last_sale_check") or rec.get("removed_at")
+        due = important or days_between(last, ctx["today"]) >= SALE_CHECK_EVERY_DAYS
+        if not due or (not important and ctx["slot"] != "am"):
+            continue
+        addr = fetched.get(rec.get("addressID"))
+        if addr is None:
+            try:
+                addr = bs.get_address(rec["addressID"])
+            except FetchError as e:
+                log(f"FEJL salgstjek {rec['address']}: {e}")
+                continue
+        add_sales(state.sales, addr, rec, ctx["today"])
+        ev = apply_sale_check(rec, addr, ctx)
+        if ev and rec.get("tags"):
+            events.append(ev)
+        if ev and ev["kind"] == "solgt" and rec["area"] in SCOPES:
+            sold_count[rec["area"]] = sold_count.get(rec["area"], 0) + 1
+
+    # summary of sales detected on listings that left the market
+    for area, n in sold_count.items():
+        events.append({"run": ctx["run"], "date": ctx["today"], "kind": "salg", "tags": [],
+                       "text": f"{n} {'ny' if n == 1 else 'nye'} registrerede salg i {area.capitalize()}",
+                       "area": area, "count": n})
+
+    # 4. boligtal (press releases)
+    try:
+        items = news.fetch()
+        seen = {i["id"] for i in state.news.get("items", [])}
+        first = not state.news.get("items")
+        for it in items:
+            if it["id"] not in seen and not first:
+                events.append({"run": ctx["run"], "date": ctx["today"], "kind": "boligtal", "tags": [],
+                               "text": f"Nye boligtal fra Boligsiden: {it['title']}", "url": it["url"]})
+        state.news = {"items": items, "fetched": ctx["now"]}
+    except Exception as e:  # noqa: BLE001 – a feed hiccup must not stop the run
+        log(f"FEJL nyheder: {e}")
+
+    # 5. Finans Danmark quarterly figures (once a day)
+    if ctx["slot"] == "am" or not state.fd:
+        try:
+            state.fd = {"series": finansdanmark.fetch(), "fetched": ctx["now"]}
+        except Exception as e:  # noqa: BLE001
+            log(f"FEJL Finans Danmark: {e}")
+
+    return events
+
+
+def read_watchlist():
+    p = ROOT / "watchlist.txt"
+    if not p.exists():
+        return []
+    return [l.strip() for l in p.read_text().splitlines() if l.strip() and not l.strip().startswith("#")]
+
+
+def resolve_watchlist(state, lines, ctx, log):
+    for line in lines:
+        entry = state.watch.get(line)
+        if entry and (entry.get("addressID") or entry.get("tried") == ctx["today"]):
+            continue
+        try:
+            aid = bs.resolve_watch(line)
+        except FetchError as e:
+            log(f"FEJL watchlist {line}: {e}")
+            aid = None
+        state.watch[line] = {"addressID": aid, "tried": ctx["today"]}
+        if not aid:
+            ctx["errors"].append(f"Kunne ikke finde boligen: {line}")
+    for line in list(state.watch):
+        if line not in lines:
+            del state.watch[line]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true", help="kør uanset tidspunkt")
+    ap.add_argument("--no-notify", action="store_true")
+    ap.add_argument("--data", default=str(ROOT / "data"))
+    args = ap.parse_args(argv)
+
+    now = datetime.now(TZ)
+    slot = "am" if now.hour < 17 else "pm"
+    slot_id = f"{now.date().isoformat()}-{slot}"
+    state = State(Path(args.data))
+    if not args.force:
+        if now.hour < 7:
+            print("For tidligt – springer over")
+            return 0
+        if state.meta.get("last_slot") == slot_id:
+            print(f"{slot_id} er allerede kørt – springer over")
+            return 0
+
+    ctx = {"today": now.date().isoformat(), "now": now.isoformat(timespec="minutes"),
+           "run": now.strftime("%Y%m%d%H%M"), "slot": slot, "errors": []}
+    log = lambda m: print(m, file=sys.stderr)  # noqa: E731
+
+    try:
+        events = run(state, ctx, log)
+    except Exception:
+        traceback.print_exc()
+        return 1
+
+    cutoff = (now.date() - timedelta(days=EVENT_KEEP_DAYS)).isoformat()
+    state.events = [e for e in state.events if e["date"] >= cutoff] + events
+    state.meta.update(last_run=ctx["run"], last_run_at=ctx["now"], last_slot=slot_id, errors=ctx["errors"])
+    state.write()
+    log(f"{len(events)} hændelser")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("ran=true\n")
+
+    if events and not args.no_notify:
+        try:
+            notify.send(f"Boligrapport: {len(events)} nyt", [e["text"] for e in events], PAGE_URL)
+        except Exception as e:  # noqa: BLE001
+            log(f"FEJL notifikation: {e}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
