@@ -102,6 +102,17 @@ function rangeFilter(label, unit, onChange, scale = 1) {
   return wrap;
 }
 
+/* "Bolig 120 m² · Grund 700 m² · Kælder 40 m²" – whole square metres, missing parts left out */
+function areasText(x) {
+  const parts = [];
+  if (x.m2) parts.push(`Bolig ${Math.round(x.m2)} m²`);
+  if (x.lot) parts.push(`Grund ${nf.format(Math.round(x.lot))} m²`);
+  if (x.basement) parts.push(`Kælder ${Math.round(x.basement)} m²`);
+  return parts.join(' · ');
+}
+const fixUrl = u => u && u.replace(/-\d{8}_[\w]*$/, ''); // older data carried a register id suffix
+const bsLink = url => url ? el('a', { href: fixUrl(url), target: '_blank', rel: 'noopener' }, 'Se boligen på boligsiden.dk →') : null;
+
 /* ------------------------------------------------------------------ data */
 async function load(name) {
   try {
@@ -122,6 +133,7 @@ async function main() {
   D.events = D.events || [];
   D.cases = D.cases || {};
   D.watch = D.watch || {};
+  for (const c of Object.values(D.cases)) c.url = fixUrl(c.url);
   D.salesList = Object.values(D.sales || {})
     .filter(s => s.m2 && s.amount)
     .map(s => ({ ...s, d: parseDate(s.date), kr_m2: s.amount / s.m2, m2: Math.round(s.m2) }))
@@ -211,7 +223,7 @@ function card(c) {
   const [stLabel, stCls] = STATUS[c.status] || [c.status, ''];
   const total = first && last && first !== last ? pct(last, first) : null;
   const facts = [];
-  if (c.m2) facts.push(`${c.m2} m²`);
+  if (c.m2) facts.push(areasText(c));
   if (c.rooms) facts.push(`${c.rooms} vær.`);
   if (c.m2 && last) facts.push(krm2(last / c.m2));
   if (c.status === 'aktiv' && c.daysOnMarket != null) facts.push(`${c.daysOnMarket} dage til salg`);
@@ -641,9 +653,10 @@ function hexBin(sales, lat0) {
 
 function saleLines(items, max = 8) {
   return items.slice().sort((a, b) => b.d - a.d).slice(0, max)
-    .map(s => el('div', {}, s.listing
-      ? `${s.address.split(',').slice(0, 2).join(',')} · ${kr(s.amount)} · ${nf.format(s.kr_m2)} kr/m²`
-      : `${fmtShort(s.date)} ${s.date.slice(0, 4)} · ${s.address.split(',').slice(0, 2).join(',')} · ${kr(s.amount)} · ${nf.format(s.kr_m2)} kr/m²`));
+    .map(s => el('div', { class: 'pl' },
+      s.url ? el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.address.split(',').slice(0, 2).join(',')) : s.address.split(',').slice(0, 2).join(','),
+      el('div', { class: 'muted' }, (s.listing ? '' : `Solgt ${fmtShort(s.date)} ${s.date.slice(0, 4)} · `) + `${kr(s.amount)} · ${nf.format(s.kr_m2)} kr/m²`),
+      el('div', { class: 'muted' }, areasText(s))));
 }
 
 /* a listing as a map item; flags new listings and price cuts inside the change window */
@@ -657,7 +670,7 @@ function listingItem(c, since, days) {
     if (h[i][1] < h[i - 1][1]) { cut = { date: h[i][0], from: h[i - 1][1], to: h[i][1] }; break; }
   }
   return {
-    listing: true, lat: c.lat, lon: c.lon, kr_m2: c.price / c.m2, amount: c.price, m2: c.m2, type: c.type,
+    listing: true, lat: c.lat, lon: c.lon, kr_m2: c.price / c.m2, amount: c.price, m2: c.m2, lot: c.lot, basement: c.basement, type: c.type,
     address: c.address, url: c.url, date: c.first_seen, d: parseDate(c.first_seen), isNew, cut, c,
   };
 }
@@ -738,8 +751,8 @@ function drawSalesMap(map, items, marks, view, legendBox, opt = {}) {
   for (const c of opt.demo || []) {
     const icon = L.divIcon({ className: '', html: `<div class="demo-pin">${c.demo.score}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
     const mk = L.marker([c.lat, c.lon], { icon });
-    mk.bindPopup(() => el('div', {}, el('b', {}, c.address), el('div', {}, `${kr(c.price)} · ${c.m2} m² → byggeret ${c.demo.byggeret} m²`),
-      el('div', {}, `Score ${c.demo.score}: ${c.demo.reasons.join(' · ')}`), el('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden')));
+    mk.bindPopup(() => el('div', {}, el('b', {}, c.address), el('div', {}, `${kr(c.price)} · byggeret ${c.demo.byggeret} m²`), el('div', {}, areasText(c)),
+      el('div', {}, `Score ${c.demo.score}: ${c.demo.reasons.join(' · ')}`), bsLink(c.url)));
     map._markLayer.addLayer(mk);
   }
 
@@ -750,9 +763,9 @@ function drawSalesMap(map, items, marks, view, legendBox, opt = {}) {
     const near = [...hexBin([{ lat: c.lat, lon: c.lon, kr_m2: 0 }], lat0).keys()][0];
     const b = bins.get(near);
     mk.bindPopup(() => el('div', {},
-      el('b', {}, c.address), el('div', {}, `Udbudspris ${kr(c.price)}` + (own ? ` · ${krm2(own)}` : '')),
+      el('b', {}, c.address), el('div', {}, `Udbudspris ${kr(c.price)}` + (own ? ` · ${krm2(own)}` : '')), el('div', {}, areasText(c)),
       b && own ? el('div', {}, `Området: ${krm2(b.avg)} (${b.items.length} ${word}) → ${fmtPct(pct(own, b.avg))}`) : el('div', {}, `Ingen ${word} i området`),
-      el('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden')));
+      bsLink(c.url)));
     mk.bindTooltip(c.address.split(',').slice(0, 2).join(','));
     map._markLayer.addLayer(mk);
   }
@@ -783,12 +796,15 @@ function drawSalesMap(map, items, marks, view, legendBox, opt = {}) {
 }
 
 function itemPopup(s) {
-  if (!s.listing) return el('div', {}, el('b', {}, krm2(s.kr_m2)), el('div', {}, s.address), el('div', {}, `${kr(s.amount)} · ${s.m2} m² · ${fmtDate(s.date)}`));
+  if (!s.listing) {
+    return el('div', {}, el('b', {}, s.address), el('div', {}, `Solgt ${fmtDate(s.date)} for ${kr(s.amount)} · ${krm2(s.kr_m2)}`),
+      el('div', {}, areasText(s)), bsLink(s.url));
+  }
   return el('div', {},
-    el('b', {}, krm2(s.kr_m2)), el('div', {}, s.address), el('div', {}, `Udbudspris ${kr(s.amount)} · ${s.m2} m²`),
+    el('b', {}, s.address), el('div', {}, `Udbudspris ${kr(s.amount)} · ${krm2(s.kr_m2)}`), el('div', {}, areasText(s)),
     s.isNew ? el('div', {}, `Ny på markedet ${fmtDate(s.date)}`) : null,
     s.cut ? el('div', {}, `Prisfald ${fmtDate(s.cut.date)}: ${kr(s.cut.from)} → ${kr(s.cut.to)} (${fmtPct(pct(s.cut.to, s.cut.from))})`) : null,
-    el('a', { href: s.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden'));
+    bsLink(s.url));
 }
 
 /* ------------------------------------------------------------------ nedrivningscases */
@@ -812,7 +828,7 @@ function demoRow(c, since) {
         c.status !== 'aktiv' ? el('span', { class: `badge ${stCls}` }, stLabel) : null,
         c.sale ? el('span', {}, `Solgt ${kr(c.sale.amount)}`) : null),
       el('div', { class: 'price' }, kr(c.price)),
-      el('div', { class: 'facts' }, `${c.m2 || '?'} m² hus → byggeret ${c.demo.byggeret} m² · grund ${c.lot} m² · ${nf.format(c.demo.kr_grund_m2)} kr/grund-m²`),
+      el('div', { class: 'facts' }, `${areasText(c)} · byggeret ${c.demo.byggeret} m² · ${nf.format(c.demo.kr_grund_m2)} kr/grund-m²`),
       el('div', { class: 'facts' }, c.demo.reasons.join(' · '))));
 }
 
@@ -864,9 +880,10 @@ function renderNedrivning() {
       mk.bindPopup(() => el('div', {},
         el('b', {}, `Score ${c.demo.score} · ${c.address.split(',')[0]}`),
         el('div', {}, `${kr(c.price)}` + (active ? '' : ` · ${(STATUS[c.status] || [c.status])[0]}`)),
-        el('div', {}, `${c.m2 || '?'} m² hus → byggeret ${c.demo.byggeret} m² · grund ${c.lot} m²`),
-        el('div', {}, c.demo.reasons.join(' · ')),
-        el('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden')));
+        el('div', {}, areasText(c)),
+        el('div', {}, `Byggeret ${c.demo.byggeret} m² (30% af grunden)`),
+        el('div', { class: 'muted' }, c.demo.reasons.join(' · ')),
+        bsLink(c.url)));
       layer.addLayer(mk);
     }
     const kids = [];

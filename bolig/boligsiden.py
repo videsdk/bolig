@@ -49,9 +49,8 @@ def address_text(a):
 
 
 def address_url(a):
-    slug = a.get("slugAddress") or a.get("slug") or ""
-    g = a.get("gstkvhx")
-    return f"{SITE}/adresse/{slug}-{g}" if g else f"{SITE}/adresse/{slug}"
+    # boligsiden's address pages: /adresse/<slug>, e.g. /adresse/hvidovrevej-213-2650-hvidovre
+    return f"{SITE}/adresse/{a.get('slugAddress') or a.get('slug') or ''}"
 
 
 def case_record(c, area, address=None):
@@ -70,6 +69,7 @@ def case_record(c, area, address=None):
         "lat": coords.get("lat"),
         "lon": coords.get("lon"),
         "m2": c.get("housingArea") or a.get("livingArea"),
+        "basement": c.get("basementArea") or max((b.get("basementArea") or 0 for b in a.get("buildings") or []), default=0) or None,
         "rooms": c.get("numberOfRooms"),
         "price": c.get("priceCash"),
         "daysOnMarket": c.get("daysOnMarket"),

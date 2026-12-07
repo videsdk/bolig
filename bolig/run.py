@@ -147,7 +147,7 @@ def diff_scope(cases, current, area, ctx, watched, silent=False):
             continue
 
         # existing case: refresh descriptive fields
-        for k in ("lat", "lon", "m2", "rooms", "image", "url", "daysOnMarket") + FEATURE_KEYS:
+        for k in ("lat", "lon", "m2", "basement", "rooms", "image", "url", "daysOnMarket") + FEATURE_KEYS:
             if new.get(k) is not None:
                 old[k] = new[k]
         old["last_seen"] = today
@@ -207,7 +207,7 @@ def record_sale(sales, reg, addr, rec, today):
     s = sale_from_registration(reg, addr, rec)
     if s["id"] in sales or not plausible(s):
         return None
-    s.update(first_seen=today, caseID=rec.get("caseID"),
+    s.update(first_seen=today, caseID=rec.get("caseID"), url=rec.get("url"), lot=rec.get("lot"), basement=rec.get("basement"),
              last_ask=rec["price_history"][-1][1] if rec.get("price_history") else None,
              first_ask=rec["price_history"][0][1] if rec.get("price_history") else None)
     sales[s["id"]] = s

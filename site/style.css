@@ -167,3 +167,6 @@ ul.rel { overflow-wrap: anywhere; }
 .range { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
 .range input.rng { width: 64px; font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border);
   background: var(--surface-1); color: var(--text-primary); }
+.leaflet-popup-content .pl { margin-top: 6px; }
+.leaflet-popup-content a { font-weight: 600; }
+.leaflet-popup-content > div > div { margin-top: 2px; }
