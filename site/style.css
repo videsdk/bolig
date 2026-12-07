@@ -163,3 +163,4 @@ ul.rel { overflow-wrap: anywhere; }
   font: 700 11px/18px system-ui, sans-serif; text-align: center; box-sizing: border-box; }
 .demo-pin.small { display: inline-block; width: 16px; height: 16px; font-size: 9px; line-height: 12px; }
 .maplegend .ring { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid; box-sizing: border-box; }
+#nedrivning-map { height: 460px; }

@@ -792,15 +792,78 @@ function demoRow(c, since) {
       el('div', { class: 'facts' }, c.demo.reasons.join(' · '))));
 }
 
+const DEMO_BREAKS = [6, 9, 12, 15]; // score classes -> RAMP
+
 function renderNedrivning() {
   const box = document.getElementById('nedrivning-list');
   if (!box) return;
   const since = (D.meta.tracking_since || {}).hvidovre || '';
-  const list = topDemolition();
-  if (!list.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer opfylder kravene lige nu.')); return; }
-  const top = list.slice(0, 10), rest = list.slice(10);
-  box.replaceChildren(...top.map(c => demoRow(c, since)),
-    rest.length ? el('details', { class: 'more' }, el('summary', {}, `Vis alle (${list.length})`), el('div', { class: 'cards' }, rest.map(c => demoRow(c, since)))) : '');
+  const all = topDemolition();
+  const st = { min: 0 };
+  const ctl = document.getElementById('nedrivning-ctl');
+  const count = document.getElementById('nedrivning-count');
+  const legend = document.getElementById('nedrivning-legend');
+  ctl.replaceChildren(el('span', { class: 'muted', style: 'align-self:center' }, 'Minimum score:'),
+    seg([[0, 'Alle'], [8, '8+'], [12, '12+']], st.min, v => { st.min = v; draw(); }, 'Minimum score'));
+
+  const mapDiv = document.getElementById('nedrivning-map');
+  const map = L.map(mapDiv, { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([55.640, 12.470], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  const pts = all.filter(c => c.lat).map(c => [c.lat, c.lon]);
+  const fit = () => { map.invalidateSize(); if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.05)); };
+  fit();
+  const layer = L.layerGroup().addTo(map);
+  map.on('moveend', () => drawList());
+  addEventListener('load', fit);
+
+  function visible() { return all.filter(c => c.demo.score >= st.min); }
+
+  function draw() {
+    layer.clearLayers();
+    const surface = cssVar('--surface-1');
+    for (const c of visible().slice().sort((a, b) => a.demo.score - b.demo.score)) {
+      if (!c.lat) continue;
+      const active = c.status === 'aktiv';
+      const mk = L.circleMarker([c.lat, c.lon], {
+        radius: 7, color: surface, weight: 2, fillOpacity: active ? 0.95 : 0.5,
+        fillColor: active ? RAMP[classOf(c.demo.score, DEMO_BREAKS)] : '#9c9c9c',
+      });
+      mk.bindTooltip(`Score ${c.demo.score} · ${c.address.split(',')[0]}`);
+      mk.bindPopup(() => el('div', {},
+        el('b', {}, `Score ${c.demo.score} · ${c.address.split(',')[0]}`),
+        el('div', {}, `${kr(c.price)}` + (active ? '' : ` · ${(STATUS[c.status] || [c.status])[0]}`)),
+        el('div', {}, `${c.m2 || '?'} m² hus → byggeret ${c.demo.byggeret} m² · grund ${c.lot} m²`),
+        el('div', {}, c.demo.reasons.join(' · ')),
+        el('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden')));
+      layer.addLayer(mk);
+    }
+    const kids = [];
+    const edges = [null, ...DEMO_BREAKS, null];
+    RAMP.forEach((col, i) => {
+      const lo = edges[i], hi = edges[i + 1];
+      kids.push(el('span', { class: 'sw', style: `background:${col}` }),
+        el('span', {}, lo == null ? `under ${hi}` : hi == null ? `${lo}+` : `${lo}–${hi - 1}`), el('span', { class: 'gap' }));
+    });
+    kids.push(el('span', { class: 'sw', style: 'background:#9c9c9c;opacity:.6' }), el('span', {}, 'fjernet/solgt'), el('span', { class: 'gap' }), el('span', {}, '· point'));
+    legend.replaceChildren(...kids);
+    drawList();
+  }
+
+  function drawList() {
+    const b = map.getBounds();
+    const vis = visible();
+    const list = vis.filter(c => !c.lat || b.contains([c.lat, c.lon]));
+    count.textContent = `Viser ${list.length} af ${vis.length} villaer` + (list.length < vis.length ? ' i kortudsnittet – zoom ud for at se alle' : '') + '.';
+    if (!list.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer i dette udsnit.')); return; }
+    const top = list.slice(0, 10), rest = list.slice(10);
+    box.replaceChildren(...top.map(c => demoRow(c, since)),
+      rest.length ? el('details', { class: 'more' }, el('summary', {}, `Vis alle (${list.length})`), el('div', { class: 'cards' }, rest.map(c => demoRow(c, since)))) : '');
+  }
+
+  if (!all.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer opfylder kravene lige nu.')); return; }
+  draw();
 }
 
 main();
