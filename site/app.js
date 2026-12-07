@@ -263,6 +263,8 @@ function renderBoligtal() {
   for (const [area, type, label] of segs) {
     const m1 = D.salesList.filter(s => s.area === area && s.type === type && monthKey(s.date) === k1);
     const m2 = D.salesList.filter(s => s.area === area && s.type === type && monthKey(s.date) === k2);
+    const since = (D.meta.tracking_since || {})[area];
+    const notTracked = since && iso(new Date(prev.getFullYear(), prev.getMonth() + 1, 0)) < since;
     const v1 = m1.length ? mean(m1.map(s => s.kr_m2)) : null;
     const v2 = m2.length ? mean(m2.map(s => s.kr_m2)) : null;
     tiles.append(el('div', { class: 'tile' },
@@ -270,7 +272,7 @@ function renderBoligtal() {
       el('div', { class: 'value' }, v1 ? krm2(v1) : '–'),
       el('div', { class: 'delta' }, v1
         ? `${m1.length} salg` + (v2 ? ` · ${fmtPct(pct(v1, v2))} ift. ${MONTHS[prev2.getMonth()]}` : '')
-        : 'Ingen registrerede salg endnu')));
+        : notTracked ? `Følges fra ${fmtDate(since)}` : 'Ingen registrerede salg endnu')));
   }
   const fdSeries = (D.fd && D.fd.series) || {};
   for (const [key, label] of [['frederiksberg:ejerlejlighed', 'Finans Danmark, Frederiksberg ejerl.'], ['hvidovre:hus', 'Finans Danmark, Hvidovre huse']]) {
@@ -343,7 +345,8 @@ function buildArea(A) {
       .map(([q, v]) => ({ x: quarterMid(q), y: v, q })).filter(p => p.x >= from);
     l1.replaceChildren(legend());
     l2.replaceChildren(el('div', { class: 'legend' }, A.types.map(t => el('span', {}, el('span', { class: 'key dot', style: `background:${cssVar(t.color)}` }), t.label))));
-    const opts = { from, to: TODAY, mode: st.mode };
+    const since = D.meta.tracking_since && D.meta.tracking_since[A.key] ? parseDate(D.meta.tracking_since[A.key]) : null;
+    const opts = { from, to: TODAY, mode: st.mode, since };
     drawChart(c1, A.types.map(t => ({ ...t, sales: sales.filter(s => s.type === t.key) })), { ...opts, metric: 'kr_m2', fmt: krm2, ref: fd, refLabel: A.fd[1] });
     drawChart(c2, A.types.map(t => ({ ...t, sales: sales.filter(s => s.type === t.key) })), { ...opts, metric: 'amount', fmt: kr });
     note.textContent = st.mode === 'dag'
@@ -450,8 +453,10 @@ function drawChart(box, series, o) {
   });
   const ref = o.ref || [];
   const all = groups.flatMap(g => g.pts.map(p => p.y).concat(g.roll.map(p => p.y))).concat(ref.map(p => p.y));
-  if (!groups.some(g => g.pts.length)) {
-    box.replaceChildren(el('p', { class: 'empty' }, 'Ingen registrerede salg i perioden endnu.'));
+  const hasSales = groups.some(g => g.pts.length);
+  const sinceTxt = o.since ? `Egne salg registreres fra ${fmtDate(iso(o.since))}. De første dukker op, når solgte boliger er tinglyst (typisk 1–3 måneder efter salget).` : '';
+  if (!hasSales && !ref.length) {
+    box.replaceChildren(el('p', { class: 'empty' }, 'Ingen registrerede salg i perioden endnu. ' + sinceTxt));
     return;
   }
   let lo, hi;
@@ -476,6 +481,11 @@ function drawChart(box, series, o) {
   }
 
   const prelim = new Date(TODAY.getFullYear(), TODAY.getMonth() - 2, 1);
+  if (o.since && o.since > o.from) {
+    const xs = X(o.since);
+    sv('line', { x1: xs, x2: xs, y1: m.t, y2: m.t + ih, stroke: cssVar('--axis'), 'stroke-width': 1 }, svg);
+    sv('text', { class: 'lbl', x: xs - 4, y: m.t + 2, 'text-anchor': 'end' }, svg).textContent = 'egne salg fra her';
+  }
   const marks = sv('g', {}, svg);
 
   if (o.mode === 'maaned') {
@@ -516,7 +526,7 @@ function drawChart(box, series, o) {
     });
   }
   svg.setAttribute('aria-label', `Graf: ${o.metric === 'kr_m2' ? 'pris pr. m²' : 'salgspris'}, ${groups.map(g => `${g.label} ${g.pts.reduce((s, p) => s + p.n, 0)} salg`).join(', ')}`);
-  box.replaceChildren(svg);
+  box.replaceChildren(svg, hasSales ? '' : el('p', { class: 'empty' }, sinceTxt));
 }
 
 /* ------------------------------------------------------------------ map */
@@ -624,7 +634,7 @@ function drawSalesMap(map, sales, marks, view, legendBox) {
     });
     if (view === 'hex') kids.push(el('span', { class: 'sw', style: 'background:#9c9c9c;opacity:.5' }), el('span', {}, 'færre end 3 salg'), el('span', { class: 'gap' }));
   } else {
-    kids.push(el('span', {}, 'Ingen salg med placering i perioden endnu.'));
+    kids.push(el('span', {}, 'Ingen registrerede salg endnu – kortet fyldes op, efterhånden som solgte boliger bliver tinglyst.'));
   }
   if (marks.length) kids.push(el('span', { class: 'sw', style: `background:${ink};border-radius:50%;width:10px` }), el('span', {}, 'dine boliger'));
   kids.push(el('span', { class: 'gap' }), el('span', {}, `· ${sales.length} salg · kr/m²`));

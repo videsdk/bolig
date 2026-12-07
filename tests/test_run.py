@@ -1,7 +1,7 @@
 import unittest
 
 from bolig import boligsiden as bs
-from bolig.run import apply_sale_check, diff_scope
+from bolig.run import apply_sale_check, diff_scope, record_sale
 
 
 def ctx(today="2026-12-07"):
@@ -65,8 +65,14 @@ class SaleTests(unittest.TestCase):
         ]}
         ev = apply_sale_check(self.r, addr, ctx("2027-01-15"))
         self.assertEqual(ev["kind"], "solgt")
-        self.assertEqual(self.r["sale"], {"date": "2026-12-05", "amount": 4_900_000})
+        self.assertEqual((self.r["sale"]["date"], self.r["sale"]["amount"]), ("2026-12-05", 4_900_000))
         self.assertIn("-2.0%", ev["text"])
+        sales = {}
+        s = record_sale(sales, self.r["sale"]["registration"], {"addressID": "a-1", "livingArea": 80}, self.r, "2027-01-15")
+        self.assertEqual((s["amount"], s["m2"], s["last_ask"], s["area"]), (4_900_000, 80, 5_000_000, "frederiksberg"))
+        self.assertEqual(len(sales), 1)
+        # only the matched sale is stored, never older sales of the same address
+        self.assertIsNone(record_sale(sales, self.r["sale"]["registration"], {"addressID": "a-1", "livingArea": 80}, self.r, "2027-01-16"))
 
     def test_withdrawn_after_120_days(self):
         self.assertIsNone(apply_sale_check(self.r, {"registrations": []}, ctx("2027-02-01")))

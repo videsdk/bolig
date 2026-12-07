@@ -26,7 +26,7 @@ to gange dagligt, gemmer data i repoet og udgiver `site/` + `data/` på GitHub P
 
 - Boliger til salg: boligsidens søge-API, ca. 10 opslag pr. kørsel.
 - Salgspriser: når en bolig forsvinder fra markedet, tjekkes adressen ugentligt, indtil
-  et tinglyst salg dukker op (typisk 1–3 måneder). Tidligere salg af de samme adresser tages med som historik.
+  et tinglyst salg dukker op (typisk 1–3 måneder). Kun disse salg tæller i grafer og kort; historik før start kommer fra Finans Danmark.
 - Uden salg efter 120 dage regnes boligen som trukket tilbage.
 
 Tests: `python -m unittest`

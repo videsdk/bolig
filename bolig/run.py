@@ -35,7 +35,6 @@ SCOPES = {
 WATCH_AREA = "fulgt"
 WITHDRAWN_AFTER_DAYS = 120
 SALE_CHECK_EVERY_DAYS = 7
-SALES_YEARS_BACK = 6
 EVENT_KEEP_DAYS = 120
 
 
@@ -196,22 +195,20 @@ def plausible(sale):
     return m2 >= 15 and 5_000 <= sale["amount"] / m2 <= 400_000
 
 
-def add_sales(sales, addr, rec, today):
-    """Store ordinary sales registered on this address (last N years). Returns new ones."""
+def record_sale(sales, reg, addr, rec, today):
+    """Store the sale of a listing we followed on the market. Only these sales
+    feed the charts and maps, so monthly counts reflect the whole market
+    (from the day tracking started) instead of a skewed sample of old sales."""
     if rec["area"] not in SCOPES:
-        return []
-    cutoff = (date.fromisoformat(today) - timedelta(days=365 * SALES_YEARS_BACK)).isoformat()
-    added = []
-    for r in bs.registrations(addr):
-        if r["date"] < cutoff:
-            continue
-        s = sale_from_registration(r, addr, rec)
-        if s["id"] in sales or not plausible(s):
-            continue
-        s["first_seen"] = today
-        sales[s["id"]] = s
-        added.append(s)
-    return added
+        return None
+    s = sale_from_registration(reg, addr, rec)
+    if s["id"] in sales or not plausible(s):
+        return None
+    s.update(first_seen=today, caseID=rec.get("caseID"),
+             last_ask=rec["price_history"][-1][1] if rec.get("price_history") else None,
+             first_ask=rec["price_history"][0][1] if rec.get("price_history") else None)
+    sales[s["id"]] = s
+    return s
 
 
 def apply_sale_check(rec, addr, ctx):
@@ -225,7 +222,7 @@ def apply_sale_check(rec, addr, ctx):
         first = rec["price_history"][0][1] if rec.get("price_history") else None
         last = rec["price_history"][-1][1] if rec.get("price_history") else None
         rec["status"] = "solgt"
-        rec["sale"] = {"date": r["date"], "amount": r["amount"]}
+        rec["sale"] = {"date": r["date"], "amount": r["amount"], "registration": r}
         txt = f"Solgt: {rec['address']} for {kr(r['amount'])} den {r['date']}"
         if last:
             txt += f" ({pct(r['amount'], last):+.1f}% ift. sidste udbudspris"
@@ -263,9 +260,9 @@ def run(state, ctx, log):
                 continue
             rec = bs.case_record(c, area)
             current[rec["caseID"]] = rec
-            add_sales(state.sales, a, rec, ctx["today"])
         events += diff_scope(cases, current, area, ctx, watched, silent=not init.get(area))
         init[area] = True
+        state.meta.setdefault("tracking_since", {}).setdefault(area, ctx["today"])
         log(f"{area}: {len(current)} aktive")
 
     # 2. followed homes outside the two scopes (or no longer listed)
@@ -305,11 +302,10 @@ def run(state, ctx, log):
             except FetchError as e:
                 log(f"FEJL salgstjek {rec['address']}: {e}")
                 continue
-        add_sales(state.sales, addr, rec, ctx["today"])
         ev = apply_sale_check(rec, addr, ctx)
         if ev and rec.get("tags"):
             events.append(ev)
-        if ev and ev["kind"] == "solgt" and rec["area"] in SCOPES:
+        if ev and ev["kind"] == "solgt" and record_sale(state.sales, rec["sale"]["registration"], addr, rec, ctx["today"]):
             sold_count[rec["area"]] = sold_count.get(rec["area"], 0) + 1
 
     # summary of sales detected on listings that left the market
