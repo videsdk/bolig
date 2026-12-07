@@ -27,11 +27,12 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      ran: ${{ steps.run.outputs.ran }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # altid nyeste data, også ved genkørsel
 
       - uses: actions/setup-python@v7
         with:
@@ -55,12 +56,22 @@ jobs:
         run: |
           git config user.name "boligrapport"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          MSG="Data $(TZ=Europe/Copenhagen date '+%Y-%m-%d %H:%M')"
           git add data
-          if ! git diff --cached --quiet; then
-            git commit -m "Data $(TZ=Europe/Copenhagen date '+%Y-%m-%d %H:%M')"
-            git pull --rebase
-            git push
-          fi
+          git diff --cached --quiet && exit 0
+          git commit -qm "$MSG"
+          for i in 1 2 3; do
+            git push && exit 0
+            # main er ændret imens: læg vores data oven på den nyeste version
+            cp -r data "$RUNNER_TEMP/data"
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            rm -rf data && cp -r "$RUNNER_TEMP/data" data && rm -rf "$RUNNER_TEMP/data"
+            git add data
+            git diff --cached --quiet && exit 0
+            git commit -qm "$MSG"
+          done
+          exit 1
 
       - name: Byg side
         if: steps.run.outputs.ran == 'true'
@@ -74,6 +85,13 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    needs: update
+    if: needs.update.outputs.ran == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
-        if: steps.run.outputs.ran == 'true'
         uses: actions/deploy-pages@v5
