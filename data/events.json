@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "address": "Nyelandsvej 73, 3. 4, 2000 Frederiksberg",
+  "addressID": "0a3f50a2-9f96-32b8-e044-0003ba298018",
+  "caseID": "6ea706eb-1dc9-46b0-b152-87020fca0831",
+  "date": "2026-12-07",
+  "kind": "fjernet",
+  "price": 7695000,
+  "run": "202612072046",
+  "tags": [
+   "nyelandsvej"
+  ],
+  "text": "Fjernet fra markedet: Nyelandsvej 73, 3. 4, 2000 Frederiksberg, sidste pris 7.695.000 kr, 82 dage til salg",
+  "url": "https://www.boligsiden.dk/adresse/nyelandsvej-73-3-4-2000-frederiksberg-01470598__73__3___4"
+ }
+]
