@@ -82,6 +82,26 @@ function seg(options, value, onChange, label) {
   return wrap;
 }
 
+/* min–max filter; empty fields mean no limit. scale converts the typed number (e.g. mio. kr) */
+function rangeFilter(label, unit, onChange, scale = 1) {
+  const parse = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n * scale : null; };
+  const parseDec = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n * scale : null; };
+  const mk = ph => el('input', { type: 'text', inputmode: 'decimal', placeholder: ph, class: 'rng', 'aria-label': `${label} ${ph}` });
+  const lo = mk('min'), hi = mk('maks');
+  let t;
+  const fire = () => { clearTimeout(t); t = setTimeout(onChange, 250); };
+  lo.addEventListener('input', fire); hi.addEventListener('input', fire);
+  const p = scale === 1 ? parse : parseDec;
+  const wrap = el('label', { class: 'range' }, el('span', { class: 'muted' }, label), lo, '–', hi, el('span', { class: 'muted' }, unit));
+  wrap.test = v => {
+    const a = p(lo.value), b = p(hi.value);
+    if (a == null && b == null) return true;
+    if (v == null) return false;
+    return (a == null || v >= a) && (b == null || v <= b);
+  };
+  return wrap;
+}
+
 /* ------------------------------------------------------------------ data */
 async function load(name) {
   try {
@@ -335,10 +355,13 @@ function buildArea(A) {
   const viewSeg = seg([['hex', 'Områder'], ['dots', 'Enkelte boliger']], st.view, v => { st.view = v; drawMap(); }, 'Kortvisning');
   if (A.mapTypes) mapCtl.append(seg([['villa', 'Villa'], ['terraced house', 'Rækkehus'], ['begge', 'Begge']], st.mapType, v => { st.mapType = v; drawMap(); }, 'Boligtype'));
   mapCtl.append(viewSeg);
+  const fPrice = rangeFilter('Pris', 'mio. kr', () => drawMap(), 1e6);
+  const fM2 = rangeFilter('Areal', 'm²', () => drawMap());
+  const filterRow = el('div', { class: 'controls' }, fPrice, fM2);
   mapCtl.append(el('span', { class: 'muted', style: 'align-self:center' }, 'Nyt og prisfald:'), seg([[1, '1 dag'], [7, '7 dage'], [30, '30 dage']], st.changeDays, v => { st.changeDays = v; drawMap(); }, 'Ændringer'));
   const mapDiv = el('div', { class: 'map' });
   const mapLegend = el('div', { class: 'maplegend' });
-  sec.append(mapCtl, mapDiv, mapLegend);
+  sec.append(mapCtl, filterRow, mapDiv, mapLegend);
   const map = makeMap(mapDiv, A);
   map.on('zoomend', () => drawMap());
 
@@ -386,6 +409,7 @@ function buildArea(A) {
       : Object.values(D.cases).filter(c => c.area === A.key && c.status === 'aktiv' && c.lat && c.m2 && c.price && A.types.some(t => t.key === c.type))
         .map(c => listingItem(c, since, st.changeDays));
     if (st.mapType && st.mapType !== 'begge') items = items.filter(s => s.type === st.mapType);
+    items = items.filter(s => fPrice.test(s.amount) && fM2.test(s.m2));
     const marks = Object.values(D.cases).filter(c => c.status === 'aktiv' && c.lat && (c.tags || []).length &&
       (c.area === A.key || (c.area === 'fulgt' && map.getBounds().pad(0.5).contains([c.lat, c.lon]))));
     const demo = A.key === 'hvidovre' ? topDemolition().slice(0, 10).filter(c => c.status === 'aktiv' && c.lat) : [];
@@ -803,8 +827,12 @@ function renderNedrivning() {
   const ctl = document.getElementById('nedrivning-ctl');
   const count = document.getElementById('nedrivning-count');
   const legend = document.getElementById('nedrivning-legend');
+  const fPrice = rangeFilter('Pris', 'mio. kr', () => draw(), 1e6);
+  const fM2 = rangeFilter('Hus', 'm²', () => draw());
+  const fLot = rangeFilter('Grund', 'm²', () => draw());
   ctl.replaceChildren(el('span', { class: 'muted', style: 'align-self:center' }, 'Minimum score:'),
-    seg([[0, 'Alle'], [8, '8+'], [12, '12+']], st.min, v => { st.min = v; draw(); }, 'Minimum score'));
+    seg([[0, 'Alle'], [8, '8+'], [12, '12+']], st.min, v => { st.min = v; draw(); }, 'Minimum score'),
+    el('div', { class: 'controls', style: 'width:100%' }, fPrice, fM2, fLot));
 
   const mapDiv = document.getElementById('nedrivning-map');
   const map = L.map(mapDiv, { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([55.640, 12.470], 13);
@@ -818,7 +846,9 @@ function renderNedrivning() {
   map.on('moveend', () => drawList());
   addEventListener('load', fit);
 
-  function visible() { return all.filter(c => c.demo.score >= st.min); }
+  function visible() {
+    return all.filter(c => c.demo.score >= st.min && fPrice.test(c.price) && fM2.test(c.m2) && fLot.test(c.lot));
+  }
 
   function draw() {
     layer.clearLayers();
