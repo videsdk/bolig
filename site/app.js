@@ -92,7 +92,7 @@ async function load(name) {
 
 let D = {};
 async function main() {
-  const names = ['meta', 'events', 'cases', 'sales', 'news', 'fd', 'watch'];
+  const names = ['meta', 'events', 'cases', 'sales', 'news', 'fd', 'watch', 'udbud'];
   const vals = await Promise.all(names.map(load));
   names.forEach((n, i) => { D[n] = vals[i]; });
   if (!D.meta) {
@@ -112,7 +112,9 @@ async function main() {
   renderNyelandsvej();
   renderWatched();
   renderBoligtal();
+  D.udbud = D.udbud || {};
   AREAS.forEach(a => buildArea(a));
+  renderNedrivning();
 }
 
 /* ------------------------------------------------------------------ header & events */
@@ -312,18 +314,28 @@ function buildArea(A) {
   const legend = () => el('div', { class: 'legend' },
     A.types.map(t => el('span', {}, el('span', { class: 'key dot', style: `background:${cssVar(t.color)}` }), t.label)),
     el('span', {}, el('span', { class: 'key', style: `background:${cssVar('--ref')}` }), A.fd[1]));
+  const typeLegend = () => el('div', { class: 'legend' }, A.types.map(t => el('span', {}, el('span', { class: 'key', style: `background:${cssVar(t.color)}` }), t.label)));
+  const u1 = el('div', { class: 'chart' }), u2 = el('div', { class: 'chart' });
+  const ul1 = el('div'), ul2 = el('div');
+  const drops = el('p', { class: 'muted' });
+  sec.append(el('h3', {}, 'Udbudspris pr. m² (median af boliger til salg)'), ul1, u1, el('h3', {}, 'Antal boliger til salg'), ul2, u2, drops);
+
   const c1 = el('div', { class: 'chart' }), c2 = el('div', { class: 'chart' });
   const l1 = el('div'), l2 = el('div');
   const note = el('p', { class: 'muted' });
   const table = el('details', { class: 'more' });
-  sec.append(el('h3', {}, 'Pris pr. m²'), l1, c1, el('h3', {}, 'Samlet salgspris'), l2, c2, note, table);
+  sec.append(el('h3', {}, 'Salgspris pr. m² (tinglyste salg)'), l1, c1, el('h3', {}, 'Samlet salgspris'), l2, c2, note, table);
 
   // map
-  sec.append(el('h3', {}, 'Kort over salgspriser (kr/m²)'));
+  st.mapSrc = 'udbud';
+  st.changeDays = 7;
+  sec.append(el('h3', {}, 'Kort over priser (kr/m²)'));
   const mapCtl = el('div', { class: 'controls' });
-  const viewSeg = seg([['hex', 'Områder'], ['dots', 'Enkelte salg']], st.view, v => { st.view = v; drawMap(); }, 'Kortvisning');
+  mapCtl.append(seg([['udbud', 'Til salg'], ['salg', 'Solgt']], st.mapSrc, v => { st.mapSrc = v; drawMap(); }, 'Datakilde'));
+  const viewSeg = seg([['hex', 'Områder'], ['dots', 'Enkelte boliger']], st.view, v => { st.view = v; drawMap(); }, 'Kortvisning');
   if (A.mapTypes) mapCtl.append(seg([['villa', 'Villa'], ['terraced house', 'Rækkehus'], ['begge', 'Begge']], st.mapType, v => { st.mapType = v; drawMap(); }, 'Boligtype'));
   mapCtl.append(viewSeg);
+  mapCtl.append(el('span', { class: 'muted', style: 'align-self:center' }, 'Nyt og prisfald:'), seg([[1, '1 dag'], [7, '7 dage'], [30, '30 dage']], st.changeDays, v => { st.changeDays = v; drawMap(); }, 'Ændringer'));
   const mapDiv = el('div', { class: 'map' });
   const mapLegend = el('div', { class: 'maplegend' });
   sec.append(mapCtl, mapDiv, mapLegend);
@@ -347,6 +359,16 @@ function buildArea(A) {
     l2.replaceChildren(el('div', { class: 'legend' }, A.types.map(t => el('span', {}, el('span', { class: 'key dot', style: `background:${cssVar(t.color)}` }), t.label))));
     const since = D.meta.tracking_since && D.meta.tracking_since[A.key] ? parseDate(D.meta.tracking_since[A.key]) : null;
     const opts = { from, to: TODAY, mode: st.mode, since };
+    const ud = A.types.map(t => ({
+      ...t, sales: Object.entries(D.udbud).map(([date, v]) => v[`${A.key}:${t.key}`] && ({ date, d: parseDate(date), kr_m2: v[`${A.key}:${t.key}`].median_kr_m2, count: v[`${A.key}:${t.key}`].n }))
+        .filter(x => x && x.d >= from && x.kr_m2),
+    }));
+    const empt = `Udbudspriser opsamles hver dag fra ${since ? fmtDate(iso(since)) : 'start'} – grafen bliver længere for hver kørsel.`;
+    ul1.replaceChildren(typeLegend());
+    ul2.replaceChildren(typeLegend());
+    drawChart(u1, ud, { ...opts, metric: 'kr_m2', fmt: krm2, plain: true, sinceLabel: 'data fra her', emptyTxt: empt });
+    drawChart(u2, ud, { ...opts, metric: 'count', fmt: v => `${nf.format(v)} boliger`, plain: true, sinceLabel: 'data fra her', emptyTxt: empt });
+    drops.textContent = priceDropsText(A);
     drawChart(c1, A.types.map(t => ({ ...t, sales: sales.filter(s => s.type === t.key) })), { ...opts, metric: 'kr_m2', fmt: krm2, ref: fd, refLabel: A.fd[1] });
     drawChart(c2, A.types.map(t => ({ ...t, sales: sales.filter(s => s.type === t.key) })), { ...opts, metric: 'amount', fmt: kr });
     note.textContent = st.mode === 'dag'
@@ -358,12 +380,17 @@ function buildArea(A) {
   }
 
   function drawMap() {
-    let sales = salesFor(st.years).filter(s => s.lat && s.lon);
-    if (st.mapType && st.mapType !== 'begge') sales = sales.filter(s => s.type === st.mapType);
+    const since = (D.meta.tracking_since || {})[A.key] || '';
+    let items = st.mapSrc === 'salg'
+      ? salesFor(st.years).filter(s => s.lat && s.lon)
+      : Object.values(D.cases).filter(c => c.area === A.key && c.status === 'aktiv' && c.lat && c.m2 && c.price && A.types.some(t => t.key === c.type))
+        .map(c => listingItem(c, since, st.changeDays));
+    if (st.mapType && st.mapType !== 'begge') items = items.filter(s => s.type === st.mapType);
     const marks = Object.values(D.cases).filter(c => c.status === 'aktiv' && c.lat && (c.tags || []).length &&
       (c.area === A.key || (c.area === 'fulgt' && map.getBounds().pad(0.5).contains([c.lat, c.lon]))));
+    const demo = A.key === 'hvidovre' ? topDemolition().slice(0, 10).filter(c => c.status === 'aktiv' && c.lat) : [];
     const auto = map.getZoom() >= 17;
-    drawSalesMap(map, sales, marks, st.view === 'dots' || auto ? 'dots' : 'hex', mapLegend);
+    drawSalesMap(map, items, marks, st.view === 'dots' || auto ? 'dots' : 'hex', mapLegend, { src: st.mapSrc, demo, days: st.changeDays });
   }
 
   render();
@@ -415,6 +442,7 @@ function niceTicks(lo, hi, n = 4) {
   return out;
 }
 function axisFmt(v, metric) {
+  if (metric === 'count') return nf.format(v);
   if (metric === 'amount') return v >= 1e6 ? (v / 1e6).toLocaleString('da-DK', { maximumFractionDigits: 1 }) + ' mio.' : nf.format(v / 1000) + 't';
   return v >= 10000 ? nf.format(v / 1000) + 't' : nf.format(v);
 }
@@ -443,7 +471,7 @@ function drawChart(box, series, o) {
       y: mean(xs.map(v => v[o.metric])), n: xs.length, xs,
     })).sort((a, b) => a.x - b.x);
     let roll = [];
-    if (o.mode === 'dag') {
+    if (o.mode === 'dag' && !o.plain) {
       roll = pts.map(p => {
         const w = s.sales.filter(v => v.d <= p.x && v.d > new Date(p.x - 30 * DAY));
         return { x: p.x, y: mean(w.map(v => v[o.metric])) };
@@ -454,7 +482,7 @@ function drawChart(box, series, o) {
   const ref = o.ref || [];
   const all = groups.flatMap(g => g.pts.map(p => p.y).concat(g.roll.map(p => p.y))).concat(ref.map(p => p.y));
   const hasSales = groups.some(g => g.pts.length);
-  const sinceTxt = o.since ? `Egne salg registreres fra ${fmtDate(iso(o.since))}. De første dukker op, når solgte boliger er tinglyst (typisk 1–3 måneder efter salget).` : '';
+  const sinceTxt = o.emptyTxt || (o.since ? `Rapporten registrerer salg fra ${fmtDate(iso(o.since))}: når en bolig forsvinder fra markedet og salget bliver tinglyst, kommer prisen med her (typisk 1–3 måneder efter salget).` : '');
   if (!hasSales && !ref.length) {
     box.replaceChildren(el('p', { class: 'empty' }, 'Ingen registrerede salg i perioden endnu. ' + sinceTxt));
     return;
@@ -484,7 +512,7 @@ function drawChart(box, series, o) {
   if (o.since && o.since > o.from) {
     const xs = X(o.since);
     sv('line', { x1: xs, x2: xs, y1: m.t, y2: m.t + ih, stroke: cssVar('--axis'), 'stroke-width': 1 }, svg);
-    sv('text', { class: 'lbl', x: xs - 4, y: m.t + 2, 'text-anchor': 'end' }, svg).textContent = 'egne salg fra her';
+    sv('text', { class: 'lbl', x: xs - 4, y: m.t + 2, 'text-anchor': 'end' }, svg).textContent = o.sinceLabel || 'salg registreret fra her';
   }
   const marks = sv('g', {}, svg);
 
@@ -497,9 +525,19 @@ function drawChart(box, series, o) {
       const x = X(p.x) + (band - (bw * S + 2 * (S - 1))) / 2 + si * (bw + 2);
       if (x < m.l - 1) return;
       const path = sv('path', { d: roundTopBar(x, Y(p.y), bw, Y(0)), fill: g.color, class: 'mark', tabindex: 0, opacity: p.x >= prelim ? 0.45 : 1 }, marks);
-      if (bw >= 10) sv('text', { class: 'lbl', x: x + bw / 2, y: Y(p.y) - 4, 'text-anchor': 'middle', 'font-size': 10 }, marks).textContent = p.n;
-      bindTip(path, () => [tipRow(g.color, o.fmt(p.y), ''), el('div', {}, `${g.label} · ${monthLabel(p.k)}`), el('div', {}, `${p.n} salg${p.x >= prelim ? ' · foreløbig' : ''}`)]);
+      if (bw >= 10 && !o.plain) sv('text', { class: 'lbl', x: x + bw / 2, y: Y(p.y) - 4, 'text-anchor': 'middle', 'font-size': 10 }, marks).textContent = p.n;
+      bindTip(path, () => [tipRow(g.color, o.fmt(p.y), ''), el('div', {}, `${g.label} · ${monthLabel(p.k)}`),
+        el('div', {}, o.plain ? `gennemsnit af ${p.n} dage` : `${p.n} salg${p.x >= prelim ? ' · foreløbig' : ''}`)]);
     }));
+  } else if (o.plain) {
+    groups.forEach(g => {
+      if (g.pts.length > 1) sv('path', { d: 'M' + g.pts.map(p => `${X(p.x)},${Y(p.y)}`).join(' L'), fill: 'none', stroke: g.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, marks);
+      g.pts.forEach((p, i) => {
+        if (g.pts.length <= 31 || i === g.pts.length - 1) sv('circle', { cx: X(p.x), cy: Y(p.y), r: 4, fill: g.color, stroke: surface, 'stroke-width': 2 }, marks);
+        const hit = sv('circle', { cx: X(p.x), cy: Y(p.y), r: 12, fill: 'transparent', class: 'mark', tabindex: 0 }, marks);
+        bindTip(hit, () => [tipRow(g.color, o.fmt(p.y), ''), el('div', {}, `${g.label} · ${fmtDate(p.k)}`)]);
+      });
+    });
   } else {
     groups.forEach(g => {
       if (g.roll.length > 1) {
@@ -579,16 +617,66 @@ function hexBin(sales, lat0) {
 
 function saleLines(items, max = 8) {
   return items.slice().sort((a, b) => b.d - a.d).slice(0, max)
-    .map(s => el('div', {}, `${fmtShort(s.date)} ${s.date.slice(0, 4)} · ${s.address.split(',').slice(0, 2).join(',')} · ${kr(s.amount)} · ${nf.format(s.kr_m2)} kr/m²`));
+    .map(s => el('div', {}, s.listing
+      ? `${s.address.split(',').slice(0, 2).join(',')} · ${kr(s.amount)} · ${nf.format(s.kr_m2)} kr/m²`
+      : `${fmtShort(s.date)} ${s.date.slice(0, 4)} · ${s.address.split(',').slice(0, 2).join(',')} · ${kr(s.amount)} · ${nf.format(s.kr_m2)} kr/m²`));
 }
 
-function drawSalesMap(map, sales, marks, view, legendBox) {
+/* a listing as a map item; flags new listings and price cuts inside the change window */
+function listingItem(c, since, days) {
+  const cutoff = iso(new Date(TODAY - days * DAY));
+  const isNew = c.first_seen > since && c.first_seen >= cutoff;
+  const h = c.price_history || [];
+  let cut = null;
+  for (let i = h.length - 1; i > 0; i--) {
+    if (h[i][0] < cutoff) break;
+    if (h[i][1] < h[i - 1][1]) { cut = { date: h[i][0], from: h[i - 1][1], to: h[i][1] }; break; }
+  }
+  return {
+    listing: true, lat: c.lat, lon: c.lon, kr_m2: c.price / c.m2, amount: c.price, m2: c.m2, type: c.type,
+    address: c.address, url: c.url, date: c.first_seen, d: parseDate(c.first_seen), isNew, cut, c,
+  };
+}
+
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return Math.ceil(((t - y0) / DAY + 1) / 7);
+}
+
+function priceDropsText(A) {
+  const since = (D.meta.tracking_since || {})[A.key];
+  if (!since) return '';
+  const weeks = new Map();
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date(TODAY - i * 7 * DAY);
+    if (iso(d) >= since || i === 0) weeks.set(isoWeek(d), 0);
+  }
+  for (const c of Object.values(D.cases)) {
+    if (c.area !== A.key || !A.types.some(t => t.key === c.type)) continue;
+    const h = c.price_history || [];
+    for (let i = 1; i < h.length; i++) {
+      if (h[i][1] < h[i - 1][1] && (TODAY - parseDate(h[i][0])) < 42 * DAY) {
+        const w = isoWeek(parseDate(h[i][0]));
+        if (weeks.has(w)) weeks.set(w, weeks.get(w) + 1);
+      }
+    }
+  }
+  return 'Prisfald pr. uge: ' + [...weeks.entries()].reverse().map(([w, n]) => `uge ${w}: ${n}`).join(' · ') + ` (registreres fra ${fmtDate(since)})`;
+}
+
+function drawSalesMap(map, items, marks, view, legendBox, opt = {}) {
   map._salesLayer.clearLayers();
   map._markLayer.clearLayers();
-  const br = quantileBreaks(sales.map(s => s.kr_m2));
+  const br = quantileBreaks(items.map(s => s.kr_m2));
   const surface = cssVar('--surface-1');
+  const ink = cssVar('--text-primary');
+  const cNew = cssVar('--series-1'), cCut = cssVar('--status-good') || '#0aac23';
   const lat0 = map.getCenter().lat;
-  const bins = hexBin(sales, lat0);
+  const bins = hexBin(items, lat0);
+  const word = opt.src === 'salg' ? 'salg' : 'boliger til salg';
 
   if (view === 'hex') {
     for (const b of bins.values()) {
@@ -597,19 +685,41 @@ function drawSalesMap(map, sales, marks, view, legendBox) {
         color: surface, weight: 1, fillColor: enough ? RAMP[classOf(b.avg, br)] : '#9c9c9c', fillOpacity: enough ? 0.78 : 0.35,
       });
       poly.bindPopup(() => el('div', {},
-        el('b', {}, enough ? krm2(b.avg) : `${krm2(b.avg)} (usikkert)`), el('div', {}, `${b.items.length} salg i perioden`), ...saleLines(b.items)));
+        el('b', {}, enough ? krm2(b.avg) : `${krm2(b.avg)} (usikkert)`), el('div', {}, `${b.items.length} ${word}`), ...saleLines(b.items)));
       map._salesLayer.addLayer(poly);
     }
   } else {
-    for (const s of sales) {
+    for (const s of items) {
       const c = L.circleMarker([s.lat, s.lon], { radius: 5, color: surface, weight: 2, fillColor: RAMP[classOf(s.kr_m2, br)], fillOpacity: 0.95 });
-      c.bindPopup(() => el('div', {}, el('b', {}, krm2(s.kr_m2)), el('div', {}, s.address), el('div', {}, `${kr(s.amount)} · ${s.m2} m² · ${fmtDate(s.date)}`)));
+      c.bindPopup(() => itemPopup(s));
       map._salesLayer.addLayer(c);
     }
   }
 
+  // changes: new listings and price cuts inside the window
+  let nNew = 0, nCut = 0;
+  if (opt.src !== 'salg') {
+    for (const s of items) {
+      if (!s.isNew && !s.cut) continue;
+      if (s.isNew) nNew++;
+      if (s.cut) nCut++;
+      const ring = L.circleMarker([s.lat, s.lon], { radius: 9, color: s.cut ? cCut : cNew, weight: 3, fill: true, fillColor: RAMP[classOf(s.kr_m2, br)], fillOpacity: 0.95 });
+      ring.bindPopup(() => itemPopup(s));
+      ring.bindTooltip(s.cut ? `Prisfald ${fmtPct(pct(s.cut.to, s.cut.from))}` : 'Ny');
+      map._markLayer.addLayer(ring);
+    }
+  }
+
+  // demolition cases (Hvidovre)
+  for (const c of opt.demo || []) {
+    const icon = L.divIcon({ className: '', html: `<div class="demo-pin">${c.demo.score}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+    const mk = L.marker([c.lat, c.lon], { icon });
+    mk.bindPopup(() => el('div', {}, el('b', {}, c.address), el('div', {}, `${kr(c.price)} · ${c.m2} m² → byggeret ${c.demo.byggeret} m²`),
+      el('div', {}, `Score ${c.demo.score}: ${c.demo.reasons.join(' · ')}`), el('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden')));
+    map._markLayer.addLayer(mk);
+  }
+
   // followed / Nyelandsvej homes
-  const ink = cssVar('--text-primary');
   for (const c of marks) {
     const mk = L.circleMarker([c.lat, c.lon], { radius: 8, color: surface, weight: 3, fillColor: ink, fillOpacity: 1 });
     const own = c.m2 ? c.price / c.m2 : null;
@@ -617,7 +727,7 @@ function drawSalesMap(map, sales, marks, view, legendBox) {
     const b = bins.get(near);
     mk.bindPopup(() => el('div', {},
       el('b', {}, c.address), el('div', {}, `Udbudspris ${kr(c.price)}` + (own ? ` · ${krm2(own)}` : '')),
-      b && own ? el('div', {}, `Området: ${krm2(b.avg)} (${b.items.length} salg) → ${fmtPct(pct(own, b.avg))}`) : el('div', {}, 'Ingen salg i området i perioden'),
+      b && own ? el('div', {}, `Området: ${krm2(b.avg)} (${b.items.length} ${word}) → ${fmtPct(pct(own, b.avg))}`) : el('div', {}, `Ingen ${word} i området`),
       el('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden')));
     mk.bindTooltip(c.address.split(',').slice(0, 2).join(','));
     map._markLayer.addLayer(mk);
@@ -632,13 +742,65 @@ function drawSalesMap(map, sales, marks, view, legendBox) {
       const txt = lo == null ? `under ${nf.format(hi / 1000)}t` : hi == null ? `${nf.format(lo / 1000)}t+` : `${nf.format(lo / 1000)}–${nf.format(hi / 1000)}t`;
       kids.push(el('span', { class: 'sw', style: `background:${col}` }), el('span', {}, txt), el('span', { class: 'gap' }));
     });
-    if (view === 'hex') kids.push(el('span', { class: 'sw', style: 'background:#9c9c9c;opacity:.5' }), el('span', {}, 'færre end 3 salg'), el('span', { class: 'gap' }));
+    if (view === 'hex') kids.push(el('span', { class: 'sw', style: 'background:#9c9c9c;opacity:.5' }), el('span', {}, 'færre end 3'), el('span', { class: 'gap' }));
   } else {
-    kids.push(el('span', {}, 'Ingen registrerede salg endnu – kortet fyldes op, efterhånden som solgte boliger bliver tinglyst.'));
+    kids.push(el('span', {}, opt.src === 'salg'
+      ? 'Ingen registrerede salg endnu – kortet fyldes op, efterhånden som solgte boliger bliver tinglyst.'
+      : 'Ingen boliger til salg med placering.'));
   }
-  if (marks.length) kids.push(el('span', { class: 'sw', style: `background:${ink};border-radius:50%;width:10px` }), el('span', {}, 'dine boliger'));
-  kids.push(el('span', { class: 'gap' }), el('span', {}, `· ${sales.length} salg · kr/m²`));
+  if (opt.src !== 'salg') {
+    kids.push(el('span', { class: 'ring', style: `border-color:${cNew}` }), el('span', {}, `ny (${nNew})`), el('span', { class: 'gap' }),
+      el('span', { class: 'ring', style: `border-color:${cCut}` }), el('span', {}, `prisfald (${nCut})`), el('span', { class: 'gap' }));
+  }
+  if ((opt.demo || []).length) kids.push(el('span', { class: 'demo-pin small' }, '#'), el('span', {}, 'nedrivningscase (score)'), el('span', { class: 'gap' }));
+  if (marks.length) kids.push(el('span', { class: 'sw', style: `background:${ink};border-radius:50%;width:10px` }), el('span', {}, 'dine boliger'), el('span', { class: 'gap' }));
+  kids.push(el('span', {}, `· ${items.length} ${word} · kr/m²` + (opt.src !== 'salg' ? ` · ændringer de seneste ${opt.days} ${opt.days === 1 ? 'dag' : 'dage'}` : '')));
   legendBox.replaceChildren(...kids);
+}
+
+function itemPopup(s) {
+  if (!s.listing) return el('div', {}, el('b', {}, krm2(s.kr_m2)), el('div', {}, s.address), el('div', {}, `${kr(s.amount)} · ${s.m2} m² · ${fmtDate(s.date)}`));
+  return el('div', {},
+    el('b', {}, krm2(s.kr_m2)), el('div', {}, s.address), el('div', {}, `Udbudspris ${kr(s.amount)} · ${s.m2} m²`),
+    s.isNew ? el('div', {}, `Ny på markedet ${fmtDate(s.date)}`) : null,
+    s.cut ? el('div', {}, `Prisfald ${fmtDate(s.cut.date)}: ${kr(s.cut.from)} → ${kr(s.cut.to)} (${fmtPct(pct(s.cut.to, s.cut.from))})`) : null,
+    el('a', { href: s.url, target: '_blank', rel: 'noopener' }, 'Se på boligsiden'));
+}
+
+/* ------------------------------------------------------------------ nedrivningscases */
+function topDemolition() {
+  const cutoff = iso(new Date(TODAY - 30 * DAY));
+  return Object.values(D.cases)
+    .filter(c => c.area === 'hvidovre' && c.demo && (c.status === 'aktiv' || (c.removed_at && c.removed_at >= cutoff)))
+    .sort((a, b) => (b.status === 'aktiv') - (a.status === 'aktiv') || b.demo.score - a.demo.score);
+}
+
+function demoRow(c, since) {
+  const [stLabel, stCls] = STATUS[c.status] || [c.status, ''];
+  const isNew = c.first_seen > since && (TODAY - parseDate(c.first_seen)) <= 7 * DAY;
+  return el('div', { class: 'card' },
+    c.image ? el('img', { src: c.image, alt: '', loading: 'lazy' }) : el('div', { class: 'noimg' }),
+    el('div', {},
+      el('div', { class: 'row' },
+        el('span', { class: 'score' }, `Score ${c.demo.score}`),
+        el('a', { class: 'addr', href: c.url, target: '_blank', rel: 'noopener' }, c.address.split(',')[0]),
+        isNew ? el('span', { class: 'badge k-ny' }, 'Ny') : null,
+        c.status !== 'aktiv' ? el('span', { class: `badge ${stCls}` }, stLabel) : null,
+        c.sale ? el('span', {}, `Solgt ${kr(c.sale.amount)}`) : null),
+      el('div', { class: 'price' }, kr(c.price)),
+      el('div', { class: 'facts' }, `${c.m2 || '?'} m² hus → byggeret ${c.demo.byggeret} m² · grund ${c.lot} m² · ${nf.format(c.demo.kr_grund_m2)} kr/grund-m²`),
+      el('div', { class: 'facts' }, c.demo.reasons.join(' · '))));
+}
+
+function renderNedrivning() {
+  const box = document.getElementById('nedrivning-list');
+  if (!box) return;
+  const since = (D.meta.tracking_since || {}).hvidovre || '';
+  const list = topDemolition();
+  if (!list.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer opfylder kravene lige nu.')); return; }
+  const top = list.slice(0, 10), rest = list.slice(10);
+  box.replaceChildren(...top.map(c => demoRow(c, since)),
+    rest.length ? el('details', { class: 'more' }, el('summary', {}, `Vis alle (${list.length})`), el('div', { class: 'cards' }, rest.map(c => demoRow(c, since)))) : '');
 }
 
 main();

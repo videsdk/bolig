@@ -12,7 +12,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import boligsiden as bs
-from . import finansdanmark, news, notify
+from . import finansdanmark, nedrivning, news, notify
 from .http import FetchError
 
 TZ = ZoneInfo("Europe/Copenhagen")
@@ -33,6 +33,8 @@ SCOPES = {
     },
 }
 WATCH_AREA = "fulgt"
+FEATURE_KEYS = ("lot", "energy", "year_built", "year_renov", "roof", "heating", "building_name",
+                "keywords", "price_change_pct")
 WITHDRAWN_AFTER_DAYS = 120
 SALE_CHECK_EVERY_DAYS = 7
 EVENT_KEEP_DAYS = 120
@@ -78,9 +80,10 @@ class State:
         self.watch = load(data_dir / "watch.json", {})
         self.news = load(data_dir / "news.json", {"items": []})
         self.fd = load(data_dir / "fd.json", {})
+        self.udbud = load(data_dir / "udbud.json", {})
 
     def write(self):
-        for name in ("cases", "sales", "events", "meta", "watch", "news", "fd"):
+        for name in ("cases", "sales", "events", "meta", "watch", "news", "fd", "udbud"):
             save(self.dir / f"{name}.json", getattr(self, name))
 
 
@@ -144,7 +147,7 @@ def diff_scope(cases, current, area, ctx, watched, silent=False):
             continue
 
         # existing case: refresh descriptive fields
-        for k in ("lat", "lon", "m2", "rooms", "image", "url", "daysOnMarket"):
+        for k in ("lat", "lon", "m2", "rooms", "image", "url", "daysOnMarket") + FEATURE_KEYS:
             if new.get(k) is not None:
                 old[k] = new[k]
         old["last_seen"] = today
@@ -259,10 +262,17 @@ def run(state, ctx, log):
             if not cfg["zip_ok"](a.get("zipCode")) or c.get("addressType") not in cfg["types"]:
                 continue
             rec = bs.case_record(c, area)
+            rec.update(nedrivning.features(c))
             current[rec["caseID"]] = rec
         events += diff_scope(cases, current, area, ctx, watched, silent=not init.get(area))
         init[area] = True
         state.meta.setdefault("tracking_since", {}).setdefault(area, ctx["today"])
+        snapshot_udbud(state, area, current, ctx["today"])
+        if area == "hvidovre":
+            active = [c for c in cases.values() if c["area"] == area and c["status"] == "aktiv"]
+            cut = nedrivning.lot_price_cut(active)
+            for c in active:
+                c["demo"] = nedrivning.score(c, cut)
         log(f"{area}: {len(current)} aktive")
 
     # 2. followed homes outside the two scopes (or no longer listed)
@@ -335,6 +345,25 @@ def run(state, ctx, log):
             log(f"FEJL Finans Danmark: {e}")
 
     return events
+
+
+def median(vals):
+    v = sorted(vals)
+    n = len(v)
+    return (v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2) if n else None
+
+
+def snapshot_udbud(state, area, current, today):
+    """Daily asking-price snapshot per area and type (last run of the day wins)."""
+    day = state.udbud.setdefault(today, {})
+    for typ in SCOPES[area]["types"]:
+        recs = [r for r in current.values() if r.get("type") == typ]
+        per_m2 = [r["price"] / r["m2"] for r in recs if r.get("price") and r.get("m2")]
+        day[f"{area}:{typ}"] = {
+            "n": len(recs),
+            "median_kr_m2": round(median(per_m2)) if per_m2 else None,
+            "median_price": round(median([r["price"] for r in recs if r.get("price")]) or 0) or None,
+        }
 
 
 def read_watchlist():

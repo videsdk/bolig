@@ -6,6 +6,8 @@ Daglig rapport (kl. 07 og 17) om:
 - ejerlejligheder på Nyelandsvej: nye, prisændringer, fjernet/solgt
 - boliger du følger (`watchlist.txt`)
 - salgspriser for ejerlejligheder på Frederiksberg (2000 + 1800–1999) og huse i Hvidovre: grafer pr. dag/måned og kort
+- udbudspriser pr. dag (median kr/m², antal til salg, prisfald pr. uge)
+- mulige nedrivningscases i Hvidovre (villaer med grund ≥ 500 m², pointsat – se `bolig/nedrivning.py`)
 - Finans Danmarks kvartalstal som baggrund
 
 Siden: https://videsdk.github.io/bolig/

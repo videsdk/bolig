@@ -157,3 +157,9 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 .ev .txt { min-width: 0; overflow-wrap: anywhere; }
 ul.rel { overflow-wrap: anywhere; }
 @media (prefers-color-scheme: dark) { .map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9); } }
+
+.score { font-weight: 700; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--text-primary); color: var(--surface-1); }
+.demo-pin { width: 22px; height: 22px; border-radius: 5px; background: var(--text-primary, #191919); color: var(--surface-1, #fff); border: 2px solid var(--surface-1, #fff);
+  font: 700 11px/18px system-ui, sans-serif; text-align: center; box-sizing: border-box; }
+.demo-pin.small { display: inline-block; width: 16px; height: 16px; font-size: 9px; line-height: 12px; }
+.maplegend .ring { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid; box-sizing: border-box; }
