@@ -82,19 +82,29 @@ function seg(options, value, onChange, label) {
   return wrap;
 }
 
-/* min–max filter; empty fields mean no limit. scale converts the typed number (e.g. mio. kr) */
+/* Read a typed number the way a Dane writes it: "7", "7,5", "7 mio", "7.000.000", "7000000".
+   For prices (scale 1e6) small numbers mean millions and big numbers mean kroner. */
+function parseAmount(v, scale = 1) {
+  let t = String(v).toLowerCase().replace(/\s|kr\.?|mio\.?|mill?\.?|m²|kvm/g, '');
+  if (!t) return null;
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); // 7.000.000 / 1.250
+  t = t.replace(',', '.');
+  const n = parseFloat(t);
+  if (!Number.isFinite(n)) return null;
+  if (scale === 1) return n;
+  return n >= 1000 ? n : n * scale;
+}
+
+/* min–max filter; empty fields mean no limit */
 function rangeFilter(label, unit, onChange, scale = 1) {
-  const parse = v => { const n = parseFloat(String(v).replace(/\./g, '').replace(',', '.')); return Number.isFinite(n) ? n * scale : null; };
-  const parseDec = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n * scale : null; };
   const mk = ph => el('input', { type: 'text', inputmode: 'decimal', placeholder: ph, class: 'rng', 'aria-label': `${label} ${ph}` });
   const lo = mk('min'), hi = mk('maks');
   let t;
   const fire = () => { clearTimeout(t); t = setTimeout(onChange, 250); };
-  lo.addEventListener('input', fire); hi.addEventListener('input', fire);
-  const p = scale === 1 ? parse : parseDec;
+  for (const i of [lo, hi]) { i.addEventListener('input', fire); i.addEventListener('change', onChange); }
   const wrap = el('label', { class: 'range' }, el('span', { class: 'muted' }, label), lo, '–', hi, el('span', { class: 'muted' }, unit));
   wrap.test = v => {
-    const a = p(lo.value), b = p(hi.value);
+    const a = parseAmount(lo.value, scale), b = parseAmount(hi.value, scale);
     if (a == null && b == null) return true;
     if (v == null) return false;
     return (a == null || v >= a) && (b == null || v <= b);
