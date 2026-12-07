@@ -26,7 +26,7 @@ def get(url, params=None, retries=3, timeout=30, headers=None):
             # 404 has been observed to be transient on api.boligsiden.dk
             if e.code not in (404, 429, 500, 502, 503, 504):
                 break
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, OSError) as e:  # incl. socket.timeout on Python < 3.10
             last = e
         time.sleep(2 * (attempt + 1))
     raise FetchError(f"{url}: {last}")

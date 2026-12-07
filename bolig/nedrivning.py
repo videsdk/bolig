@@ -12,7 +12,7 @@ import re
 import statistics
 
 MIN_LOT = 500
-BUILD_PCT = 0.30  # BR18 default bebyggelsesprocent for detached houses
+BUILD_PCT = 0.30  # BR18 default bebyggelsesprocent for detached houses, used when no lokalplan says otherwise
 
 KEYWORDS = [
     "byggegrund", "nedriv", "projekt", "håndværkertilbud", "renoveringskrævende", "drømmehus",
@@ -80,7 +80,8 @@ def score(rec, cut):
         add(3, f"{m2} m² hus")
     elif m2 and m2 <= 130:
         add(1, f"{m2} m² hus")
-    right = round(lot * BUILD_PCT)
+    plan_pct = rec.get("bebygpct")
+    right = round(lot * (plan_pct / 100 if plan_pct else BUILD_PCT))
     if m2 and right >= 1.5 * m2:
         add(2, f"byggeret {right} m² (+{right - m2} m²)")
     yb, yr = rec.get("year_built"), rec.get("year_renov")
@@ -104,4 +105,5 @@ def score(rec, cut):
     if (rec.get("daysOnMarket") or 0) > 90 or cut_price or (rec.get("price_change_pct") or 0) < 0:
         add(1, "lang liggetid/prisfald")
     return {"score": pts, "reasons": why, "byggeret": right,
+            "byggeret_kilde": f"lokalplan {plan_pct}%" if plan_pct else "30% af grunden",
             "kr_grund_m2": round(price / lot) if price else None}

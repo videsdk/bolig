@@ -133,7 +133,7 @@ async function load(name) {
 
 let D = {};
 async function main() {
-  const names = ['meta', 'events', 'cases', 'sales', 'news', 'fd', 'watch', 'udbud'];
+  const names = ['meta', 'events', 'cases', 'sales', 'news', 'fd', 'watch', 'udbud', 'husinfo'];
   const vals = await Promise.all(names.map(load));
   names.forEach((n, i) => { D[n] = vals[i]; });
   if (!D.meta) {
@@ -155,7 +155,10 @@ async function main() {
   renderWatched();
   renderBoligtal();
   D.udbud = D.udbud || {};
+  D.husinfo = D.husinfo || {};
   AREAS.forEach(a => buildArea(a));
+  renderVillaer();
+  renderCompare();
   renderNedrivning();
 }
 
@@ -248,7 +251,9 @@ function card(c) {
       el('div', { class: 'price' }, c.sale ? `Udbudt til ${kr(last)}` : kr(last)),
       el('div', { class: 'facts' }, facts.join(' · ')),
       total != null ? el('div', { class: total < 0 ? 'delta-down' : 'delta-up' }, `${fmtPct(total)} siden første udbud (${kr(first)})`) : null,
-      sparkline(hist)));
+      sparkline(hist),
+      infoOf(c) ? factChips(c) : null,
+      infoOf(c) ? compareToggle(c) : null));
 }
 
 function renderNyelandsvej() {
@@ -767,7 +772,7 @@ function drawSalesMap(map, items, marks, view, legendBox, opt = {}) {
     const icon = L.divIcon({ className: '', html: `<div class="demo-pin">${c.demo.score}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
     const mk = L.marker([c.lat, c.lon], { icon });
     mk.bindPopup(() => el('div', {}, el('b', {}, c.address), el('div', {}, `${kr(c.price)} · byggeret ${c.demo.byggeret} m²`), el('div', {}, areasText(c)),
-      el('div', {}, `Score ${c.demo.score}: ${c.demo.reasons.join(' · ')}`), bsLink(c.url)));
+      el('div', {}, `Score ${c.demo.score}: ${c.demo.reasons.join(' · ')}`), infoOf(c) ? factLines(c) : null, bsLink(c.url)));
     map._markLayer.addLayer(mk);
   }
 
@@ -780,6 +785,7 @@ function drawSalesMap(map, items, marks, view, legendBox, opt = {}) {
     mk.bindPopup(() => el('div', {},
       el('b', {}, c.address), el('div', {}, `Udbudspris ${kr(c.price)}` + (own ? ` · ${krm2(own)}` : '')), el('div', {}, areasText(c)),
       b && own ? el('div', {}, `Området: ${krm2(b.avg)} (${b.items.length} ${word}) → ${fmtPct(pct(own, b.avg))}`) : el('div', {}, `Ingen ${word} i området`),
+      infoOf(c) ? factLines(c) : null,
       bsLink(c.url)));
     mk.bindTooltip(c.address.split(',').slice(0, 2).join(','));
     map._markLayer.addLayer(mk);
@@ -819,6 +825,7 @@ function itemPopup(s) {
     el('b', {}, s.address), el('div', {}, `Udbudspris ${kr(s.amount)} · ${krm2(s.kr_m2)}`), el('div', {}, areasText(s)),
     s.isNew ? el('div', {}, `Ny på markedet ${fmtDate(s.date)}`) : null,
     s.cut ? el('div', {}, `Prisfald ${fmtDate(s.cut.date)}: ${kr(s.cut.from)} → ${kr(s.cut.to)} (${fmtPct(pct(s.cut.to, s.cut.from))})`) : null,
+    s.c && infoOf(s.c) ? factLines(s.c) : null,
     bsLink(s.url));
 }
 
@@ -843,8 +850,9 @@ function demoRow(c, since) {
         c.status !== 'aktiv' ? el('span', { class: `badge ${stCls}` }, stLabel) : null,
         c.sale ? el('span', {}, `Solgt ${kr(c.sale.amount)}`) : null),
       el('div', { class: 'price' }, kr(c.price)),
-      el('div', { class: 'facts' }, `${areasText(c)} · byggeret ${c.demo.byggeret} m² · ${nf.format(c.demo.kr_grund_m2)} kr/grund-m²`),
-      el('div', { class: 'facts' }, c.demo.reasons.join(' · '))));
+      el('div', { class: 'facts' }, `${areasText(c)} · byggeret ${c.demo.byggeret} m² (${c.demo.byggeret_kilde || '30% af grunden'}) · ${nf.format(c.demo.kr_grund_m2)} kr/grund-m²`),
+      el('div', { class: 'facts' }, c.demo.reasons.join(' · ')),
+      infoOf(c) ? factChips(c) : null));
 }
 
 const DEMO_BREAKS = [6, 9, 12, 15]; // score classes -> RAMP
@@ -896,8 +904,9 @@ function renderNedrivning() {
         el('b', {}, `Score ${c.demo.score} · ${c.address.split(',')[0]}`),
         el('div', {}, `${kr(c.price)}` + (active ? '' : ` · ${(STATUS[c.status] || [c.status])[0]}`)),
         el('div', {}, areasText(c)),
-        el('div', {}, `Byggeret ${c.demo.byggeret} m² (30% af grunden)`),
+        el('div', {}, `Byggeret ${c.demo.byggeret} m² (${c.demo.byggeret_kilde || '30% af grunden'})`),
         el('div', { class: 'muted' }, c.demo.reasons.join(' · ')),
+        infoOf(c) ? factLines(c) : null,
         bsLink(c.url)));
       layer.addLayer(mk);
     }
@@ -925,6 +934,253 @@ function renderNedrivning() {
   }
 
   if (!all.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer opfylder kravene lige nu.')); return; }
+  draw();
+}
+
+/* ------------------------------------------------------------------ house facts */
+const infoOf = c => c && D.husinfo[c.addressID];
+const NORTHISH = ['N', 'NØ', 'NV'];
+const SUNNY = ['S', 'SV', 'SØ', 'V'];
+const DIR_WORD = { N: 'nord', NØ: 'nordøst', Ø: 'øst', SØ: 'sydøst', S: 'syd', SV: 'sydvest', V: 'vest', NV: 'nordvest' };
+const m1 = v => v.toLocaleString('da-DK', { maximumFractionDigits: 1 });
+
+/* one entry per topic: level good | ok | warn | bad, a short chip text and a longer line */
+function houseFacts(c) {
+  const h = infoOf(c);
+  if (!h) return [];
+  const out = [];
+  const f = h.flood;
+  if (f) {
+    const where = [f.havvand_nu && 'havvand ved stormflod i dag', !f.havvand_nu && f.havvand_2050 && 'havvand ved stormflod i 2050',
+      !f.havvand_nu && !f.havvand_2050 && f.havvand_2050_hoj && 'havvand i 2050 (meget højt scenarie)',
+      f.lavning_m > 0 && `lavning op til ${m1(f.lavning_m * 100)} cm ved skybrud`].filter(Boolean);
+    const lvl = { ingen: 'good', lav: 'ok', mellem: 'warn', høj: 'bad' }[f.level];
+    out.push({ key: 'flood', level: lvl, chip: f.level === 'ingen' ? 'Ingen oversvømmelse' : `Oversvømmelse: ${f.level}`,
+      line: f.level === 'ingen' ? 'Oversvømmelse: ingen risiko fundet (havvand og skybrud)' : `Oversvømmelse ${f.level}: ${where.join(', ')}` });
+  }
+  const n = h.noise;
+  if (n) {
+    const db = n.lden_facade;
+    const band = db == null ? 'under 55 dB' : db >= 75 ? '75+ dB' : `${db}–${db + 4} dB`;
+    const lvl = db == null ? 'good' : db < 60 ? 'ok' : db < 65 ? 'warn' : 'bad';
+    out.push({ key: 'noise', level: lvl, chip: db == null ? 'Stille' : `Støj ${band}`,
+      line: `Vejstøj ved mest udsatte facade: ${band}` + (db != null && db >= 60 ? ' (over grænseværdien 58 dB)' : '') });
+  }
+  const s = h.sun;
+  if (s && s.garden_dir) {
+    const d = s.garden_dir;
+    const lvl = SUNNY.includes(d) ? 'good' : NORTHISH.includes(d) ? 'warn' : 'ok';
+    let line = `Have mod ${DIR_WORD[d]} (${s.garden_deg}°)`;
+    if (s.shadow && NORTHISH.includes(d)) line += ` – husets skygge når ca. ${m1(s.shadow.jun)} m ind i haven midt på dagen i juni og ${m1(s.shadow.mar)} m i marts/september`;
+    else if (['V', 'SV', 'NV'].includes(d)) line += ' – eftermiddags- og aftensol';
+    else if (['Ø', 'SØ', 'NØ'].includes(d)) line += ' – morgen- og formiddagssol';
+    if (s.height) line += ` · hus skønnet ${m1(s.height)} m højt`;
+    out.push({ key: 'sun', level: lvl, chip: `Have mod ${d}`, line });
+  }
+  const t = h.traffic, big = s && s.big_road;
+  if (t || big) {
+    const own = t && t.own;
+    const bigAadt = t && t.big && t.big.aadt;
+    const near = big && big.dist <= 60 && (!bigAadt || bigAadt >= 5000);
+    const lvl = (own && own.aadt >= 5000) || near ? 'warn' : 'good';
+    const parts = [own ? `${nf.format(own.aadt)} biler/døgn på vejen (${own.year})` : 'vejen er ikke talt (typisk lille villavej)'];
+    if (big) parts.push(`${big.name} ${big.dist} m væk` + (bigAadt ? ` (${nf.format(bigAadt)} biler/døgn)` : ''));
+    out.push({ key: 'traffic', level: lvl, chip: own && own.aadt >= 5000 ? 'Trafikeret vej' : near ? `${big.name} ${big.dist} m` : 'Rolig vej',
+      line: 'Trafik: ' + parts.join(' · ') });
+  }
+  if (h.soil) {
+    const v2 = h.soil.some(x => x.niveau === 'V2'), v1 = h.soil.some(x => x.niveau === 'V1');
+    out.push({ key: 'soil', level: v2 ? 'bad' : v1 ? 'warn' : 'good', chip: v2 ? 'Jord V2' : v1 ? 'Jord V1' : 'Ren jord',
+      line: v2 || v1 ? `Jordforurening ${v2 ? 'V2 (konstateret)' : 'V1 (mulig)'}: ${h.soil.map(x => x.navn || x.nr).join(', ')}` : 'Ingen kortlagt jordforurening' });
+  }
+  if ('plan' in h) {
+    const p = h.plan;
+    const pctv = p && p.bebygpct ? p.bebygpct : 30;
+    const right = c.lot ? ` = ${nf.format(Math.round(c.lot * pctv / 100))} m² byggeret` : '';
+    out.push({ key: 'plan', level: 'info', chip: `Bebyggelse ${pctv}%`, link: p && p.link,
+      line: p ? `Lokalplan ${p.nr} ${p.navn || ''}` + (p.delomraade ? ` (${p.delomraade})` : '') + ': ' +
+        (p.bebygpct ? `bebyggelsesprocent ${p.bebygpct}%${right}` : `ingen bebyggelsesprocent i planen – bygningsreglementets 30%${right}`) +
+        (p.maxetager ? `, maks ${m1(p.maxetager)} etager` : '') + (p.maxhoejde ? `, maks ${m1(p.maxhoejde)} m` : '')
+        : `Ingen lokalplan – bygningsreglementets 30%${right}` });
+  }
+  return out;
+}
+
+function factChips(c) {
+  return el('div', { class: 'row chips' }, ...houseFacts(c).map(x => el('span', { class: `hb hb-${x.level}`, title: x.line }, x.chip)));
+}
+
+function factLines(c) {
+  return el('div', { class: 'facts-lines' }, ...houseFacts(c).map(x => el('div', { class: `fl hb-${x.level}` },
+    x.line, x.link ? el('span', {}, ' · ', el('a', { href: x.link, target: '_blank', rel: 'noopener' }, 'læs')) : null)));
+}
+
+/* ------------------------------------------------------------------ compare (2–4 homes, kept in this browser) */
+const CMP_KEY = 'bolig-compare';
+const cmpGet = () => { try { return JSON.parse(localStorage.getItem(CMP_KEY)) || []; } catch { return []; } };
+const cmpSet = ids => { localStorage.setItem(CMP_KEY, JSON.stringify(ids)); renderCompare(); syncCompareToggles(); };
+
+function compareToggle(c) {
+  const b = el('button', { type: 'button', class: 'cmp', 'data-case': c.caseID, onclick: () => {
+    const ids = cmpGet();
+    if (ids.includes(c.caseID)) cmpSet(ids.filter(x => x !== c.caseID));
+    else if (ids.length >= 4) alert('Du kan sammenligne op til 4 boliger. Fjern en først.');
+    else cmpSet([...ids, c.caseID]);
+  } });
+  setToggle(b, cmpGet().includes(c.caseID));
+  return el('div', { class: 'row' }, b);
+}
+function setToggle(b, on) {
+  b.setAttribute('aria-pressed', String(on));
+  b.textContent = on ? '✓ Sammenlignes' : '+ Sammenlign';
+}
+function syncCompareToggles() {
+  const ids = cmpGet();
+  document.querySelectorAll('button.cmp').forEach(b => setToggle(b, ids.includes(b.dataset.case)));
+}
+
+function renderCompare() {
+  const box = document.getElementById('compare');
+  if (!box) return;
+  const homes = cmpGet().map(id => D.cases[id]).filter(Boolean);
+  if (!homes.length) { box.replaceChildren(); return; }
+  const fact = (c, k) => { const f = houseFacts(c).find(x => x.key === k); return f ? el('span', { class: `hb-${f.level} fl` }, f.line.replace(/^[^:]*: /, '')) : '–'; };
+  const h = c => infoOf(c) || {};
+  const rows = [
+    ['Pris', c => kr(c.price)],
+    ['Kr/m²', c => c.m2 ? krm2(c.price / c.m2) : '–'],
+    ['Bolig', c => c.m2 ? `${Math.round(c.m2)} m²` : '–'],
+    ['Grund', c => c.lot ? `${nf.format(c.lot)} m²` : '–'],
+    ['Kælder', c => c.basement ? `${Math.round(c.basement)} m²` : '–'],
+    ['Værelser', c => c.rooms || '–'],
+    ['Bygget', c => c.year_built ? `${c.year_built}` + (c.year_renov ? ` (renoveret ${c.year_renov})` : '') : '–'],
+    ['Energimærke', c => (c.energy || '–').toUpperCase()],
+    ['Dage til salg', c => c.daysOnMarket ?? '–'],
+    ['Oversvømmelse', c => fact(c, 'flood')],
+    ['Støj', c => fact(c, 'noise')],
+    ['Have og sol', c => fact(c, 'sun')],
+    ['Trafik', c => fact(c, 'traffic')],
+    ['Jord', c => fact(c, 'soil')],
+    ['Lokalplan', c => fact(c, 'plan')],
+  ];
+  const head = el('tr', {}, el('th', {}, ''), ...homes.map(c => el('th', {},
+    el('a', { href: c.url, target: '_blank', rel: 'noopener' }, c.address.split(',')[0]), ' ',
+    el('button', { type: 'button', class: 'x', 'aria-label': 'Fjern', onclick: () => cmpSet(cmpGet().filter(x => x !== c.caseID)) }, '×'))));
+  const body = rows.map(([label, f]) => el('tr', {}, el('th', {}, label), ...homes.map(c => el('td', {}, f(c)))));
+  box.replaceChildren(el('div', { class: 'compare' },
+    el('div', { class: 'row' }, el('h3', { style: 'margin:0' }, `Sammenligning (${homes.length})`),
+      el('button', { type: 'button', class: 'linkbtn', onclick: () => cmpSet([]) }, 'Ryd')),
+    homes.length < 2 ? el('p', { class: 'muted' }, 'Vælg mindst én bolig mere med “+ Sammenlign”.') : null,
+    el('div', { class: 'cmp-scroll' }, el('table', { class: 'cmp-table' }, el('thead', {}, head), el('tbody', {}, ...body)))));
+}
+
+/* ------------------------------------------------------------------ villaer til salg i Hvidovre */
+function villaRow(c, since) {
+  const isNew = c.first_seen > since && (TODAY - parseDate(c.first_seen)) <= 7 * DAY;
+  const hist = c.price_history || [];
+  const drop = hist.length > 1 && hist[hist.length - 1][1] < hist[0][1] ? pct(hist[hist.length - 1][1], hist[0][1]) : null;
+  return el('div', { class: 'card' },
+    c.image ? el('img', { src: c.image, alt: '', loading: 'lazy' }) : el('div', { class: 'noimg' }),
+    el('div', {},
+      el('div', { class: 'row' },
+        el('a', { class: 'addr', href: c.url, target: '_blank', rel: 'noopener' }, c.address.split(',')[0]),
+        isNew ? el('span', { class: 'badge k-ny' }, 'Ny') : null,
+        drop != null ? el('span', { class: 'delta-down' }, fmtPct(drop)) : null),
+      el('div', { class: 'price' }, kr(c.price)),
+      el('div', { class: 'facts' }, [areasText(c), c.m2 ? krm2(c.price / c.m2) : null, c.energy ? `energi ${c.energy.toUpperCase()}` : null,
+        c.daysOnMarket != null ? `${c.daysOnMarket} dage` : null].filter(Boolean).join(' · ')),
+      infoOf(c) ? factChips(c) : el('div', { class: 'facts' }, 'Husdata hentes ved næste kørsel.'),
+      el('details', { class: 'more' }, el('summary', {}, 'Detaljer'), infoOf(c) ? factLines(c) : null),
+      compareToggle(c)));
+}
+
+function renderVillaer() {
+  const box = document.getElementById('villa-list');
+  if (!box) return;
+  const since = (D.meta.tracking_since || {}).hvidovre || '';
+  const all = Object.values(D.cases).filter(c => c.area === 'hvidovre' && c.type === 'villa' && c.status === 'aktiv')
+    .sort((a, b) => (b.first_seen || '').localeCompare(a.first_seen || '') || a.price - b.price);
+  const st = { flood: 'alle', noise: 'alle', garden: 'alle', soil: 'alle' };
+  const fPrice = rangeFilter('Pris', 'mio. kr', () => draw(), 1e6);
+  const fM2 = rangeFilter('Bolig', 'm²', () => draw());
+  const fLot = rangeFilter('Grund', 'm²', () => draw());
+  const label = t => el('span', { class: 'muted', style: 'align-self:center' }, t);
+  document.getElementById('villa-ctl').replaceChildren(
+    el('div', { class: 'controls' }, label('Oversvømmelse'), seg([['alle', 'Alle'], ['ikkehoj', 'Ikke høj'], ['ingen', 'Ingen']], st.flood, v => { st.flood = v; draw(); }, 'Oversvømmelse')),
+    el('div', { class: 'controls' }, label('Støj'), seg([['alle', 'Alle'], ['60', 'under 60 dB'], ['55', 'under 55 dB']], st.noise, v => { st.noise = v; draw(); }, 'Støj')),
+    el('div', { class: 'controls' }, label('Have'), seg([['alle', 'Alle'], ['sol', 'Syd/vest/sydøst'], ['ikkenord', 'Ikke nord']], st.garden, v => { st.garden = v; draw(); }, 'Have')),
+    el('div', { class: 'controls' }, label('Jord'), seg([['alle', 'Alle'], ['ren', 'Ingen forurening']], st.soil, v => { st.soil = v; draw(); }, 'Jord')),
+    el('div', { class: 'controls', style: 'width:100%' }, fPrice, fM2, fLot));
+
+  const ok = c => {
+    const h = infoOf(c) || {};
+    const fl = (h.flood || {}).level, db = h.noise ? (h.noise.lden_facade ?? 50) : null, gd = (h.sun || {}).garden_dir;
+    if (st.flood === 'ikkehoj' && !(fl && fl !== 'høj')) return false;
+    if (st.flood === 'ingen' && fl !== 'ingen') return false;
+    if (st.noise !== 'alle' && !(db != null && db < +st.noise)) return false;
+    if (st.garden === 'sol' && !SUNNY.includes(gd)) return false;
+    if (st.garden === 'ikkenord' && !(gd && !NORTHISH.includes(gd))) return false;
+    if (st.soil === 'ren' && !(h.soil && !h.soil.length)) return false;
+    return fPrice.test(c.price) && fM2.test(c.m2) && fLot.test(c.lot);
+  };
+
+  const map = L.map(document.getElementById('villa-map'), { scrollWheelZoom: false, zoomSnap: 0.25 }).setView([55.640, 12.470], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  const pts = all.filter(c => c.lat).map(c => [c.lat, c.lon]);
+  const fit = () => { map.invalidateSize(); if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.05)); };
+  fit();
+  addEventListener('load', fit);
+  const layer = L.layerGroup().addTo(map);
+  map.on('moveend', () => drawList());
+  const count = document.getElementById('villa-count');
+  const legend = document.getElementById('villa-legend');
+
+  function draw() {
+    layer.clearLayers();
+    const vis = all.filter(ok);
+    const br = quantileBreaks(all.filter(c => c.m2).map(c => c.price / c.m2));
+    const surface = cssVar('--surface-1');
+    for (const c of vis) {
+      if (!c.lat) continue;
+      const mk = L.circleMarker([c.lat, c.lon], { radius: 7, color: surface, weight: 2, fillOpacity: 0.95,
+        fillColor: c.m2 ? RAMP[classOf(c.price / c.m2, br)] : '#9c9c9c' });
+      mk.bindTooltip(`${c.address.split(',')[0]} · ${kr(c.price)}`);
+      mk.bindPopup(() => el('div', {}, el('b', {}, c.address.split(',')[0]),
+        el('div', {}, `${kr(c.price)}` + (c.m2 ? ` · ${krm2(c.price / c.m2)}` : '')), el('div', {}, areasText(c)),
+        infoOf(c) ? factLines(c) : el('div', { class: 'muted' }, 'Husdata hentes ved næste kørsel.'), bsLink(c.url)));
+      layer.addLayer(mk);
+    }
+    const kids = [];
+    if (br.length) {
+      const edges = [null, ...br, null];
+      RAMP.forEach((col, i) => {
+        const lo = edges[i], hi = edges[i + 1];
+        kids.push(el('span', { class: 'sw', style: `background:${col}` }),
+          el('span', {}, lo == null ? `under ${nf.format(hi / 1000)}t` : hi == null ? `${nf.format(lo / 1000)}t+` : `${nf.format(lo / 1000)}–${nf.format(hi / 1000)}t`), el('span', { class: 'gap' }));
+      });
+      kids.push(el('span', {}, '· udbudspris kr/m²'));
+    }
+    legend.replaceChildren(...kids);
+    drawList();
+  }
+
+  function drawList() {
+    const b = map.getBounds();
+    const vis = all.filter(ok);
+    const list = vis.filter(c => !c.lat || b.contains([c.lat, c.lon]));
+    const missing = all.filter(c => !infoOf(c)).length;
+    count.textContent = `Viser ${list.length} af ${vis.length} villaer` + (vis.length < all.length ? ` (${all.length} i alt)` : '')
+      + (list.length < vis.length ? ' i kortudsnittet – zoom ud for at se alle' : '') + '.'
+      + (missing ? ` ${missing} mangler stadig husdata.` : '');
+    if (!list.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer matcher filtrene i dette udsnit.')); return; }
+    const top = list.slice(0, 10), rest = list.slice(10);
+    box.replaceChildren(...top.map(c => villaRow(c, since)),
+      rest.length ? el('details', { class: 'more' }, el('summary', {}, `Vis alle (${list.length})`), el('div', { class: 'cards' }, rest.map(c => villaRow(c, since)))) : '');
+  }
+
+  if (!all.length) { box.replaceChildren(el('p', { class: 'empty' }, 'Ingen villaer til salg lige nu.')); return; }
   draw();
 }
 

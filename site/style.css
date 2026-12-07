@@ -170,3 +170,27 @@ ul.rel { overflow-wrap: anywhere; }
 .leaflet-popup-content .pl { margin-top: 6px; }
 .leaflet-popup-content a { font-weight: 600; }
 .leaflet-popup-content > div > div { margin-top: 2px; }
+
+/* house facts */
+.chips { gap: 5px; }
+.hb { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--border); white-space: nowrap; }
+.hb::before, .fl::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--dot, var(--axis)); vertical-align: 1px; }
+.hb-good { --dot: var(--status-good); }
+.hb-ok { --dot: var(--axis); }
+.hb-warn { --dot: var(--warning); }
+.hb-bad { --dot: var(--critical); }
+.hb-info { --dot: var(--series-1); }
+.facts-lines { margin-top: 6px; font-size: 13px; }
+.facts-lines .fl { margin-top: 3px; }
+button.cmp, button.linkbtn { font: inherit; font-size: 12px; padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-primary); cursor: pointer; }
+button.cmp[aria-pressed="true"] { background: var(--wash); font-weight: 650; }
+.compare { border: 1px solid var(--series-1); border-radius: 10px; padding: 10px; margin: 10px 0; }
+.cmp-scroll { overflow-x: auto; margin-top: 6px; }
+.cmp-table { border-collapse: collapse; font-size: 12px; min-width: 100%; }
+.cmp-table th, .cmp-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--grid); min-width: 150px; }
+.cmp-table tbody th { min-width: 96px; color: var(--text-secondary); font-weight: 500; }
+.cmp-table .fl::before { margin-right: 4px; }
+button.x { border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 15px; padding: 0 2px; }
+#villa-ctl { flex-direction: column; gap: 6px; }
+#villa-ctl .controls { margin: 0; align-items: center; }

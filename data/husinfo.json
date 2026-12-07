@@ -1,0 +1,5343 @@
+{
+ "0a3f50a5-3f35-32b8-e044-0003ba298018": {
+  "address": "Agermosen 25, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.12,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075393_DRAFT_1204729414862.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Klardam, Kærmark, M. Bechs Allé, Allingvej m.fl.",
+   "note": null,
+   "nr": "H12",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.1,
+   "footprint": 170,
+   "garden_deg": 172,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-3f99-32b8-e044-0003ba298018": {
+  "address": "Allesøvej 12, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 40,
+    "kind": "tertiary",
+    "name": "Dybenskærvej"
+   },
+   "floors": 0.2,
+   "footprint": 758,
+   "garden_deg": 70,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 4137,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-42e4-32b8-e044-0003ba298018": {
+  "address": "Avedøre Enghavevej 20, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.33,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078184_DRAFT_1206624422093.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": 8.5,
+   "navn": "For et bolig- og erhvervsområde i Avedøre",
+   "note": null,
+   "nr": "407",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 102,
+    "kind": "secondary",
+    "name": "Gammel Køge Landevej"
+   },
+   "floors": 0.8,
+   "footprint": 151,
+   "garden_deg": 353,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 34,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 18455,
+    "year": 2021
+   },
+   "own": {
+    "aadt": 539,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-437b-32b8-e044-0003ba298018": {
+  "address": "Avedørestræde 5, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_9690454_1589792197384.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Avedøre Landsby",
+   "note": null,
+   "nr": "470",
+   "vedtaget": "2020"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.3,
+   "footprint": 108,
+   "garden_deg": 222,
+   "garden_dir": "SV",
+   "height": 7.0,
+   "road_dist": 28,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-437f-32b8-e044-0003ba298018": {
+  "address": "Barløsevej 5, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.26,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1076086_DRAFT_1220000721836.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Strandhaven II",
+   "note": null,
+   "nr": "A10",
+   "vedtaget": "1965"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 112,
+    "kind": "tertiary",
+    "name": "Egevolden"
+   },
+   "floors": 0.8,
+   "footprint": 141,
+   "garden_deg": 74,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 16,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 1367,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-4421-32b8-e044-0003ba298018": {
+  "address": "Bavnevej 43, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": null,
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10840028_1641908049545.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Strandvang (forbud mod tagterrasser)",
+   "note": null,
+   "nr": "342",
+   "vedtaget": "2021"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 256,
+   "garden_deg": 129,
+   "garden_dir": "SØ",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-4428-32b8-e044-0003ba298018": {
+  "address": "Bavnevej 50, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.23,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": null,
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10840028_1641908049545.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Strandvang (forbud mod tagterrasser)",
+   "note": null,
+   "nr": "342",
+   "vedtaget": "2021"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.1,
+   "footprint": 145,
+   "garden_deg": 273,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-45f0-32b8-e044-0003ba298018": {
+  "address": "Bjeverskov Alle 47, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.12,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 317,
+   "garden_deg": 348,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 19,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-4764-32b8-e044-0003ba298018": {
+  "address": "Bredegårds Alle 3, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10906517_1651666996695.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Grækerkvarteret",
+   "note": "Ejendomme til parcelhuse med én bolig skal have en grundstørrelse\npå mindst 600 m². \nEjendomme til tofamiliehuse (dvs. boliger med vandret lejlighedsskel)\nskal have en grundstørrelse på mindst 800 m².Ejendomme til dobbelthuse (dvs. boliger med lodret lejlighedsskel)\nskal have en grundstørrelse på mindst 450 m² pr.\nbolig, heri er ikke medregnet areal til adgangsvej. Ejendomme til tekniske anlæg kan",
+   "nr": "340",
+   "vedtaget": "2022"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 50,
+    "kind": "tertiary",
+    "name": "Hvidovrevej"
+   },
+   "floors": 0.7,
+   "footprint": 130,
+   "garden_deg": 185,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 14,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 11115,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-480b-32b8-e044-0003ba298018": {
+  "address": "Brobyvej 39, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 37,
+    "kind": "tertiary",
+    "name": "Dybenskærvej"
+   },
+   "floors": 0.2,
+   "footprint": 681,
+   "garden_deg": 63,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 26,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 4137,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-484a-32b8-e044-0003ba298018": {
+  "address": "Brostykkevej 19B, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 70
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.1,
+   "footprint": 121,
+   "garden_deg": 166,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 6413,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-48f9-32b8-e044-0003ba298018": {
+  "address": "Brostykkevej 156, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 70
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 121,
+   "garden_deg": 338,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 19,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 6413,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-4901-32b8-e044-0003ba298018": {
+  "address": "Brostykkevej 164, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 65
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 126,
+    "kind": "tertiary",
+    "name": "Arnold Nielsens Boulevard"
+   },
+   "floors": 0.4,
+   "footprint": 321,
+   "garden_deg": 338,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 25,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 6413,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-493e-32b8-e044-0003ba298018": {
+  "address": "Brøndbyskel 3, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 115,
+   "garden_deg": 178,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-4951-32b8-e044-0003ba298018": {
+  "address": "Brøndbyskel 20, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 110,
+    "kind": "tertiary",
+    "name": "Kløverprisvej"
+   },
+   "floors": 1.4,
+   "footprint": 124,
+   "garden_deg": 358,
+   "garden_dir": "N",
+   "height": 7.0,
+   "road_dist": 23,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 5408,
+    "year": 2025
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-4fd3-32b8-e044-0003ba298018": {
+  "address": "Catherine Boothsvej 51, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.3,
+   "footprint": 136,
+   "garden_deg": 181,
+   "garden_dir": "S",
+   "height": 7.0,
+   "road_dist": 16,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-50e0-32b8-e044-0003ba298018": {
+  "address": "Dalumvej 30, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.28,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 70
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075393_DRAFT_1204729414862.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Klardam, Kærmark, M. Bechs Allé, Allingvej m.fl.",
+   "note": null,
+   "nr": "H12",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 39,
+    "kind": "tertiary",
+    "name": "Allingvej"
+   },
+   "floors": 0.5,
+   "footprint": 170,
+   "garden_deg": 255,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 11,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 8612,
+    "year": 2022
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-519f-32b8-e044-0003ba298018": {
+  "address": "Dryadevej 14, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.25,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 267,
+   "garden_deg": 323,
+   "garden_dir": "NV",
+   "height": 5.0,
+   "road_dist": 27,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-5231-32b8-e044-0003ba298018": {
+  "address": "Ege Alle 27, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 86,
+    "kind": "tertiary",
+    "name": "Hvidovrevej"
+   },
+   "floors": 0.8,
+   "footprint": 169,
+   "garden_deg": 266,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 11115,
+    "year": 2026
+   },
+   "own": {
+    "aadt": 145,
+    "year": 2023
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-523e-32b8-e044-0003ba298018": {
+  "address": "Ege Alle 42, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 112,
+    "kind": "tertiary",
+    "name": "Sønderkær"
+   },
+   "floors": 1.4,
+   "footprint": 85,
+   "garden_deg": 67,
+   "garden_dir": "NØ",
+   "height": 7.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 3507,
+    "year": 2022
+   },
+   "own": {
+    "aadt": 145,
+    "year": 2023
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-54ac-32b8-e044-0003ba298018": {
+  "address": "Elkærvej 16, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 61,
+    "kind": "tertiary",
+    "name": "Dybenskærvej"
+   },
+   "floors": 0.2,
+   "footprint": 1048,
+   "garden_deg": 69,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 23,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 4137,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-54ca-32b8-e044-0003ba298018": {
+  "address": "Elme Alle 21, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.4,
+   "footprint": 140,
+   "garden_deg": 78,
+   "garden_dir": "Ø",
+   "height": 7.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 108,
+    "year": 2023
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-5501-32b8-e044-0003ba298018": {
+  "address": "Engholm Alle 30, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.18,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078184_DRAFT_1206624422093.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": 8.5,
+   "navn": "For et bolig- og erhvervsområde i Avedøre",
+   "note": null,
+   "nr": "407",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 165,
+   "garden_deg": 255,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 12,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-550e-32b8-e044-0003ba298018": {
+  "address": "Engholm Alle 43, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.18,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078184_DRAFT_1206624422093.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": 8.5,
+   "navn": "For et bolig- og erhvervsområde i Avedøre",
+   "note": null,
+   "nr": "407",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 139,
+   "garden_deg": 75,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-5587-32b8-e044-0003ba298018": {
+  "address": "Engstrupgårdsvej 22, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.16,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 242,
+   "garden_deg": 64,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 37,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 242,
+    "year": 2021
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-5596-32b8-e044-0003ba298018": {
+  "address": "Engstrupgårdsvej 38, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 162,
+   "garden_deg": 64,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 28,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 242,
+    "year": 2021
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-55ab-32b8-e044-0003ba298018": {
+  "address": "Engstrupgårdsvej 63, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.91,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 157,
+   "garden_deg": 243,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 14,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 242,
+    "year": 2021
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-55bb-32b8-e044-0003ba298018": {
+  "address": "Engvadvej 5, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 146,
+   "garden_deg": 242,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-55d1-32b8-e044-0003ba298018": {
+  "address": "Engvænget 11, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.55,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 233,
+   "garden_deg": 242,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-566b-32b8-e044-0003ba298018": {
+  "address": "Fjeldstedvej 34, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702968_1686557515464.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Boligområdet Toftegården",
+   "note": null,
+   "nr": "462",
+   "vedtaget": "2023"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 290,
+   "garden_deg": 64,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 25,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 283,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-566e-32b8-e044-0003ba298018": {
+  "address": "Fjeldstedvej 37, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702968_1686557515464.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Boligområdet Toftegården",
+   "note": null,
+   "nr": "462",
+   "vedtaget": "2023"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.3,
+   "footprint": 99,
+   "garden_deg": 244,
+   "garden_dir": "SV",
+   "height": 7.0,
+   "road_dist": 15,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 283,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-567b-32b8-e044-0003ba298018": {
+  "address": "Fjeldstedvej 50, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.15,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702968_1686557515464.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Boligområdet Toftegården",
+   "note": null,
+   "nr": "462",
+   "vedtaget": "2023"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 114,
+    "kind": "tertiary",
+    "name": "Brostykkevej"
+   },
+   "floors": 0.7,
+   "footprint": 169,
+   "garden_deg": 70,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 24,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 6413,
+    "year": 2026
+   },
+   "own": {
+    "aadt": 283,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-56d5-32b8-e044-0003ba298018": {
+  "address": "Frihedslyst Alle 34, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.18,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078184_DRAFT_1206624422093.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": 8.5,
+   "navn": "For et bolig- og erhvervsområde i Avedøre",
+   "note": null,
+   "nr": "407",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 70,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 1.1,
+   "footprint": 157,
+   "garden_deg": 257,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 13,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-579c-32b8-e044-0003ba298018": {
+  "address": "Frydenstrands Alle 28, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.18,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078184_DRAFT_1206624422093.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": 8.5,
+   "navn": "For et bolig- og erhvervsområde i Avedøre",
+   "note": null,
+   "nr": "407",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 136,
+   "garden_deg": 256,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 24,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-5ce7-32b8-e044-0003ba298018": {
+  "address": "Glimvej 11, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.27,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 106,
+    "kind": "tertiary",
+    "name": "Hvidovrevej"
+   },
+   "floors": 1.0,
+   "footprint": 89,
+   "garden_deg": 346,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 11115,
+    "year": 2026
+   },
+   "own": {
+    "aadt": 424,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-5dfe-32b8-e044-0003ba298018": {
+  "address": "Greve Alle 88, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.5,
+   "footprint": 76,
+   "garden_deg": 167,
+   "garden_dir": "S",
+   "height": 7.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-5e60-32b8-e044-0003ba298018": {
+  "address": "Grænsevej 24, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.2,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 204,
+   "garden_deg": 251,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 26,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 836,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-5ed0-32b8-e044-0003ba298018": {
+  "address": "Torstensvej 14, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 196,
+   "garden_deg": 76,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 16,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 419,
+    "year": 2023
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-6155-32b8-e044-0003ba298018": {
+  "address": "H C Bojsensvej 1, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.2,
+   "footprint": 163,
+   "garden_deg": 263,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-61bc-32b8-e044-0003ba298018": {
+  "address": "Hectors Alle 11, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10906517_1651666996695.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Grækerkvarteret",
+   "note": "Ejendomme til parcelhuse med én bolig skal have en grundstørrelse\npå mindst 600 m². \nEjendomme til tofamiliehuse (dvs. boliger med vandret lejlighedsskel)\nskal have en grundstørrelse på mindst 800 m².Ejendomme til dobbelthuse (dvs. boliger med lodret lejlighedsskel)\nskal have en grundstørrelse på mindst 450 m² pr.\nbolig, heri er ikke medregnet areal til adgangsvej. Ejendomme til tekniske anlæg kan",
+   "nr": "340",
+   "vedtaget": "2022"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 202,
+   "garden_deg": 167,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 27,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-6358-32b8-e044-0003ba298018": {
+  "address": "Hvidovre Boulevard 10, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.69,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 70,
+   "lden_facade": 75
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 27,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 1.0,
+   "footprint": 143,
+   "garden_deg": 72,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 13,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-65fc-32b8-e044-0003ba298018": {
+  "address": "Hvidovre Strandvej 141, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Hvidovre Strandvej 141",
+    "niveau": "V2",
+    "nr": "167-00092",
+    "status": "V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 193,
+   "garden_deg": 70,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 16,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-6e8b-32b8-e044-0003ba298018": {
+  "address": "Hvidovrevej 358, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.55,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 70
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10906517_1651666996695.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Grækerkvarteret",
+   "note": "Ejendomme til parcelhuse med én bolig skal have en grundstørrelse\npå mindst 600 m². \nEjendomme til tofamiliehuse (dvs. boliger med vandret lejlighedsskel)\nskal have en grundstørrelse på mindst 800 m².Ejendomme til dobbelthuse (dvs. boliger med lodret lejlighedsskel)\nskal have en grundstørrelse på mindst 450 m² pr.\nbolig, heri er ikke medregnet areal til adgangsvej. Ejendomme til tekniske anlæg kan",
+   "nr": "340",
+   "vedtaget": "2022"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 149,
+   "garden_deg": 263,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 11115,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-70fa-32b8-e044-0003ba298018": {
+  "address": "Hædersdalvej 10, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": null
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 80,
+    "kind": "tertiary",
+    "name": "Kløverprisvej"
+   },
+   "floors": 1.3,
+   "footprint": 101,
+   "garden_deg": 2,
+   "garden_dir": "N",
+   "height": 7.0,
+   "road_dist": 28,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 5408,
+    "year": 2025
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-7128-32b8-e044-0003ba298018": {
+  "address": "Hædersdalvej 53, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 171,
+   "garden_deg": 173,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-75df-32b8-e044-0003ba298018": {
+  "address": "Ketilstorp Alle 58, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10906517_1651666996695.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Grækerkvarteret",
+   "note": "Ejendomme til parcelhuse med én bolig skal have en grundstørrelse\npå mindst 600 m². \nEjendomme til tofamiliehuse (dvs. boliger med vandret lejlighedsskel)\nskal have en grundstørrelse på mindst 800 m².Ejendomme til dobbelthuse (dvs. boliger med lodret lejlighedsskel)\nskal have en grundstørrelse på mindst 450 m² pr.\nbolig, heri er ikke medregnet areal til adgangsvej. Ejendomme til tekniske anlæg kan",
+   "nr": "340",
+   "vedtaget": "2022"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 110,
+   "garden_deg": 298,
+   "garden_dir": "NV",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 683,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-7868-32b8-e044-0003ba298018": {
+  "address": "Kirkebroen 33, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2136388_1386059638779.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Boligområde mellem Femagervej og Rebæk Allé",
+   "note": null,
+   "nr": "132",
+   "vedtaget": "2013"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 180,
+   "garden_deg": 177,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 27,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 424,
+    "year": 2024
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-7a2c-32b8-e044-0003ba298018": {
+  "address": "Krogholtsvej 8, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.92,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 75,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 0.9,
+   "footprint": 135,
+   "garden_deg": 346,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": {
+    "aadt": 588,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-7a5c-32b8-e044-0003ba298018": {
+  "address": "Krogstens Alle 38, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 216,
+   "garden_deg": 14,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 40,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 694,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-7aab-32b8-e044-0003ba298018": {
+  "address": "Krogstens Alle 70, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 205,
+   "garden_deg": 258,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 24,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 694,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-7b1c-32b8-e044-0003ba298018": {
+  "address": "Kærmark 43, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075393_DRAFT_1204729414862.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Klardam, Kærmark, M. Bechs Allé, Allingvej m.fl.",
+   "note": null,
+   "nr": "H12",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 190,
+   "garden_deg": 168,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-7c00-32b8-e044-0003ba298018": {
+  "address": "Landlystvej 37, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_12185259_1788248512045.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for et boligområde ved Hvidovre Allé",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i én  etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "158",
+   "vedtaget": "2026"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 105,
+   "garden_deg": 168,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 4805,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-7d63-32b8-e044-0003ba298018": {
+  "address": "Lellinge Alle 47, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.6,
+   "footprint": 94,
+   "garden_deg": 346,
+   "garden_dir": "N",
+   "height": 7.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-7de9-32b8-e044-0003ba298018": {
+  "address": "Lindelundsvej 3, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 47,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 0.8,
+   "footprint": 149,
+   "garden_deg": 166,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-7f79-32b8-e044-0003ba298018": {
+  "address": "Mågevej 7B, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078184_DRAFT_1206624422093.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": 8.5,
+   "navn": "For et bolig- og erhvervsområde i Avedøre",
+   "note": null,
+   "nr": "407",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 160,
+   "garden_deg": 190,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 15,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 246,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8184-32b8-e044-0003ba298018": {
+  "address": "Nordlundsvej 3, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 57,
+    "kind": "tertiary",
+    "name": "Kettevej"
+   },
+   "floors": 0.8,
+   "footprint": 277,
+   "garden_deg": 71,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 34,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 8019,
+    "year": 2023
+   },
+   "own": {
+    "aadt": 509,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-81b3-32b8-e044-0003ba298018": {
+  "address": "Nordlundsvej 52, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.62,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.2,
+   "footprint": 149,
+   "garden_deg": 251,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 509,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-81d1-32b8-e044-0003ba298018": {
+  "address": "Nordvang 4, 2610 Rødovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.21,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075893_1733841812876.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Nordkærvej, Hvidovrevej og Holmelundsvej",
+   "note": null,
+   "nr": "H17",
+   "vedtaget": "1972"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 117,
+    "kind": "tertiary",
+    "name": "Hvidovrevej"
+   },
+   "floors": 1.4,
+   "footprint": 122,
+   "garden_deg": 271,
+   "garden_dir": "V",
+   "height": 7.0,
+   "road_dist": 16,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 11115,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-81d9-32b8-e044-0003ba298018": {
+  "address": "Nymarksvej 1, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.1,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 110,
+    "kind": "secondary",
+    "name": "Gammel Køge Landevej"
+   },
+   "floors": 0.8,
+   "footprint": 211,
+   "garden_deg": 244,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 18455,
+    "year": 2021
+   },
+   "own": {
+    "aadt": 231,
+    "year": 2021
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-830b-32b8-e044-0003ba298018": {
+  "address": "Nørbyholm 4, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 3.07,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1078464_DRAFT_1207136215808.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Lav boligbebyggelse 'Byholmene' ved Kettevej",
+   "note": null,
+   "nr": "432",
+   "vedtaget": "1994"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 85,
+    "kind": "tertiary",
+    "name": "Kettevej"
+   },
+   "floors": 0.6,
+   "footprint": 199,
+   "garden_deg": 77,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 8019,
+    "year": 2023
+   },
+   "own": {
+    "aadt": 103,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8339-32b8-e044-0003ba298018": {
+  "address": "Nørremarksvej 21, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.33,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2136388_1386059638779.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Boligområde mellem Femagervej og Rebæk Allé",
+   "note": null,
+   "nr": "132",
+   "vedtaget": "2013"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 163,
+   "garden_deg": 179,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-83ef-32b8-e044-0003ba298018": {
+  "address": "Parallelvej 75, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 79,
+    "kind": "secondary",
+    "name": "Gammel Køge Landevej"
+   },
+   "floors": 0.7,
+   "footprint": 181,
+   "garden_deg": 160,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 15,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 18455,
+    "year": 2021
+   },
+   "own": {
+    "aadt": 1248,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8477-32b8-e044-0003ba298018": {
+  "address": "Planteheldvej 26, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702963_1427446086296.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Boligområde ved Landlystvej og Femagervej",
+   "note": null,
+   "nr": "134",
+   "vedtaget": "2015"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 238,
+   "garden_deg": 275,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-8487-32b8-e044-0003ba298018": {
+  "address": "Plovheldvej 9, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.56,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 96,
+    "kind": "tertiary",
+    "name": "Kløverprisvej"
+   },
+   "floors": 0.8,
+   "footprint": 132,
+   "garden_deg": 78,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 15,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 5408,
+    "year": 2025
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-8567-32b8-e044-0003ba298018": {
+  "address": "Priamos Alle 3, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10906517_1651666996695.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Grækerkvarteret",
+   "note": "Ejendomme til parcelhuse med én bolig skal have en grundstørrelse\npå mindst 600 m². \nEjendomme til tofamiliehuse (dvs. boliger med vandret lejlighedsskel)\nskal have en grundstørrelse på mindst 800 m².Ejendomme til dobbelthuse (dvs. boliger med lodret lejlighedsskel)\nskal have en grundstørrelse på mindst 450 m² pr.\nbolig, heri er ikke medregnet areal til adgangsvej. Ejendomme til tekniske anlæg kan",
+   "nr": "340",
+   "vedtaget": "2022"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.4,
+   "footprint": 296,
+   "garden_deg": 172,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 14,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-86e5-32b8-e044-0003ba298018": {
+  "address": "Rebæk Alle 54, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.1,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 203,
+   "garden_deg": 280,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 23,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-8ad1-32b8-e044-0003ba298018": {
+  "address": "Risbjerggårds Alle 39, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": null
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 227,
+   "garden_deg": 356,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 32,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 475,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8af9-32b8-e044-0003ba298018": {
+  "address": "Risbjerggårds Alle 81, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.7,
+   "footprint": 109,
+   "garden_deg": 348,
+   "garden_dir": "N",
+   "height": 8.5,
+   "road_dist": 25,
+   "shadow": {
+    "dec": 43.7,
+    "jun": 5.3,
+    "mar": 12.6
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 475,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8b3c-32b8-e044-0003ba298018": {
+  "address": "Risholmen 10, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.33,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 69,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 0.8,
+   "footprint": 132,
+   "garden_deg": 331,
+   "garden_dir": "NV",
+   "height": 5.0,
+   "road_dist": 38,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-8d02-32b8-e044-0003ba298018": {
+  "address": "Rosmosevej 19, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.1,
+   "footprint": 127,
+   "garden_deg": 71,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 35,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 370,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8d45-32b8-e044-0003ba298018": {
+  "address": "Rudbølvej 5, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702968_1686557515464.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Boligområdet Toftegården",
+   "note": null,
+   "nr": "462",
+   "vedtaget": "2023"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 267,
+   "garden_deg": 244,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 19,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-8d9e-32b8-e044-0003ba298018": {
+  "address": "Rønnebærvej 12, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 80,
+    "kind": "tertiary",
+    "name": "Byvej"
+   },
+   "floors": 0.6,
+   "footprint": 172,
+   "garden_deg": 64,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 26,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 8332,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-901d-32b8-e044-0003ba298018": {
+  "address": "Sjølundvej 39, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702968_1686557515464.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Boligområdet Toftegården",
+   "note": null,
+   "nr": "462",
+   "vedtaget": "2023"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 207,
+   "garden_deg": 153,
+   "garden_dir": "SØ",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-9490-32b8-e044-0003ba298018": {
+  "address": "Stenstykkevej 45A, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": null
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 207,
+   "garden_deg": 166,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 44,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-9543-32b8-e044-0003ba298018": {
+  "address": "Storegade 8A, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_9690454_1589792197384.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Avedøre Landsby",
+   "note": null,
+   "nr": "470",
+   "vedtaget": "2020"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 222,
+   "garden_deg": 354,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-95c0-32b8-e044-0003ba298018": {
+  "address": "Strandbovej 93, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.61,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 188,
+   "garden_deg": 98,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 1285,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-95d7-32b8-e044-0003ba298018": {
+  "address": "Strandby Alle 12, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 85,
+    "kind": "tertiary",
+    "name": "Hvidovre Enghavevej"
+   },
+   "floors": 0.9,
+   "footprint": 135,
+   "garden_deg": 233,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 2664,
+    "year": 2020
+   },
+   "own": {
+    "aadt": 1056,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-95f5-32b8-e044-0003ba298018": {
+  "address": "Strandby Alle 46, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.65,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 178,
+   "garden_deg": 234,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 14,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 1056,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-95f6-32b8-e044-0003ba298018": {
+  "address": "Strandby Alle 48, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.65,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 198,
+   "garden_deg": 234,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 1056,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-978d-32b8-e044-0003ba298018": {
+  "address": "Strandholms Alle 36, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.17,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 111,
+   "garden_deg": 248,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 19,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 895,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-979d-32b8-e044-0003ba298018": {
+  "address": "Strandholms Alle 50, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.12,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 1.3,
+   "footprint": 131,
+   "garden_deg": 338,
+   "garden_dir": "N",
+   "height": 7.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 895,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-97de-32b8-e044-0003ba298018": {
+  "address": "Strandløbervej 33, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 150,
+   "garden_deg": 174,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 14,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 74,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9997-32b8-e044-0003ba298018": {
+  "address": "Strandvangsvej 2, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.25,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": null,
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10840028_1641908049545.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Strandvang (forbud mod tagterrasser)",
+   "note": null,
+   "nr": "342",
+   "vedtaget": "2021"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 19,
+    "kind": "tertiary",
+    "name": "Strandmarksvej"
+   },
+   "floors": 1.5,
+   "footprint": 132,
+   "garden_deg": 183,
+   "garden_dir": "S",
+   "height": 7.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 2075,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-99bc-32b8-e044-0003ba298018": {
+  "address": "Strandvangsvej 27, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": null,
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_10840028_1641908049545.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Strandvang (forbud mod tagterrasser)",
+   "note": null,
+   "nr": "342",
+   "vedtaget": "2021"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 278,
+   "garden_deg": 3,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-99cc-32b8-e044-0003ba298018": {
+  "address": "Strandvangsvej 47, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": null,
+   "bebygpct": null,
+   "delomraade": "2",
+   "link": "https://dokument.plandata.dk/20_10840028_1641908049545.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "for Strandvang (forbud mod tagterrasser)",
+   "note": null,
+   "nr": "342",
+   "vedtaget": "2021"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.1,
+   "footprint": 174,
+   "garden_deg": 3,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 32,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-9ada-32b8-e044-0003ba298018": {
+  "address": "Sydkærsvej 93, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.2,
+   "footprint": 138,
+   "garden_deg": 236,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 23,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 899,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9b58-32b8-e044-0003ba298018": {
+  "address": "Sønderkær 21, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 65
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.6,
+   "footprint": 107,
+   "garden_deg": 146,
+   "garden_dir": "SØ",
+   "height": 7.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 3507,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9b64-32b8-e044-0003ba298018": {
+  "address": "Sønderkær 32, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.35,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.0,
+   "footprint": 133,
+   "garden_deg": 326,
+   "garden_dir": "NV",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 3507,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9b86-32b8-e044-0003ba298018": {
+  "address": "Sønderkær 54, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 83,
+    "kind": "tertiary",
+    "name": "Hvidovrevej"
+   },
+   "floors": 0.3,
+   "footprint": 314,
+   "garden_deg": 325,
+   "garden_dir": "NV",
+   "height": 5.0,
+   "road_dist": 28,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 11115,
+    "year": 2026
+   },
+   "own": {
+    "aadt": 3507,
+    "year": 2022
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9ba1-32b8-e044-0003ba298018": {
+  "address": "Søstjernevej 26, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.24,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 189,
+   "garden_deg": 244,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 33,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-9bc7-32b8-e044-0003ba298018": {
+  "address": "Søstrand Alle 10, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 189,
+   "garden_deg": 252,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-9c63-32b8-e044-0003ba298018": {
+  "address": "Tavlekærsvej 59, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.03,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 1.5,
+   "footprint": 123,
+   "garden_deg": 150,
+   "garden_dir": "SØ",
+   "height": 7.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 539,
+    "year": 2025
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9d80-32b8-e044-0003ba298018": {
+  "address": "Torndalsvej 7, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.48,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079671_1746446531271.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Område ved Gl. Køge Landevej og Mågevej",
+   "note": null,
+   "nr": "A15",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 131,
+    "kind": "secondary",
+    "name": "Gammel Køge Landevej"
+   },
+   "floors": 0.6,
+   "footprint": 179,
+   "garden_deg": 70,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 13,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 18455,
+    "year": 2021
+   },
+   "own": {
+    "aadt": 119,
+    "year": 2025
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9e39-32b8-e044-0003ba298018": {
+  "address": "Tureby Alle 13, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 176,
+   "garden_deg": 346,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 292,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-9f87-32b8-e044-0003ba298018": {
+  "address": "Vesterkærsvej 18, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 406,
+   "garden_deg": 251,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 20,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 135,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-a043-32b8-e044-0003ba298018": {
+  "address": "Vestre Strandvej 12, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 111,
+   "garden_deg": 62,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 14,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 224,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-a205-32b8-e044-0003ba298018": {
+  "address": "Vojensvej 51, 2610 Rødovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.96,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "A",
+   "link": "https://dokument.plandata.dk/20_1075800_DRAFT_1206454802054.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Boligområde ved Vojensvej",
+   "note": null,
+   "nr": "102",
+   "vedtaget": "1979"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.6,
+   "footprint": 84,
+   "garden_deg": 180,
+   "garden_dir": "S",
+   "height": 7.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-a223-32b8-e044-0003ba298018": {
+  "address": "Voldgårdsvej 10, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 90,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 0.8,
+   "footprint": 203,
+   "garden_deg": 357,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-a231-32b8-e044-0003ba298018": {
+  "address": "William Boothsvej 6, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 0.7,
+   "footprint": 197,
+   "garden_deg": 72,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "0a3f50a5-a277-32b8-e044-0003ba298018": {
+  "address": "Ærtebjergvej 11, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.29,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1076041_DRAFT_1205746541373.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Krogsholtsbjerg",
+   "note": null,
+   "nr": "A8",
+   "vedtaget": "1967"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 50,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 0.6,
+   "footprint": 228,
+   "garden_deg": 344,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": {
+    "aadt": 1099,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-a28e-32b8-e044-0003ba298018": {
+  "address": "Ærtebjergvej 34, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1076041_DRAFT_1205746541373.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Krogsholtsbjerg",
+   "note": null,
+   "nr": "A8",
+   "vedtaget": "1967"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 202,
+   "garden_deg": 243,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 18,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 1099,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-a293-32b8-e044-0003ba298018": {
+  "address": "Ærtebjergvej 39, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 75
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1076041_DRAFT_1205746541373.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Krogsholtsbjerg",
+   "note": null,
+   "nr": "A8",
+   "vedtaget": "1967"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 24,
+    "kind": "tertiary",
+    "name": "Avedøre Havnevej"
+   },
+   "floors": 0.7,
+   "footprint": 166,
+   "garden_deg": 24,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 29,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 24193,
+    "year": 2023
+   },
+   "own": {
+    "aadt": 1099,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-a314-32b8-e044-0003ba298018": {
+  "address": "Ørumvej 10, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2702968_1686557515464.pdf",
+   "maxetager": null,
+   "maxhoejde": null,
+   "navn": "Boligområdet Toftegården",
+   "note": null,
+   "nr": "462",
+   "vedtaget": "2023"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 204,
+   "garden_deg": 64,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 39,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "5e29a225-3fd0-445c-a85d-e8644d404da9": {
+  "address": "Brøndbyskel 17, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 25,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075877_1768986296454.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Avedøre Havnevej, Præstemosen og jernbanen",
+   "note": null,
+   "nr": "H16",
+   "vedtaget": "1971"
+  },
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 138,
+    "kind": "tertiary",
+    "name": "Kløverprisvej"
+   },
+   "floors": 1.2,
+   "footprint": 153,
+   "garden_deg": 178,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 5408,
+    "year": 2025
+   },
+   "own": null
+  },
+  "v": 1
+ },
+ "6243a482-0243-573d-e044-0003ba298018": {
+  "address": "Fredtoftevej 17, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 1.5,
+   "footprint": 103,
+   "garden_deg": 166,
+   "garden_dir": "S",
+   "height": 7.0,
+   "road_dist": 16,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "723b0de3-262d-495c-a731-fe239d290623": {
+  "address": "Hvidovre Strandvej 109A, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.36,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 184,
+   "garden_deg": 143,
+   "garden_dir": "SØ",
+   "height": 5.0,
+   "road_dist": 19,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
+ "9f5eb8d5-bfbd-49cd-8579-c5b201df19dd": {
+  "address": "Strandholms Alle 55B, 2650 Hvidovre",
+  "checked": "2026-12-07",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.81,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 70
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075553_DRAFT_1204730223919.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område omkring Hvidovre Strandvej, Hvidovre Enghavevej, Strandby Allé, Strandmarksvej m.fl.",
+   "note": null,
+   "nr": "H13",
+   "vedtaget": "1965"
+  },
+  "soil": [
+   {
+    "navn": "Strandholms Allé 55",
+    "niveau": "V2",
+    "nr": "167-00095",
+    "status": "V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   },
+   {
+    "navn": "Losseplads for Glostrup og Hvidovre",
+    "niveau": "V2",
+    "nr": "167-04019",
+    "status": "V1 og V2 kortlagt"
+   }
+  ],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 208,
+   "garden_deg": 68,
+   "garden_dir": "Ø",
+   "height": 5.0,
+   "road_dist": 60,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 895,
+    "year": 2022
+   }
+  },
+  "v": 1
+ }
+}

@@ -45,9 +45,29 @@
     <h2>Hvidovre <span class="h-note">huse</span></h2>
   </section>
 
+  <section id="villaer">
+    <h2>Villaer til salg i Hvidovre <span class="h-note">oversvømmelse · støj · have · trafik · jord · lokalplan</span></h2>
+    <div id="villa-ctl" class="controls"></div>
+    <div id="villa-map" class="map"></div>
+    <div id="villa-legend" class="maplegend"></div>
+    <div id="compare"></div>
+    <p id="villa-count" class="muted"></p>
+    <div id="villa-list" class="cards"></div>
+    <details class="more"><summary>Hvor kommer husdata fra?</summary>
+      <ul class="rel muted">
+        <li><b>Oversvømmelse:</b> havvand ved en 100-års stormflod i dag og i 2050 (Klimaatlas, middel og meget højt scenarie) og lavninger, hvor regnvand samles ved skybrud (Miljøportalen). Høj = havvand i dag eller lavning over 30 cm, mellem = havvand i 2050 eller lavning 10–30 cm, lav = kun i det meget høje 2050-scenarie eller en lille lavning.</li>
+        <li><b>Støj:</b> vejstøj Lden ved den mest udsatte facade (Miljøstyrelsens strategiske støjkortlægning, 1,5 m over terræn). Kortet viser kun støj fra 55 dB; grænseværdien for boliger er 58 dB.</li>
+        <li><b>Have og sol:</b> haven antages at ligge på modsat side af huset fra vejen (OpenStreetMap). Husets højde er skønnet ud fra boligareal og grundplan. Skygge er målt midt på dagen fra husets højeste punkt – hjørnegrunde og træer er ikke regnet med.</li>
+        <li><b>Trafik:</b> biler i døgnet (ÅDT) fra Vejdirektoratets tællinger. Små villaveje er sjældent talt.</li>
+        <li><b>Jord:</b> kortlagt jordforurening V1 (mulig) og V2 (konstateret) fra Danmarks Miljøportal.</li>
+        <li><b>Lokalplan:</b> vedtaget lokalplan fra plandata.dk. Uden lokalplan gælder bygningsreglementets 30%.</li>
+      </ul>
+    </details>
+  </section>
+
   <section id="nedrivning">
     <h2>Mulige nedrivningscases <span class="h-note">villaer til salg i Hvidovre · grund ≥ 500 m²</span></h2>
-    <p class="muted">Sorteret efter point for tegn på, at huset er modent til nedrivning. Byggeret er beregnet som 30% af grunden (bygningsreglementets udgangspunkt) – tjek altid lokalplanen for den konkrete vej.</p>
+    <p class="muted">Sorteret efter point for tegn på, at huset er modent til nedrivning. Byggeret er beregnet ud fra lokalplanens bebyggelsesprocent, eller 30% af grunden (bygningsreglementet), hvor der ikke er en lokalplan. Læs altid lokalplanen – den kan have flere krav.</p>
     <div id="nedrivning-ctl" class="controls"></div>
     <div id="nedrivning-map" class="map"></div>
     <div id="nedrivning-legend" class="maplegend"></div>

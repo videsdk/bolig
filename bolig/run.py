@@ -12,7 +12,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import boligsiden as bs
-from . import finansdanmark, nedrivning, news, notify
+from . import finansdanmark, husinfo, kriterier, nedrivning, news, notify
 from .http import FetchError
 
 TZ = ZoneInfo("Europe/Copenhagen")
@@ -38,6 +38,7 @@ FEATURE_KEYS = ("lot", "energy", "year_built", "year_renov", "roof", "heating", 
 WITHDRAWN_AFTER_DAYS = 120
 SALE_CHECK_EVERY_DAYS = 7
 EVENT_KEEP_DAYS = 120
+HUSINFO_PER_RUN = 40  # ~9 s each; new listings go first
 
 
 # ---------------------------------------------------------------- utilities
@@ -81,9 +82,10 @@ class State:
         self.news = load(data_dir / "news.json", {"items": []})
         self.fd = load(data_dir / "fd.json", {})
         self.udbud = load(data_dir / "udbud.json", {})
+        self.husinfo = load(data_dir / "husinfo.json", {})
 
     def write(self):
-        for name in ("cases", "sales", "events", "meta", "watch", "news", "fd", "udbud"):
+        for name in ("cases", "sales", "events", "meta", "watch", "news", "fd", "udbud", "husinfo"):
             save(self.dir / f"{name}.json", getattr(self, name))
 
 
@@ -269,11 +271,6 @@ def run(state, ctx, log):
         init[area] = True
         state.meta.setdefault("tracking_since", {}).setdefault(area, ctx["today"])
         snapshot_udbud(state, area, current, ctx["today"])
-        if area == "hvidovre":
-            active = [c for c in cases.values() if c["area"] == area and c["status"] == "aktiv"]
-            cut = nedrivning.lot_price_cut(active)
-            for c in active:
-                c["demo"] = nedrivning.score(c, cut)
         log(f"{area}: {len(current)} aktive")
 
     # 2. followed homes outside the two scopes (or no longer listed)
@@ -296,6 +293,24 @@ def run(state, ctx, log):
     sub = {k: v for k, v in cases.items() if v["area"] == WATCH_AREA and v.get("addressID") in fetched}
     events += diff_scope(sub, current, WATCH_AREA, ctx, watched)
     cases.update(sub)
+
+    # 2b. house facts (flood, noise, soil, lokalplan, sun, traffic) for Hvidovre villas and followed homes
+    update_husinfo(state, watched, fetched, ctx, log)
+    active = [c for c in cases.values() if c["area"] == "hvidovre" and c["status"] == "aktiv"]
+    cut = nedrivning.lot_price_cut(active)
+    for c in active:
+        c["bebygpct"] = ((state.husinfo.get(c.get("addressID")) or {}).get("plan") or {}).get("bebygpct")
+        c["demo"] = nedrivning.score(c, cut)
+
+    # 2c. private search criteria -> push only, nothing public
+    secret = os.environ.get("SOEGEKRITERIER", "").strip()
+    if secret:
+        villas = [c for c in active if c.get("type") == "villa"]
+        lines, url, seen, bad = kriterier.check(secret, villas, state.husinfo, state.meta.get("match_seen"))
+        state.meta["match_seen"] = seen
+        if bad:
+            log(f"Søgekriterier: {bad} regel(er) blev ikke forstået")
+        ctx["match_push"] = (lines, url)
 
     # 3. removed listings: look for a registered sale
     for cid, rec in cases.items():
@@ -346,6 +361,52 @@ def run(state, ctx, log):
             log(f"FEJL Finans Danmark: {e}")
 
     return events
+
+
+def husinfo_targets(state, watched, fetched):
+    """addressID -> record for Hvidovre villas for sale and every followed home."""
+    out = {}
+    for c in sorted(state.cases.values(), key=lambda c: c.get("first_seen") or ""):
+        aid = c.get("addressID")
+        if not aid or c.get("lat") is None:
+            continue
+        if (c["area"] == "hvidovre" and c.get("type") == "villa" and c["status"] == "aktiv") or aid in watched:
+            out[aid] = c
+    for aid in watched - set(out):
+        a = fetched.get(aid) or {}
+        co = a.get("coordinates") or {}
+        if co.get("lat") is not None:
+            out[aid] = {"addressID": aid, "lat": co["lat"], "lon": co["lon"], "m2": a.get("livingArea"),
+                        "road": (a.get("road") or {}).get("slug") or (a.get("roadName") or "").lower(),
+                        "address": bs.address_text(a), "first_seen": ""}
+    return out
+
+
+def update_husinfo(state, watched, fetched, ctx, log):
+    targets = husinfo_targets(state, watched, fetched)
+    todo = [aid for aid, rec in targets.items()
+            if husinfo.due(state.husinfo.get(aid), ctx["today"], days_between)]
+    todo.sort(key=lambda aid: (aid in state.husinfo, -_ordinal(targets[aid].get("first_seen"))))
+    done = 0
+    for aid in todo[:HUSINFO_PER_RUN]:
+        rec = targets[aid]
+        old = state.husinfo.get(aid)
+        if not old or old.get("v") != husinfo.VERSION or not old.get("failed"):
+            old = None  # only a partly failed check keeps its good parts; otherwise fetch everything
+        info = husinfo.collect(rec, old, log)
+        if info:
+            info["checked"] = ctx["today"]
+            info["address"] = rec.get("address")
+            state.husinfo[aid] = info
+            done += 1
+    log(f"husinfo: {done} opdateret, {max(0, len(todo) - HUSINFO_PER_RUN)} venter")
+
+
+def _ordinal(d):
+    try:
+        return date.fromisoformat(d).toordinal()
+    except (TypeError, ValueError):
+        return 0
 
 
 def median(vals):
@@ -433,6 +494,12 @@ def main(argv=None):
     if events and not args.no_notify:
         try:
             notify.send(f"Boligrapport: {len(events)} nyt", [e["text"] for e in events], PAGE_URL)
+        except Exception as e:  # noqa: BLE001
+            log(f"FEJL notifikation: {e}")
+    lines, url = ctx.get("match_push") or ([], None)
+    if lines and not args.no_notify:
+        try:
+            notify.send("Villa der matcher dine kriterier", lines, url or PAGE_URL + "#villaer")
         except Exception as e:  # noqa: BLE001
             log(f"FEJL notifikation: {e}")
     return 0
