@@ -529,6 +529,45 @@
   },
   "v": 1
  },
+ "0a3f50a5-485e-32b8-e044-0003ba298018": {
+  "address": "Brostykkevej 35, 2650 Hvidovre",
+  "checked": "2026-12-08",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 65
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 144,
+   "garden_deg": 166,
+   "garden_dir": "S",
+   "height": 5.0,
+   "road_dist": 19,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 6413,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
  "0a3f50a5-48f9-32b8-e044-0003ba298018": {
   "address": "Brostykkevej 156, 2650 Hvidovre",
   "checked": "2026-12-07",
@@ -1367,6 +1406,53 @@
   },
   "v": 1
  },
+ "0a3f50a5-563a-32b8-e044-0003ba298018": {
+  "address": "Femagervej 41, 2650 Hvidovre",
+  "checked": "2026-12-08",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_2136388_1386059638779.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Boligområde mellem Femagervej og Rebæk Allé",
+   "note": null,
+   "nr": "132",
+   "vedtaget": "2013"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.9,
+   "footprint": 214,
+   "garden_deg": 213,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 24,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
+  },
+  "v": 1
+ },
  "0a3f50a5-566b-32b8-e044-0003ba298018": {
   "address": "Fjeldstedvej 34, 2650 Hvidovre",
   "checked": "2026-12-07",
@@ -1522,6 +1608,53 @@
     "aadt": 283,
     "year": 2022
    }
+  },
+  "v": 1
+ },
+ "0a3f50a5-569f-32b8-e044-0003ba298018": {
+  "address": "Fortvænget 10, 2650 Hvidovre",
+  "checked": "2026-12-08",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.12,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 65,
+   "lden_facade": 65
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.6,
+   "footprint": 157,
+   "garden_deg": 62,
+   "garden_dir": "NØ",
+   "height": 5.0,
+   "road_dist": 21,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": null
   },
   "v": 1
  },
