@@ -32,5 +32,22 @@
    "median_price": 7495000,
    "n": 108
   }
+ },
+ "2026-12-09": {
+  "frederiksberg:condo": {
+   "median_kr_m2": 82786,
+   "median_price": 6995000,
+   "n": 333
+  },
+  "hvidovre:terraced house": {
+   "median_kr_m2": 45398,
+   "median_price": 5795000,
+   "n": 21
+  },
+  "hvidovre:villa": {
+   "median_kr_m2": 52500,
+   "median_price": 7495000,
+   "n": 109
+  }
  }
 }
