@@ -1,6 +1,12 @@
 {
- "fetched": "2026-12-09T19:37+01:00",
+ "fetched": "2026-12-10T21:29+01:00",
  "items": [
+  {
+   "date": "2026-12-10",
+   "id": "https://via.ritzau.dk/pressemeddelelse/15339174/huspriserne-nar-ny-rekord-i-region-sjaelland-men-viger-omkring-kobenhavn?lang=da",
+   "title": "Huspriserne når ny rekord i Region Sjælland, men viger omkring København",
+   "url": "https://via.ritzau.dk/pressemeddelelse/15339174/huspriserne-nar-ny-rekord-i-region-sjaelland-men-viger-omkring-kobenhavn?lang=da"
+  },
   {
    "date": "2026-12-03",
    "id": "https://via.ritzau.dk/pressemeddelelse/15325219/flere-huse-og-lejligheder-til-salg-i-hovedstadsomradet-trods-saesonen?lang=da",
@@ -144,12 +150,6 @@
    "id": "https://via.ritzau.dk/pressemeddelelse/14879697/budkrig-i-aarhus-hver-tredje-lejlighed-saelges-pa-overbud?lang=da",
    "title": "Budkrig i Aarhus: Hver tredje lejlighed sælges på overbud",
    "url": "https://via.ritzau.dk/pressemeddelelse/14879697/budkrig-i-aarhus-hver-tredje-lejlighed-saelges-pa-overbud?lang=da"
-  },
-  {
-   "date": "2026-04-16",
-   "id": "https://via.ritzau.dk/pressemeddelelse/14879605/hojt-tempo-i-boligsalget-flere-solgte-lejligheder-og-sommerhuse?lang=da",
-   "title": "Højt tempo i boligsalget: Flere solgte lejligheder og sommerhuse",
-   "url": "https://via.ritzau.dk/pressemeddelelse/14879605/hojt-tempo-i-boligsalget-flere-solgte-lejligheder-og-sommerhuse?lang=da"
   }
  ]
 }

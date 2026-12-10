@@ -3903,6 +3903,30 @@
   },
   "v": 1
  },
+ "0a3f50a5-95ad-32b8-e044-0003ba298018": {
+  "address": "Strandbovej 76, 2650 Hvidovre",
+  "checked": "2026-12-10",
+  "failed": [
+   "flood",
+   "noise",
+   "plan"
+  ],
+  "soil": [],
+  "sun": {
+   "floors": 0.8,
+   "footprint": 167,
+   "garden_deg": 278,
+   "garden_dir": "V",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "v": 1
+ },
  "0a3f50a5-95c0-32b8-e044-0003ba298018": {
   "address": "Strandbovej 93, 2650 Hvidovre",
   "checked": "2026-12-07",
