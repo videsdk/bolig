@@ -3905,7 +3905,7 @@
  },
  "0a3f50a5-95ad-32b8-e044-0003ba298018": {
   "address": "Strandbovej 76, 2650 Hvidovre",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "failed": [
    "flood",
    "noise",
@@ -3923,6 +3923,13 @@
     "dec": 25.7,
     "jun": 3.1,
     "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 1285,
+    "year": 2026
    }
   },
   "v": 1
