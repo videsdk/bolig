@@ -753,6 +753,42 @@
   },
   "v": 1
  },
+ "0a3f50a5-4f95-32b8-e044-0003ba298018": {
+  "address": "Bårsevej 26, 2650 Hvidovre",
+  "checked": "2026-12-14",
+  "failed": [
+   "flood",
+   "noise",
+   "plan"
+  ],
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 91,
+    "kind": "tertiary",
+    "name": "Brostykkevej"
+   },
+   "floors": 0.6,
+   "footprint": 158,
+   "garden_deg": 342,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 15,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 6413,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
  "0a3f50a5-4fd3-32b8-e044-0003ba298018": {
   "address": "Catherine Boothsvej 51, 2650 Hvidovre",
   "checked": "2026-12-07",
@@ -2950,6 +2986,37 @@
   },
   "v": 1
  },
+ "0a3f50a5-81cc-32b8-e044-0003ba298018": {
+  "address": "Nordlundsvej 77, 2650 Hvidovre",
+  "checked": "2026-12-14",
+  "failed": [
+   "flood",
+   "noise",
+   "plan"
+  ],
+  "soil": [],
+  "sun": {
+   "floors": 1.3,
+   "footprint": 121,
+   "garden_deg": 71,
+   "garden_dir": "Ø",
+   "height": 7.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 509,
+    "year": 2026
+   }
+  },
+  "v": 1
+ },
  "0a3f50a5-81d1-32b8-e044-0003ba298018": {
   "address": "Nordvang 4, 2610 Rødovre",
   "checked": "2026-12-07",
@@ -3472,6 +3539,37 @@
   },
   "v": 1
  },
+ "0a3f50a5-8af1-32b8-e044-0003ba298018": {
+  "address": "Risbjerggårds Alle 73, 2650 Hvidovre",
+  "checked": "2026-12-14",
+  "failed": [
+   "flood",
+   "noise",
+   "plan"
+  ],
+  "soil": [],
+  "sun": {
+   "floors": 1.2,
+   "footprint": 94,
+   "garden_deg": 348,
+   "garden_dir": "N",
+   "height": 5.0,
+   "road_dist": 26,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
+   "own": {
+    "aadt": 475,
+    "year": 2019
+   }
+  },
+  "v": 1
+ },
  "0a3f50a5-8af9-32b8-e044-0003ba298018": {
   "address": "Risbjerggårds Alle 81, 2650 Hvidovre",
   "checked": "2026-12-07",
@@ -3905,7 +4003,7 @@
  },
  "0a3f50a5-95ad-32b8-e044-0003ba298018": {
   "address": "Strandbovej 76, 2650 Hvidovre",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "failed": [
    "flood",
    "noise",
