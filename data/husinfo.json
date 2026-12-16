@@ -755,7 +755,7 @@
  },
  "0a3f50a5-4f95-32b8-e044-0003ba298018": {
   "address": "Bårsevej 26, 2650 Hvidovre",
-  "checked": "2026-12-14",
+  "checked": "2026-12-16",
   "failed": [
    "flood",
    "noise",
@@ -2988,7 +2988,7 @@
  },
  "0a3f50a5-81cc-32b8-e044-0003ba298018": {
   "address": "Nordlundsvej 77, 2650 Hvidovre",
-  "checked": "2026-12-14",
+  "checked": "2026-12-16",
   "failed": [
    "flood",
    "noise",
@@ -3541,7 +3541,7 @@
  },
  "0a3f50a5-8af1-32b8-e044-0003ba298018": {
   "address": "Risbjerggårds Alle 73, 2650 Hvidovre",
-  "checked": "2026-12-14",
+  "checked": "2026-12-16",
   "failed": [
    "flood",
    "noise",
@@ -4003,7 +4003,7 @@
  },
  "0a3f50a5-95ad-32b8-e044-0003ba298018": {
   "address": "Strandbovej 76, 2650 Hvidovre",
-  "checked": "2026-12-14",
+  "checked": "2026-12-16",
   "failed": [
    "flood",
    "noise",
