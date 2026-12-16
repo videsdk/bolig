@@ -4410,6 +4410,46 @@
   "year_built": 1975,
   "zip": 2650
  },
+ "39e0ac54-2629-4410-bf4a-64d5a95e78a7": {
+  "address": "Kronprinsesse Sofies Vej 22, 0. 2, 2000 Frederiksberg",
+  "addressID": "0a3f50a2-7a9f-32b8-e044-0003ba298018",
+  "area": "frederiksberg",
+  "basement": 140,
+  "building_name": "Etagebolig-bygning, flerfamiliehus eller tofamiliehus",
+  "caseID": "39e0ac54-2629-4410-bf4a-64d5a95e78a7",
+  "daysOnMarket": 0,
+  "energy": "d",
+  "first_seen": "2026-12-16",
+  "heating": "Fjernvarme/blokvarme",
+  "image": "https://images.boligsiden.dk/images/case/39e0ac54-2629-4410-bf4a-64d5a95e78a7/300x200/ee5bac37-ed2c-460f-a377-b2f033c079fc.webp?h=e60cd93ce7e7c2e5f0d724e50929b80c3743f5885cc5bfe7d23e0f2d95a2069b",
+  "keywords": [
+   "håndværkertilbud"
+  ],
+  "last_seen": "2026-12-16",
+  "lat": 55.689743,
+  "listed_since": "2026-12-16",
+  "lon": 12.534538,
+  "lot": null,
+  "m2": 34,
+  "price": 2395000,
+  "price_change_pct": 0,
+  "price_history": [
+   [
+    "2026-12-16",
+    2395000
+   ]
+  ],
+  "road": "kronprinsesse-sofies-vej",
+  "roof": "Fibercement herunder asbest",
+  "rooms": 1,
+  "status": "aktiv",
+  "tags": [],
+  "type": "condo",
+  "url": "https://www.boligsiden.dk/adresse/kronprinsesse-sofies-vej-22-0-2-2000-frederiksberg",
+  "year_built": 1964,
+  "year_renov": null,
+  "zip": 2000
+ },
  "3a59863c-ee80-48f1-92a8-afebd980b848": {
   "address": "Rolfsvej 11, 2. th, 2000 Frederiksberg",
   "addressID": "0a3f50a2-b776-32b8-e044-0003ba298018",
@@ -4647,6 +4687,44 @@
   "url": "https://www.boligsiden.dk/adresse/vodroffslund-4-0-th-1914-frederiksberg-c",
   "year_built": 1917,
   "zip": 1914
+ },
+ "3f81b6db-edcd-48ef-bbe1-16173cd3ff52": {
+  "address": "Folkvarsvej 31, 3. th, 2000 Frederiksberg",
+  "addressID": "0a3f50a2-3d29-32b8-e044-0003ba298018",
+  "area": "frederiksberg",
+  "basement": 59,
+  "building_name": "Etagebolig-bygning, flerfamiliehus eller tofamiliehus",
+  "caseID": "3f81b6db-edcd-48ef-bbe1-16173cd3ff52",
+  "daysOnMarket": 0,
+  "energy": "c",
+  "first_seen": "2026-12-16",
+  "heating": "Fjernvarme/blokvarme",
+  "image": "https://images.boligsiden.dk/images/case/3f81b6db-edcd-48ef-bbe1-16173cd3ff52/300x200/c515bafa-a9a4-4900-9502-d0c53bad857e.webp?h=35fa34181cc0319d41a8ef9c195677f48c739a5c25897d059c5a2f10c56d0757",
+  "keywords": [],
+  "last_seen": "2026-12-16",
+  "lat": 55.68316,
+  "listed_since": "2026-12-16",
+  "lon": 12.531957,
+  "lot": null,
+  "m2": 75,
+  "price": 7250000,
+  "price_change_pct": 0,
+  "price_history": [
+   [
+    "2026-12-16",
+    7250000
+   ]
+  ],
+  "road": "folkvarsvej",
+  "roof": "Fibercement herunder asbest",
+  "rooms": 3,
+  "status": "aktiv",
+  "tags": [],
+  "type": "condo",
+  "url": "https://www.boligsiden.dk/adresse/folkvarsvej-31-3-th-2000-frederiksberg",
+  "year_built": 1887,
+  "year_renov": 2000,
+  "zip": 2000
  },
  "3f93cbcf-8317-4097-88d3-b96bca0679a9": {
   "address": "Sjølundvej 39, 2650 Hvidovre",
@@ -7811,7 +7889,7 @@
   "addressID": "0a3f50a5-4f95-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 91,
-  "bebygpct": null,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "661da121-6c0d-4157-b63a-505f4cd0899c",
   "daysOnMarket": 2,
@@ -15386,10 +15464,11 @@
     7950000
    ]
   ],
+  "removed_at": "2026-12-16",
   "road": "filmbyen",
   "roof": "Tagpap med stor hældning",
   "rooms": 5,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "terraced house",
   "url": "https://www.boligsiden.dk/adresse/filmbyen-8c-2650-hvidovre",
@@ -18836,13 +18915,13 @@
   "addressID": "0a3f50a5-8af1-32b8-e044-0003ba298018",
   "area": "hvidovre",
   "basement": 64,
-  "bebygpct": null,
+  "bebygpct": 30,
   "building_name": "Fritliggende enfamilieshus (parcelhus)",
   "caseID": "f011320e-cd76-432b-a4cf-ed3149f7412a",
   "daysOnMarket": 2,
   "demo": {
    "byggeret": 279,
-   "byggeret_kilde": "30% af grunden",
+   "byggeret_kilde": "lokalplan 30%",
    "kr_grund_m2": 8577,
    "reasons": [
     "Energimærke E",

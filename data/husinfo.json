@@ -756,11 +756,30 @@
  "0a3f50a5-4f95-32b8-e044-0003ba298018": {
   "address": "Bårsevej 26, 2650 Hvidovre",
   "checked": "2026-12-16",
-  "failed": [
-   "flood",
-   "noise",
-   "plan"
-  ],
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 1.46,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
   "soil": [],
   "sun": {
    "big_road": {
@@ -2989,11 +3008,30 @@
  "0a3f50a5-81cc-32b8-e044-0003ba298018": {
   "address": "Nordlundsvej 77, 2650 Hvidovre",
   "checked": "2026-12-16",
-  "failed": [
-   "flood",
-   "noise",
-   "plan"
-  ],
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1075905_DRAFT_1205332661062.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Avedøregård Villaby, Storegårdens Villaby og Vesterkær",
+   "note": null,
+   "nr": "A1",
+   "vedtaget": "1964"
+  },
   "soil": [],
   "sun": {
    "floors": 1.3,
@@ -3542,11 +3580,30 @@
  "0a3f50a5-8af1-32b8-e044-0003ba298018": {
   "address": "Risbjerggårds Alle 73, 2650 Hvidovre",
   "checked": "2026-12-16",
-  "failed": [
-   "flood",
-   "noise",
-   "plan"
-  ],
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": null,
+   "lden_facade": 55
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": 30,
+   "delomraade": "Delområde 1",
+   "link": "https://dokument.plandata.dk/20_11307736_1734689150724.pdf",
+   "maxetager": 2,
+   "maxhoejde": 8.5,
+   "navn": "Risbjergkvarteret",
+   "note": "Indenfor delområde 1 må bebyggelsesprocenten for den enkelte ejendom ikke overstige 30 for bebyggelse i to etager eller én etage med udnyttet tagetage. For bebyggelse, der opføres i én etage, må bebyggelsesprocenten ikke overstige 25.",
+   "nr": "240",
+   "vedtaget": "2024"
+  },
   "soil": [],
   "sun": {
    "floors": 1.2,
@@ -4004,11 +4061,19 @@
  "0a3f50a5-95ad-32b8-e044-0003ba298018": {
   "address": "Strandbovej 76, 2650 Hvidovre",
   "checked": "2026-12-16",
-  "failed": [
-   "flood",
-   "noise",
-   "plan"
-  ],
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.41,
+   "level": "høj"
+  },
+  "noise": {
+   "lden": 55,
+   "lden_facade": 60
+  },
+  "plan": null,
   "soil": [],
   "sun": {
    "floors": 0.8,
