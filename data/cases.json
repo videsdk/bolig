@@ -2763,6 +2763,62 @@
   "year_built": 1963,
   "zip": 2000
  },
+ "22b7e9df-d07e-41b0-92f1-2bddcd0c9ec9": {
+  "address": "Nymarksvej 47, 2650 Hvidovre",
+  "addressID": "0a3f50a5-8205-32b8-e044-0003ba298018",
+  "area": "hvidovre",
+  "basement": null,
+  "bebygpct": null,
+  "building_name": "Fritliggende enfamilieshus (parcelhus)",
+  "caseID": "22b7e9df-d07e-41b0-92f1-2bddcd0c9ec9",
+  "daysOnMarket": 0,
+  "demo": {
+   "byggeret": 204,
+   "byggeret_kilde": "30% af grunden",
+   "kr_grund_m2": 6915,
+   "reasons": [
+    "Energimærke D",
+    "85 m² hus",
+    "byggeret 204 m² (+119 m²)",
+    "asbesttag",
+    "6.915 kr/grund-m²",
+    "annonce: projekt",
+    "eget fyr"
+   ],
+   "score": 13
+  },
+  "energy": "d",
+  "first_seen": "2026-12-17",
+  "heating": "Centralvarme med én fyringsenhed",
+  "image": "https://images.boligsiden.dk/images/case/22b7e9df-d07e-41b0-92f1-2bddcd0c9ec9/300x200/fd23dd9d-eaf6-48a5-b28c-d384aaa09d63.webp?h=09ca8d713ebcd5228083410a567fe2346f8295eebfd1a13f5ded61454d959b39",
+  "keywords": [
+   "projekt"
+  ],
+  "last_seen": "2026-12-17",
+  "lat": 55.624,
+  "listed_since": "2026-12-17",
+  "lon": 12.453067,
+  "lot": 679,
+  "m2": 85,
+  "price": 4695000,
+  "price_change_pct": 0,
+  "price_history": [
+   [
+    "2026-12-17",
+    4695000
+   ]
+  ],
+  "road": "nymarksvej",
+  "roof": "Fibercement herunder asbest",
+  "rooms": 4,
+  "status": "aktiv",
+  "tags": [],
+  "type": "villa",
+  "url": "https://www.boligsiden.dk/adresse/nymarksvej-47-2650-hvidovre",
+  "year_built": 1961,
+  "year_renov": null,
+  "zip": 2650
+ },
  "25c6ceb2-bdb9-41ec-93ce-52ec6e9f8b21": {
   "address": "Nordre Fasanvej 158, 1. th, 2000 Frederiksberg",
   "addressID": "0a3f50a2-9ae8-32b8-e044-0003ba298018",
@@ -2877,10 +2933,11 @@
     8495000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "rahbeks-alle",
   "roof": "Tegl",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/rahbeks-alle-34-1-th-1801-frederiksberg-c",
@@ -3806,10 +3863,11 @@
     7495000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "sprogoevej",
   "roof": "Tagpap med lille hældning",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/sprogoevej-11-2-mf-2000-frederiksberg",
@@ -3958,12 +4016,16 @@
   "listed_since": "2026-09-02",
   "lon": 12.537798,
   "m2": 39,
-  "price": 3698000,
-  "price_change_pct": -5.13,
+  "price": 3498000,
+  "price_change_pct": -10.26,
   "price_history": [
    [
     "2026-12-07",
     3698000
+   ],
+   [
+    "2026-12-17",
+    3498000
    ]
   ],
   "road": "gammel-kongevej",
@@ -4440,10 +4502,11 @@
     2395000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "kronprinsesse-sofies-vej",
   "roof": "Fibercement herunder asbest",
   "rooms": 1,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/kronprinsesse-sofies-vej-22-0-2-2000-frederiksberg",
@@ -5279,11 +5342,12 @@
   "demo": {
    "byggeret": 249,
    "byggeret_kilde": "30% af grunden",
-   "kr_grund_m2": 12635,
+   "kr_grund_m2": 12268,
    "reasons": [
-    "grund 831 m²"
+    "grund 831 m²",
+    "lang liggetid/prisfald"
    ],
-   "score": 1
+   "score": 2
   },
   "energy": "c",
   "first_seen": "2026-12-07",
@@ -5296,12 +5360,16 @@
   "lon": 12.489211,
   "lot": 831,
   "m2": 200,
-  "price": 10500000,
-  "price_change_pct": 0,
+  "price": 10195000,
+  "price_change_pct": -2.9,
   "price_history": [
    [
     "2026-12-07",
     10500000
+   ],
+   [
+    "2026-12-17",
+    10195000
    ]
   ],
   "road": "bavnevej",
@@ -5497,12 +5565,16 @@
   "lon": 12.550659,
   "lot": 1178,
   "m2": 86,
-  "price": 7830000,
-  "price_change_pct": -5.09,
+  "price": 7595000,
+  "price_change_pct": -7.94,
   "price_history": [
    [
     "2026-12-07",
     7830000
+   ],
+   [
+    "2026-12-17",
+    7595000
    ]
   ],
   "road": "h.c.-oersteds-vej",
@@ -7049,10 +7121,11 @@
     14500000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "frederiksberg-alle",
   "roof": "Tagpap med stor hældning",
   "rooms": 5,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/frederiksberg-alle-47-1--1820-frederiksberg-c",
@@ -9470,7 +9543,7 @@
   "energy": "c",
   "first_seen": "2026-12-07",
   "heating": "Fjernvarme/blokvarme",
-  "image": "https://images.boligsiden.dk/images/case/76c56571-bdeb-4874-a5af-6ef12d972bcc/300x200/e3ab4d73-ed2c-4058-9fd4-86ddb4dbbe4f.webp?h=fb26d56eb0ee79b39e55346d76627e3ac7b6147a0e17f10049c0c481c9f75c9a",
+  "image": "https://images.boligsiden.dk/images/case/76c56571-bdeb-4874-a5af-6ef12d972bcc/300x200/e3ab4d73-ed2c-4058-9fd4-86ddb4dbbe4f.webp?h=237faba1d9896b43ce7f09e7427ab9c21d9e8e6b3854e61d07f77189be9f2ed6",
   "keywords": [],
   "last_seen": "2026-12-17",
   "lat": 55.679592,
@@ -10969,10 +11042,11 @@
     7295000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "thuroevej",
   "roof": "Tegl",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/thuroevej-14-2-tv-2000-frederiksberg",
@@ -11512,10 +11586,11 @@
     4195000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "raadmand-steins-alle",
   "roof": "Tagpap med stor hældning",
   "rooms": 2,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/raadmand-steins-alle-33-5-51-2000-frederiksberg",
@@ -13023,6 +13098,57 @@
   "year_built": 2006,
   "zip": 2000
  },
+ "ab8a4cc7-2b35-4fda-bab3-988681d3886d": {
+  "address": "I G Smiths Alle 39, 2650 Hvidovre",
+  "addressID": "0a3f50a5-730a-32b8-e044-0003ba298018",
+  "area": "hvidovre",
+  "basement": 91,
+  "bebygpct": null,
+  "building_name": "Fritliggende enfamilieshus (parcelhus)",
+  "caseID": "ab8a4cc7-2b35-4fda-bab3-988681d3886d",
+  "daysOnMarket": 0,
+  "demo": {
+   "byggeret": 317,
+   "byggeret_kilde": "30% af grunden",
+   "kr_grund_m2": 8964,
+   "reasons": [
+    "Energimærke D",
+    "byggeret 317 m² (+171 m²)",
+    "bygget 1932, ikke renoveret",
+    "grund 1057 m²"
+   ],
+   "score": 6
+  },
+  "energy": "d",
+  "first_seen": "2026-12-17",
+  "heating": "Fjernvarme/blokvarme",
+  "image": "https://images.boligsiden.dk/images/case/ab8a4cc7-2b35-4fda-bab3-988681d3886d/300x200/02e4e095-e813-4630-92ac-d891245e3463.webp?h=b10cf74ed0ff1474345d69c2dd713d24a9601184a83cda00da102a839717f767",
+  "keywords": [],
+  "last_seen": "2026-12-17",
+  "lat": 55.651928,
+  "listed_since": "2026-12-17",
+  "lon": 12.483506,
+  "lot": 1057,
+  "m2": 146,
+  "price": 9475000,
+  "price_change_pct": 0,
+  "price_history": [
+   [
+    "2026-12-17",
+    9475000
+   ]
+  ],
+  "road": "i-g-smiths-alle",
+  "roof": "Tegl",
+  "rooms": 5,
+  "status": "aktiv",
+  "tags": [],
+  "type": "villa",
+  "url": "https://www.boligsiden.dk/adresse/i-g-smiths-alle-39-2650-hvidovre",
+  "year_built": 1932,
+  "year_renov": null,
+  "zip": 2650
+ },
  "abd9faea-5769-4985-9340-6974ab462d80": {
   "address": "Bülowsvej 44, 3. th, 1870 Frederiksberg C",
   "addressID": "0a3f50a2-1bf3-32b8-e044-0003ba298018",
@@ -13384,10 +13510,11 @@
     4995000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "nordre-fasanvej",
   "roof": "Fibercement herunder asbest",
   "rooms": 2,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/nordre-fasanvej-14d-1-tv-2000-frederiksberg",
@@ -13521,15 +13648,16 @@
   "demo": {
    "byggeret": 227,
    "byggeret_kilde": "30% af grunden",
-   "kr_grund_m2": 7930,
+   "kr_grund_m2": 7639,
    "reasons": [
     "113 m² hus",
     "byggeret 227 m² (+114 m²)",
     "tagpap",
-    "7.930 kr/grund-m²",
-    "grund 756 m²"
+    "7.639 kr/grund-m²",
+    "grund 756 m²",
+    "lang liggetid/prisfald"
    ],
-   "score": 8
+   "score": 9
   },
   "energy": "c",
   "first_seen": "2026-12-07",
@@ -13542,12 +13670,16 @@
   "lon": 12.464079,
   "lot": 756,
   "m2": 113,
-  "price": 5995000,
-  "price_change_pct": 0,
+  "price": 5775000,
+  "price_change_pct": -3.67,
   "price_history": [
    [
     "2026-12-07",
     5995000
+   ],
+   [
+    "2026-12-17",
+    5775000
    ]
   ],
   "road": "lindelundsvej",
@@ -13700,10 +13832,11 @@
     3995000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "brostykkevej",
   "roof": "Tagpap med lille hældning",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "terraced house",
   "url": "https://www.boligsiden.dk/adresse/brostykkevej-198d-2650-hvidovre",
@@ -13812,10 +13945,11 @@
     11995000
    ]
   ],
+  "removed_at": "2026-12-17",
   "road": "sankt-markus-alle",
   "roof": "Tegl",
   "rooms": 5,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/sankt-markus-alle-4-0-tv-1922-frederiksberg-c",
@@ -14300,12 +14434,16 @@
   "lon": 12.504785,
   "lot": 8396,
   "m2": 96,
-  "price": 7495000,
-  "price_change_pct": -6.25,
+  "price": 7245000,
+  "price_change_pct": -9.38,
   "price_history": [
    [
     "2026-12-07",
     7495000
+   ],
+   [
+    "2026-12-17",
+    7245000
    ]
   ],
   "road": "dirch-passers-alle",
@@ -16335,12 +16473,16 @@
   "listed_since": "2026-11-03",
   "lon": 12.5404215,
   "m2": 92,
-  "price": 7150000,
-  "price_change_pct": 0,
+  "price": 6900000,
+  "price_change_pct": -3.5,
   "price_history": [
    [
     "2026-12-07",
     7150000
+   ],
+   [
+    "2026-12-17",
+    6900000
    ]
   ],
   "road": "platanvej",
@@ -17897,19 +18039,23 @@
   "energy": "c",
   "first_seen": "2026-12-07",
   "heating": "Fjernvarme/blokvarme",
-  "image": "https://images.boligsiden.dk/images/case/e2a3f48e-d14d-482b-875b-0b7e9cf4eca2/300x200/7ced84fd-7750-49f1-a0f1-cb75dec33729.webp?h=c304b10fa371bd933e3a75623ce88643eaa6748ffaffa38a258d7eaa1ecf2a26",
+  "image": "https://images.boligsiden.dk/images/case/e2a3f48e-d14d-482b-875b-0b7e9cf4eca2/300x200/7ced84fd-7750-49f1-a0f1-cb75dec33729.webp?h=30e0d0177be3f8a23046668fd3ad6e71df6ee68a1e17067c5dfdce8e10b1090c",
   "keywords": [],
   "last_seen": "2026-12-17",
   "lat": 55.672874,
   "listed_since": "2026-08-17",
   "lon": 12.5404215,
   "m2": 53,
-  "price": 4995000,
-  "price_change_pct": -5.67,
+  "price": 4795000,
+  "price_change_pct": -9.44,
   "price_history": [
    [
     "2026-12-07",
     4995000
+   ],
+   [
+    "2026-12-17",
+    4795000
    ]
   ],
   "road": "platanvej",
@@ -20036,7 +20182,7 @@
   "demo": {
    "byggeret": 236,
    "byggeret_kilde": "30% af grunden",
-   "kr_grund_m2": 11415,
+   "kr_grund_m2": 10780,
    "reasons": [
     "eget fyr",
     "grund 788 m²",
@@ -20055,12 +20201,16 @@
   "lon": 12.458962,
   "lot": 788,
   "m2": 182,
-  "price": 8995000,
-  "price_change_pct": -2.18,
+  "price": 8495000,
+  "price_change_pct": -7.61,
   "price_history": [
    [
     "2026-12-07",
     8995000
+   ],
+   [
+    "2026-12-17",
+    8495000
    ]
   ],
   "road": "nordlundsvej",

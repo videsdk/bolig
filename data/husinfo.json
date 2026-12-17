@@ -2412,6 +2412,50 @@
   },
   "v": 1
  },
+ "0a3f50a5-730a-32b8-e044-0003ba298018": {
+  "address": "I G Smiths Alle 39, 2650 Hvidovre",
+  "checked": "2026-12-17",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0,
+   "level": "ingen"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": null,
+  "soil": [],
+  "sun": {
+   "big_road": {
+    "dist": 68,
+    "kind": "primary",
+    "name": "Holbækmotorvejen"
+   },
+   "floors": 1.5,
+   "footprint": 96,
+   "garden_deg": 359,
+   "garden_dir": "N",
+   "height": 7.0,
+   "road_dist": 17,
+   "shadow": {
+    "dec": 36.0,
+    "jun": 4.4,
+    "mar": 10.4
+   }
+  },
+  "traffic": {
+   "big": {
+    "aadt": 52305,
+    "year": 2026
+   },
+   "own": null
+  },
+  "v": 1
+ },
  "0a3f50a5-75df-32b8-e044-0003ba298018": {
   "address": "Ketilstorp Alle 58, 2650 Hvidovre",
   "checked": "2026-12-07",
@@ -3161,6 +3205,56 @@
     "aadt": 18455,
     "year": 2021
    },
+   "own": {
+    "aadt": 231,
+    "year": 2021
+   }
+  },
+  "v": 1
+ },
+ "0a3f50a5-8205-32b8-e044-0003ba298018": {
+  "address": "Nymarksvej 47, 2650 Hvidovre",
+  "checked": "2026-12-17",
+  "failed": [],
+  "flood": {
+   "havvand_2050": false,
+   "havvand_2050_hoj": false,
+   "havvand_nu": false,
+   "lavning_m": 0.11,
+   "level": "mellem"
+  },
+  "noise": {
+   "lden": 60,
+   "lden_facade": 60
+  },
+  "plan": {
+   "anvendelse": "Boligområde",
+   "bebygpct": null,
+   "delomraade": "1",
+   "link": "https://dokument.plandata.dk/20_1079122_1701166688123.pdf",
+   "maxetager": 1.5,
+   "maxhoejde": null,
+   "navn": "Område ved Byvej og Gl. Køge Landevej",
+   "note": null,
+   "nr": "A14",
+   "vedtaget": "1976"
+  },
+  "soil": [],
+  "sun": {
+   "floors": 0.5,
+   "footprint": 162,
+   "garden_deg": 244,
+   "garden_dir": "SV",
+   "height": 5.0,
+   "road_dist": 22,
+   "shadow": {
+    "dec": 25.7,
+    "jun": 3.1,
+    "mar": 7.4
+   }
+  },
+  "traffic": {
+   "big": null,
    "own": {
     "aadt": 231,
     "year": 2021
