@@ -2411,10 +2411,11 @@
     6995000
    ]
   ],
+  "removed_at": "2026-12-18",
   "road": "porcelaenshaven",
   "roof": "Tegl",
   "rooms": 4,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/porcelaenshaven-2a-0-mf-2000-frederiksberg",
@@ -5822,6 +5823,44 @@
   "year_renov": 1990,
   "zip": 2650
  },
+ "4c582598-5a73-413b-b922-d0cd0430287a": {
+  "address": "Henrik Ibsens Vej 9, 0. tv, 1813 Frederiksberg C",
+  "addressID": "0a3f50a2-5fc3-32b8-e044-0003ba298018",
+  "area": "frederiksberg",
+  "basement": 359,
+  "building_name": "Etagebolig-bygning, flerfamiliehus eller tofamiliehus",
+  "caseID": "4c582598-5a73-413b-b922-d0cd0430287a",
+  "daysOnMarket": 0,
+  "energy": "d",
+  "first_seen": "2026-12-18",
+  "heating": "Fjernvarme/blokvarme",
+  "image": "https://images.boligsiden.dk/images/case/4c582598-5a73-413b-b922-d0cd0430287a/300x200/9bd92437-c425-492d-9004-ab61bfc8342e.webp?h=9702a3fa2318dbf9dbc56ea4ce1e03b9bf881d30882f62811945972525cb2162",
+  "keywords": [],
+  "last_seen": "2026-12-18",
+  "lat": 55.672916,
+  "listed_since": "2026-12-18",
+  "lon": 12.5390415,
+  "lot": null,
+  "m2": 85,
+  "price": 7495000,
+  "price_change_pct": 0,
+  "price_history": [
+   [
+    "2026-12-18",
+    7495000
+   ]
+  ],
+  "road": "henrik-ibsens-vej",
+  "roof": "Tagpap med stor hældning",
+  "rooms": 4,
+  "status": "aktiv",
+  "tags": [],
+  "type": "condo",
+  "url": "https://www.boligsiden.dk/adresse/henrik-ibsens-vej-9-0-tv-1813-frederiksberg-c",
+  "year_built": 1900,
+  "year_renov": null,
+  "zip": 1813
+ },
  "4c9e5c38-af95-4d39-bcb9-365bd6ab4bb6": {
   "address": "Forhåbningsholms Alle 11A, 4. th, 1904 Frederiksberg C",
   "addressID": "0a3f50a2-3e89-32b8-e044-0003ba298018",
@@ -7312,10 +7351,11 @@
     6295000
    ]
   ],
+  "removed_at": "2026-12-18",
   "road": "wilkensvej",
   "roof": "Tagpap med lille hældning",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/wilkensvej-7-3-tv-2000-frederiksberg",
@@ -9981,10 +10021,11 @@
     6995000
    ]
   ],
+  "removed_at": "2026-12-18",
   "road": "godthaabsvej",
   "roof": "Tegl",
   "rooms": 4,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/godthaabsvej-125-3-tv-2000-frederiksberg",
@@ -11779,7 +11820,7 @@
   "energy": "c",
   "first_seen": "2026-12-07",
   "heating": "Fjernvarme/blokvarme",
-  "image": "https://images.boligsiden.dk/images/case/953785dc-7a16-4d4e-a12b-5c7a6955183c/300x200/498aae7c-787d-4204-8442-73d64dfd010f.webp?h=7d540e2e24b4d438ef65aba3f69e39d6442ee274c0b865ce12aa18be2b519f1b",
+  "image": "https://images.boligsiden.dk/images/case/953785dc-7a16-4d4e-a12b-5c7a6955183c/300x200/498aae7c-787d-4204-8442-73d64dfd010f.webp?h=a8703d61020715b12a602a8e8eeb9b0690c057f2f3b9398e6d658ab9870f3891",
   "keywords": [],
   "last_seen": "2026-12-18",
   "lat": 55.68663,
@@ -14719,10 +14760,11 @@
     7995000
    ]
   ],
+  "removed_at": "2026-12-18",
   "road": "aaboulevard",
   "roof": "Fibercement herunder asbest",
   "rooms": 3,
-  "status": "aktiv",
+  "status": "fjernet",
   "tags": [],
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/aaboulevard-51-2-th-1960-frederiksberg-c",
@@ -17472,6 +17514,44 @@
   "type": "condo",
   "url": "https://www.boligsiden.dk/adresse/roskildevej-96-5-tv-2000-frederiksberg",
   "year_built": 1953,
+  "zip": 2000
+ },
+ "d8492e72-6611-4a93-8edb-7df291c302f6": {
+  "address": "Sprogøvej 25, 1. th, 2000 Frederiksberg",
+  "addressID": "0a3f50a2-cc7b-32b8-e044-0003ba298018",
+  "area": "frederiksberg",
+  "basement": 1039,
+  "building_name": "Etagebolig-bygning, flerfamiliehus eller tofamiliehus",
+  "caseID": "d8492e72-6611-4a93-8edb-7df291c302f6",
+  "daysOnMarket": 0,
+  "energy": "a2010",
+  "first_seen": "2026-12-18",
+  "heating": "Fjernvarme/blokvarme",
+  "image": "https://images.boligsiden.dk/images/case/d8492e72-6611-4a93-8edb-7df291c302f6/300x200/e1d2c2fb-b9c7-4d38-9d5b-37ed17b680aa.webp?h=812ed8f0a42d3a2b1b9bcd658920c1218d7bd8b76bfd9f135a40eb91a8f311a0",
+  "keywords": [],
+  "last_seen": "2026-12-18",
+  "lat": 55.682236,
+  "listed_since": "2026-12-18",
+  "lon": 12.527544,
+  "lot": null,
+  "m2": 96,
+  "price": 7795000,
+  "price_change_pct": 0,
+  "price_history": [
+   [
+    "2026-12-18",
+    7795000
+   ]
+  ],
+  "road": "sprogoevej",
+  "roof": "Tagpap med lille hældning",
+  "rooms": 3,
+  "status": "aktiv",
+  "tags": [],
+  "type": "condo",
+  "url": "https://www.boligsiden.dk/adresse/sprogoevej-25-1-th-2000-frederiksberg",
+  "year_built": 1980,
+  "year_renov": null,
   "zip": 2000
  },
  "da07c2bd-4964-43a1-9882-7d6d76d6a91f": {
